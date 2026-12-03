@@ -86,6 +86,19 @@ html:lang(ta), html:lang(ta) body {
   --info-dim: #edf5ff;
   --warning: #f1c21b;
   --warning-dim: #fcf4d6;
+
+  /* Public Pages Palette (Wetland Blue Veil — Blue Primary, Green Secondary) */
+  --pub-bg: #F6F9FC;
+  --pub-primary: #2642b5;
+  --pub-primary-hover: #035b3f;
+  --pub-secondary: #035b3f;
+  --pub-accent: #5290b5;
+  --pub-green: #39bf54;
+  --pub-mint: #a9efb3;
+  --pub-tint-primary: rgba(82, 144, 181, 0.14);
+  --pub-tint-secondary: rgba(169, 239, 179, 0.25);
+  --pub-border-primary: rgba(82, 144, 181, 0.30);
+  --pub-border-secondary: rgba(57, 191, 84, 0.35);
 }
 
 /* ── Modern Premium Color Profiles ── */

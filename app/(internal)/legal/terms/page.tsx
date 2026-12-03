@@ -28,7 +28,7 @@ export default function TermsPage() {
         <div className="flex items-center gap-4">
           <button 
             onClick={handleBack}
-            className="p-3 rounded-2xl bg-white border border-slate-200 hover:bg-[#035b3f] hover:text-white transition-colors shadow-sm group"
+            className="p-3 rounded-2xl bg-white border border-slate-200 hover:bg-[var(--pub-primary)] hover:text-white transition-colors shadow-sm group"
             title="Go Back"
           >
             <ArrowLeft size={20} className="group-active:-translate-x-1 transition-transform" />

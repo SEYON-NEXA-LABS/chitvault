@@ -155,14 +155,14 @@ export default function StartTrialPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7FBF8] text-slate-800 flex flex-col justify-between selection:bg-[#035b3f] selection:text-white">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-slate-800 flex flex-col justify-between selection:bg-[var(--pub-primary)] selection:text-white">
       <PublicHeader subtitle={c.subtitle} />
 
       {/* Main Container */}
       <main className="flex-1 flex items-center justify-center p-4 py-8">
         <div className="w-full max-w-lg">
           <div className="text-center mb-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#a9efb3]/35 border border-[#39bf54]/40 text-[#035b3f] text-xs font-bold mb-2.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--pub-tint-primary)] border border-[var(--pub-border-primary)] text-[var(--pub-primary)] text-xs font-bold mb-2.5">
               {c.badge}
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
@@ -173,19 +173,19 @@ export default function StartTrialPage() {
             </p>
           </div>
 
-          <div className="bg-white border border-[#5290b5]/30 rounded-2xl p-5 sm:p-6 shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-[#035b3f]" />
+          <div className="bg-white border border-[var(--pub-border-primary)] rounded-2xl p-5 sm:p-6 shadow-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[var(--pub-primary)]" />
 
             <div className="flex items-center gap-2 mb-5 pb-4 border-b border-slate-100">
-              <div className={`flex items-center gap-2 flex-1 ${step >= 1 ? 'text-[#035b3f]' : 'text-slate-400'}`}>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${step >= 1 ? 'bg-[#035b3f] text-white' : 'bg-slate-100 text-slate-400'}`}>
+              <div className={`flex items-center gap-2 flex-1 ${step >= 1 ? 'text-[var(--pub-primary)]' : 'text-slate-400'}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${step >= 1 ? 'bg-[var(--pub-primary)] text-white' : 'bg-slate-100 text-slate-400'}`}>
                   1
                 </div>
                 <span className="text-xs font-bold">{c.step1}</span>
               </div>
-              <div className="w-8 h-0.5 bg-[#5290b5]/30" />
-              <div className={`flex items-center gap-2 flex-1 ${step >= 2 ? 'text-[#035b3f]' : 'text-slate-400'}`}>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${step >= 2 ? 'bg-[#035b3f] text-white' : 'bg-slate-100 text-slate-400'}`}>
+              <div className="w-8 h-0.5 bg-[var(--pub-border-primary)]" />
+              <div className={`flex items-center gap-2 flex-1 ${step >= 2 ? 'text-[var(--pub-primary)]' : 'text-slate-400'}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${step >= 2 ? 'bg-[var(--pub-primary)] text-white' : 'bg-slate-100 text-slate-400'}`}>
                   2
                 </div>
                 <span className="text-xs font-bold">{c.step2}</span>
@@ -213,7 +213,7 @@ export default function StartTrialPage() {
                       placeholder={c.firmPlaceholder}
                       value={form.firmName}
                       onChange={e => setForm({ ...form, firmName: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function StartTrialPage() {
                         placeholder={c.cityPlaceholder}
                         value={form.city}
                         onChange={e => setForm({ ...form, city: e.target.value })}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -248,7 +248,7 @@ export default function StartTrialPage() {
                         placeholder={c.phonePlaceholder}
                         value={form.phone}
                         onChange={e => setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium font-mono text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium font-mono text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -256,7 +256,7 @@ export default function StartTrialPage() {
 
                 <button
                   type="submit"
-                  className="w-full mt-2 py-3 rounded-xl bg-[#035b3f] hover:bg-[#2642b5] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full mt-2 py-3 rounded-xl bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>{c.nextBtn}</span>
                   <ArrowRight size={16} />
@@ -276,7 +276,7 @@ export default function StartTrialPage() {
                       placeholder={c.namePlaceholder}
                       value={form.fullName}
                       onChange={e => setForm({ ...form, fullName: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
@@ -293,7 +293,7 @@ export default function StartTrialPage() {
                       placeholder={c.emailPlaceholder}
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
@@ -311,7 +311,7 @@ export default function StartTrialPage() {
                         placeholder="••••••••"
                         value={form.password}
                         onChange={e => setForm({ ...form, password: e.target.value })}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -328,31 +328,31 @@ export default function StartTrialPage() {
                         placeholder="••••••••"
                         value={form.confirmPassword}
                         onChange={e => setForm({ ...form, confirmPassword: e.target.value })}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#035b3f] focus:bg-white transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[var(--pub-primary)] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#a9efb3]/25 border border-[#39bf54]/40">
+                <div className="p-3.5 rounded-xl bg-[var(--pub-tint-secondary)] border border-[var(--pub-border-secondary)]">
                   <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={form.agreeTerms}
                       onChange={e => setForm({ ...form, agreeTerms: e.target.checked })}
-                      className="mt-0.5 rounded border-slate-300 text-[#035b3f] focus:ring-[#035b3f] w-4 h-4 cursor-pointer"
+                      className="mt-0.5 rounded border-slate-300 text-[var(--pub-primary)] focus:ring-[var(--pub-primary)] w-4 h-4 cursor-pointer"
                     />
                     <span className="leading-relaxed">
                       {c.agreePre}{' '}
-                      <Link href="/legal/terms" target="_blank" className="text-[#2642b5] font-bold underline">
+                      <Link href="/legal/terms" target="_blank" className="text-[var(--pub-primary)] font-bold underline">
                         {c.terms}
                       </Link>
                       ,{' '}
-                      <Link href="/legal/disclaimer" target="_blank" className="text-[#2642b5] font-bold underline">
+                      <Link href="/legal/disclaimer" target="_blank" className="text-[var(--pub-primary)] font-bold underline">
                         {c.disclaimer}
                       </Link>
                       ,{' '}
-                      <Link href="/legal/privacy" target="_blank" className="text-[#2642b5] font-bold underline">
+                      <Link href="/legal/privacy" target="_blank" className="text-[var(--pub-primary)] font-bold underline">
                         {c.privacy}
                       </Link>{' '}
                       {c.agreePost}
@@ -372,7 +372,7 @@ export default function StartTrialPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 py-2.5 rounded-xl bg-[#035b3f] hover:bg-[#2642b5] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-2.5 rounded-xl bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {loading ? (
                       <>
@@ -392,13 +392,13 @@ export default function StartTrialPage() {
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-600 font-semibold">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck size={15} className="text-[#035b3f]" /> {c.g1}
+              <ShieldCheck size={15} className="text-[var(--pub-primary)]" /> {c.g1}
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-[#39bf54]" /> {c.g2}
+              <CheckCircle2 size={15} className="text-[var(--pub-green)]" /> {c.g2}
             </span>
             <span className="flex items-center gap-1.5">
-              <Scale size={15} className="text-[#2642b5]" /> {c.g3}
+              <Scale size={15} className="text-[var(--pub-secondary)]" /> {c.g3}
             </span>
           </div>
         </div>
@@ -408,12 +408,12 @@ export default function StartTrialPage() {
       <footer className="border-t border-slate-200 bg-white px-6 py-5 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <p className="text-xs font-semibold text-slate-500 leading-relaxed">
-            &copy; {new Date().getFullYear()} <span translate="no">CHITVAULT</span>. Developed by <span translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#2642b5] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
+            &copy; {new Date().getFullYear()} <span translate="no">CHITVAULT</span>. Developed by <span translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--pub-primary)] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
           </p>
           <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
-            <Link href={`/plans?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">Pricing</Link>
-            <Link href="/legal/terms" className="hover:text-[#035b3f] transition-colors">Terms</Link>
-            <Link href="/legal/disclaimer" className="hover:text-[#035b3f] transition-colors">Compliance</Link>
+            <Link href={`/plans?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">Pricing</Link>
+            <Link href="/legal/terms" className="hover:text-[var(--pub-primary)] transition-colors">Terms</Link>
+            <Link href="/legal/disclaimer" className="hover:text-[var(--pub-primary)] transition-colors">Compliance</Link>
           </div>
         </div>
       </footer>

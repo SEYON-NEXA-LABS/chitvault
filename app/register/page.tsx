@@ -95,14 +95,14 @@ function RegisterForm() {
 
   const clr = 'var(--accent)'
   const inputSty = { background: 'var(--surface2)', borderColor: 'var(--border)', color: 'var(--text)' } as React.CSSProperties
-  const inputCls = 'w-full px-4 py-2.5 rounded-lg border text-sm outline-none transition-colors focus:border-[#035b3f]'
+  const inputCls = 'w-full px-4 py-2.5 rounded-lg border text-sm outline-none transition-colors focus:border-[var(--pub-primary)]'
 
-  if (tokenValid === null) return <div className="min-h-screen flex items-center justify-center bg-[#F7FBF8] text-gray-500">Loading...</div>
+  if (tokenValid === null) return <div className="min-h-screen flex items-center justify-center bg-[var(--pub-bg)] text-gray-500">Loading...</div>
 
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7FBF8] p-5 text-center">
-        <div className="max-w-md bg-white border border-[#5290b5]/30 rounded-2xl p-6 shadow-sm">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--pub-bg)] p-5 text-center">
+        <div className="max-w-md bg-white border border-[var(--pub-border-primary)] rounded-2xl p-6 shadow-sm">
           <div className="text-2xl mb-4"></div>
           <h1 className="text-2xl font-bold text-slate-900 mb-3">Registration is Invite-Only</h1>
           <p className="text-slate-600 text-sm leading-relaxed max-w-sm mx-auto">
@@ -112,7 +112,7 @@ function RegisterForm() {
           <p className="text-slate-500 text-xs mb-6 mt-3">
             If you already have an account, please sign in.
           </p>
-          <Link href="/login" className="px-6 py-3 bg-[#035b3f] hover:bg-[#2642b5] text-white font-bold rounded-xl transition-colors inline-block text-sm">
+          <Link href="/login" className="px-6 py-3 bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-bold rounded-xl transition-colors inline-block text-sm">
             Go to Login
           </Link>
         </div>
@@ -121,18 +121,18 @@ function RegisterForm() {
   }
 
   if (tokenValid === false) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7FBF8] p-5">
-      <div className="text-center max-w-sm p-6 bg-white border border-[#5290b5]/30 rounded-2xl shadow-sm">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--pub-bg)] p-5">
+      <div className="text-center max-w-sm p-6 bg-white border border-[var(--pub-border-primary)] rounded-2xl shadow-sm">
         <div className="text-2xl mb-4"></div>
         <h2 className="text-rose-600 text-xl font-bold mb-2">Invalid Link</h2>
         <p className="text-slate-600 text-sm leading-relaxed">This invitation has expired or is no longer valid.</p>
-        <Link href="/login" className="inline-block mt-6 font-bold text-[#2642b5] hover:text-[#035b3f] hover:underline text-sm">Back to Login</Link>
+        <Link href="/login" className="inline-block mt-6 font-bold text-[var(--pub-primary)] hover:text-[var(--pub-secondary)] hover:underline text-sm">Back to Login</Link>
       </div>
     </div>
   )
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#F7FBF8]">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[var(--pub-bg)]">
       <div className="w-full max-w-[460px]">
         <div className="text-center mb-6">
           <div className="flex items-center justify-center mb-4">
@@ -146,7 +146,7 @@ function RegisterForm() {
           </p>
         </div>
 
-        <div className="bg-white border border-[#5290b5]/30 rounded-2xl shadow-sm p-5 sm:p-6">
+        <div className="bg-white border border-[var(--pub-border-primary)] rounded-2xl shadow-sm p-5 sm:p-6">
           {error && <div className="mb-4 bg-rose-50 text-rose-700 p-3 rounded-xl text-xs font-semibold border border-rose-200">✗ {error}</div>}
 
           <div className="space-y-4">
@@ -169,7 +169,7 @@ function RegisterForm() {
               </div>
             </div>
             <div className="flex gap-3 pt-2">
-              <button onClick={handleRegister} disabled={loading} className="flex-1 py-3 bg-[#035b3f] hover:bg-[#2642b5] text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50 text-sm">
+              <button onClick={handleRegister} disabled={loading} className="flex-1 py-3 bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50 text-sm">
                 {loading ? 'Creating...' : 'Join Firm'}
               </button>
             </div>
@@ -177,7 +177,7 @@ function RegisterForm() {
         </div>
 
         <p className="text-center mt-6 text-xs text-slate-500">
-          Already have an account? <Link href="/login" className="text-[#2642b5] hover:text-[#035b3f] font-bold hover:underline">Sign in</Link>
+          Already have an account? <Link href="/login" className="text-[var(--pub-primary)] hover:text-[var(--pub-secondary)] font-bold hover:underline">Sign in</Link>
         </p>
       </div>
     </div>
@@ -186,7 +186,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F7FBF8] text-gray-500">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[var(--pub-bg)] text-gray-500">Loading...</div>}>
       <RegisterForm />
     </Suspense>
   )

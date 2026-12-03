@@ -310,16 +310,16 @@ export default function PlansPage() {
   const tiers = TIERS_BY_LANG[lang] || TIERS_BY_LANG.en
 
   return (
-    <div className="min-h-screen bg-[#F7FBF8] text-slate-900 flex flex-col justify-between selection:bg-[#035b3f] selection:text-white">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-slate-900 flex flex-col justify-between selection:bg-[var(--pub-primary)] selection:text-white">
       <PublicHeader subtitle={c.headerSub} />
 
       {/* ── Hero Heading ── */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-5">
-          <Link href={`/?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.home}</Link>
+          <Link href={`/?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.home}</Link>
           <ChevronRight size={14} className="text-slate-400" />
-          <span className="text-[#035b3f] font-semibold">{c.breadcrumb}</span>
+          <span className="text-[var(--pub-primary)] font-semibold">{c.breadcrumb}</span>
         </nav>
 
         <div className="max-w-3xl mb-8">
@@ -341,12 +341,12 @@ export default function PlansPage() {
                 key={tier.id}
                 className={`p-7 rounded-2xl flex flex-col justify-between transition-colors relative ${
                   isPopular 
-                    ? 'bg-white border-2 border-[#035b3f] shadow-xl lg:scale-[1.02] z-10' 
-                    : 'bg-white border border-[#5290b5]/25 shadow-sm hover:shadow-md'
+                    ? 'bg-white border-2 border-[var(--pub-primary)] shadow-xl lg:scale-[1.02] z-10' 
+                    : 'bg-white border border-[var(--pub-border-primary)] shadow-sm hover:shadow-md'
                 }`}
               >
                 {isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#2642b5] text-white text-xs font-bold tracking-normal shadow-md">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[var(--pub-secondary)] text-white text-xs font-bold tracking-normal shadow-md">
                     {c.recommended}
                   </div>
                 )}
@@ -370,7 +370,7 @@ export default function PlansPage() {
                       <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-slate-900">{tier.setupFee}</span>
                       <span className="text-xs text-slate-400 font-bold">{c.setup}</span>
                     </div>
-                    <div className="text-xs font-bold text-[#035b3f] mt-1">
+                    <div className="text-xs font-bold text-[var(--pub-secondary)] mt-1">
                       + {tier.amc}
                     </div>
                     <div className="text-xs text-slate-400 font-mono mt-0.5">
@@ -398,7 +398,7 @@ export default function PlansPage() {
                     <ul className="space-y-2.5">
                       {tier.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs font-medium text-slate-600">
-                          <CheckCircle2 size={15} className="text-[#39bf54] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={15} className="text-[var(--pub-green)] shrink-0 mt-0.5" />
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -414,8 +414,8 @@ export default function PlansPage() {
                     rel="noopener noreferrer"
                     className={`w-full py-3.5 rounded-2xl text-xs font-semibold tracking-normal flex items-center justify-center transition-colors ${
                       isPopular
-                        ? 'bg-[#035b3f] hover:bg-[#2642b5] text-white shadow-lg'
-                        : 'bg-[#a9efb3]/25 hover:bg-[#5290b5]/20 text-[#035b3f] hover:text-[#2642b5] border border-[#39bf54]/30'
+                        ? 'bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white shadow-lg'
+                        : 'bg-[var(--pub-tint-primary)] hover:bg-[var(--pub-tint-secondary)] text-[var(--pub-primary)] hover:text-[var(--pub-secondary)] border border-[var(--pub-border-primary)]'
                     }`}
                   >
                     {tier.ctaText}
@@ -448,14 +448,14 @@ export default function PlansPage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-100 text-xs">
             <div className="flex items-center gap-2 text-slate-600 font-semibold">
-              <ShieldCheck size={18} className="text-[#39bf54]" />
+              <ShieldCheck size={18} className="text-[var(--pub-green)]" />
               <span>{c.security}</span>
             </div>
             <a 
               href="https://wa.me/917397503761?text=Hi%20ChitVault,%20I%20have%20a%20question%20about%20pricing%20plans" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-[#2642b5] hover:text-[#035b3f] font-bold hover:underline flex items-center gap-1.5"
+              className="text-[var(--pub-primary)] hover:text-[var(--pub-secondary)] font-bold hover:underline flex items-center gap-1.5"
             >
               <PhoneCall size={14} /> {c.talkSales}
             </a>
@@ -476,11 +476,11 @@ export default function PlansPage() {
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold tracking-normal">
-              <Link href={`/?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.home}</Link>
-              <Link href={`/schemes?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.schemes}</Link>
-              <Link href={`/legal/terms?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.terms}</Link>
-              <Link href={`/legal/privacy?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.privacy}</Link>
-              <Link href={`/login?lang=${lang}`} className="hover:text-[#2642b5] transition-colors">{c.signIn}</Link>
+              <Link href={`/?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.home}</Link>
+              <Link href={`/schemes?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.schemes}</Link>
+              <Link href={`/legal/terms?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.terms}</Link>
+              <Link href={`/legal/privacy?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.privacy}</Link>
+              <Link href={`/login?lang=${lang}`} className="hover:text-[var(--pub-secondary)] transition-colors">{c.signIn}</Link>
             </div>
           </div>
 
@@ -490,7 +490,7 @@ export default function PlansPage() {
               &copy; {new Date().getFullYear()} <span className="font-bold text-slate-700" translate="no">CHITVAULT</span>. All rights reserved.
             </p>
             <p className="tracking-normal text-xs text-slate-400 font-bold">
-              Developed by <span className="text-slate-700" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#2642b5] underline decoration-dotted text-slate-600 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
+              Developed by <span className="text-slate-700" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--pub-primary)] underline decoration-dotted text-slate-600 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
             </p>
           </div>
         </div>

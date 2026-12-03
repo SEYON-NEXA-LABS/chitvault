@@ -48,19 +48,19 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
         <div className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
           <Link
             href={`/?lang=${lang}`}
-            className={isHome ? 'text-[#035b3f] font-bold' : 'hover:text-[#035b3f] transition-colors'}
+            className={isHome ? 'text-[var(--pub-primary)] font-bold' : 'hover:text-[var(--pub-primary)] transition-colors'}
           >
             {c.home}
           </Link>
           <Link
             href={`/schemes?lang=${lang}`}
-            className={isSchemes ? 'text-[#035b3f] font-bold' : 'hover:text-[#035b3f] transition-colors'}
+            className={isSchemes ? 'text-[var(--pub-primary)] font-bold' : 'hover:text-[var(--pub-primary)] transition-colors'}
           >
             {c.schemes}
           </Link>
           <Link
             href={`/plans?lang=${lang}`}
-            className={isPlans ? 'text-[#035b3f] font-bold' : 'hover:text-[#035b3f] transition-colors'}
+            className={isPlans ? 'text-[var(--pub-primary)] font-bold' : 'hover:text-[var(--pub-primary)] transition-colors'}
           >
             {c.plans}
           </Link>
@@ -68,12 +68,12 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="flex items-center p-0.5 rounded-lg bg-[#a9efb3]/25 border border-[#5290b5]/30">
+          <div className="flex items-center p-0.5 rounded-lg bg-[var(--pub-tint-primary)] border border-[var(--pub-border-primary)]">
             <button
               type="button"
               onClick={() => setLang('en')}
               className={`px-2 py-1 rounded-md text-xs font-bold transition-colors ${
-                lang === 'en' ? 'bg-white text-[#035b3f] shadow-sm' : 'text-slate-600 hover:text-[#035b3f]'
+                lang === 'en' ? 'bg-white text-[var(--pub-primary)] shadow-sm' : 'text-slate-600 hover:text-[var(--pub-primary)]'
               }`}
             >
               EN
@@ -82,7 +82,7 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
               type="button"
               onClick={() => setLang('ta')}
               className={`px-2 py-1 rounded-md text-xs font-bold transition-colors ${
-                lang === 'ta' ? 'bg-white text-[#035b3f] shadow-sm' : 'text-slate-600 hover:text-[#035b3f]'
+                lang === 'ta' ? 'bg-white text-[var(--pub-primary)] shadow-sm' : 'text-slate-600 hover:text-[var(--pub-primary)]'
               }`}
             >
               தமிழ்
@@ -91,7 +91,7 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
 
           <Link
             href={`/login?lang=${lang}`}
-            className="hidden sm:inline-block text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#2642b5] px-2.5 py-1.5 transition-colors"
+            className="hidden sm:inline-block text-xs sm:text-sm font-semibold text-slate-700 hover:text-[var(--pub-secondary)] px-2.5 py-1.5 transition-colors"
           >
             {c.signIn}
           </Link>
@@ -99,7 +99,7 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
           {!isStartTrial && (
             <Link
               href={`/start-trial?lang=${lang}`}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#035b3f] hover:bg-[#2642b5] text-white font-semibold text-xs sm:text-sm transition-colors"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-semibold text-xs sm:text-sm transition-colors"
             >
               {c.startTrial}
             </Link>
@@ -109,7 +109,7 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
             type="button"
             aria-label="Toggle navigation menu"
             onClick={() => setMobileOpen(prev => !prev)}
-            className="md:hidden p-2 rounded-lg border border-[#5290b5]/35 text-slate-700 hover:text-[#035b3f] min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="md:hidden p-2 rounded-lg border border-[var(--pub-border-primary)] text-slate-700 hover:text-[var(--pub-primary)] min-h-[40px] min-w-[40px] flex items-center justify-center"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -119,16 +119,16 @@ export function PublicHeader({ subtitle }: { subtitle?: string }) {
       {/* Mobile Dropdown */}
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-xs font-semibold text-slate-700">
-          <Link href={`/?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[#035b3f]">
+          <Link href={`/?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[var(--pub-primary)]">
             {c.home}
           </Link>
-          <Link href={`/schemes?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[#035b3f]">
+          <Link href={`/schemes?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[var(--pub-primary)]">
             {c.schemes}
           </Link>
-          <Link href={`/plans?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[#035b3f]">
+          <Link href={`/plans?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[var(--pub-primary)]">
             {c.plans}
           </Link>
-          <Link href={`/login?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[#2642b5]">
+          <Link href={`/login?lang=${lang}`} onClick={() => setMobileOpen(false)} className="block py-2 hover:text-[var(--pub-secondary)]">
             {c.signIn}
           </Link>
         </div>

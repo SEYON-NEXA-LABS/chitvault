@@ -545,15 +545,15 @@ export default function SchemesGuidePage() {
     <div className="max-w-6xl mx-auto space-y-6 py-6 px-4 sm:px-6">
       {/* ── Breadcrumbs ── */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-slate-500">
-        <Link href={`/?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{u.home}</Link>
+        <Link href={`/?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{u.home}</Link>
         <ChevronRight size={14} className="text-slate-400" />
         {profile && (
           <>
-            <Link href="/dashboard" className="hover:text-[#035b3f] transition-colors">{u.dashboard}</Link>
+            <Link href="/dashboard" className="hover:text-[var(--pub-primary)] transition-colors">{u.dashboard}</Link>
             <ChevronRight size={14} className="text-slate-400" />
           </>
         )}
-        <span className="text-[#035b3f] font-semibold">{u.breadcrumb}</span>
+        <span className="text-[var(--pub-primary)] font-semibold">{u.breadcrumb}</span>
       </nav>
 
       {/* ── Top Header Bar ── */}
@@ -583,9 +583,9 @@ export default function SchemesGuidePage() {
       </div>
 
       {/* ── Introduction Card ── */}
-      <div className="p-5 rounded-2xl bg-white border border-[#5290b5]/25 shadow-sm relative overflow-hidden">
+      <div className="p-5 rounded-2xl bg-white border border-[var(--pub-border-primary)] shadow-sm relative overflow-hidden">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-normal text-[#2642b5]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-normal text-[var(--pub-primary)]">
             <BookOpen size={16} /> {u.truthTitle}
           </div>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
@@ -609,8 +609,8 @@ export default function SchemesGuidePage() {
                 onClick={() => setSelectedScheme(scheme.id)}
                 className={`p-3.5 rounded-2xl border text-left transition-colors ${
                   isSelected 
-                    ? 'bg-[#035b3f] text-white border-[#035b3f] shadow-lg scale-[1.02]' 
-                    : 'bg-white hover:bg-[#a9efb3]/20 text-slate-700 border-[#5290b5]/25 shadow-sm'
+                    ? 'bg-[var(--pub-primary)] text-white border-[var(--pub-primary)] shadow-lg scale-[1.02]' 
+                    : 'bg-white hover:bg-[var(--pub-tint-primary)] text-slate-700 border-[var(--pub-border-primary)] shadow-sm'
                 }`}
               >
                 <div className="text-xs font-bold tracking-normal opacity-75 mb-1 line-clamp-1">{tabTag}</div>
@@ -627,7 +627,7 @@ export default function SchemesGuidePage() {
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-normal bg-[#5290b5]/15 text-[#2642b5]">
+              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-normal bg-[var(--pub-tint-primary)] text-[var(--pub-primary)]">
                 {activeScheme.tag}
               </span>
               <span className="text-xs font-bold text-slate-400">{activeScheme.tamilName}</span>
@@ -650,7 +650,7 @@ export default function SchemesGuidePage() {
 
         {/* Mathematical Formulas */}
         <div className="space-y-4">
-          <h3 className="text-xs font-bold tracking-normal text-[#2642b5] flex items-center gap-2">
+          <h3 className="text-xs font-bold tracking-normal text-[var(--pub-primary)] flex items-center gap-2">
             <Calculator size={15} /> {u.formulasTitle}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
@@ -670,9 +670,9 @@ export default function SchemesGuidePage() {
         </div>
 
         {/* Interactive Sample Calculator */}
-        <div className="p-5 rounded-2xl bg-[#F7FBF8] border border-[#5290b5]/30 space-y-4">
+        <div className="p-5 rounded-2xl bg-[var(--pub-bg)] border border-[var(--pub-border-primary)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#035b3f]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--pub-primary)]">
               <Calculator size={15} /> {u.calcTitle}
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -683,8 +683,8 @@ export default function SchemesGuidePage() {
                   onClick={() => setSamplePot(val)}
                   className={`px-2.5 py-1 rounded-lg font-mono font-semibold border transition-colors ${
                     samplePot === val
-                      ? 'bg-[#035b3f] text-white border-[#035b3f]'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-[#035b3f]'
+                      ? 'bg-[var(--pub-primary)] text-white border-[var(--pub-primary)]'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-[var(--pub-primary)]'
                   }`}
                 >
                   ₹{val.toLocaleString('en-IN')}
@@ -697,8 +697,8 @@ export default function SchemesGuidePage() {
                   onClick={() => setSampleMembers(cnt)}
                   className={`px-2.5 py-1 rounded-lg font-semibold border transition-colors ${
                     sampleMembers === cnt
-                      ? 'bg-[#2642b5] text-white border-[#2642b5]'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-[#2642b5]'
+                      ? 'bg-[var(--pub-secondary)] text-white border-[var(--pub-secondary)]'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-[var(--pub-secondary)]'
                   }`}
                 >
                   {cnt} {u.membersUnit}
@@ -710,7 +710,7 @@ export default function SchemesGuidePage() {
           {selectedScheme !== 'LOTTERY' && selectedScheme !== 'FIXED_ROTATION' && (
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-white p-3 rounded-xl border border-slate-200">
               <div className="text-xs font-semibold text-slate-700 shrink-0">
-                {u.bidDiscount} <span className="font-mono tabular-nums text-[#035b3f] font-bold">{effectiveBidPct}%</span>
+                {u.bidDiscount} <span className="font-mono tabular-nums text-[var(--pub-primary)] font-bold">{effectiveBidPct}%</span>
                 {selectedScheme === 'BOUNDED_AUCTION' && <span className="text-slate-400 ml-1">{u.capped30}</span>}
               </div>
               <input
@@ -720,7 +720,7 @@ export default function SchemesGuidePage() {
                 step={1}
                 value={effectiveBidPct}
                 onChange={e => setSampleBidPct(Number(e.target.value))}
-                className="flex-1 accent-[#035b3f] cursor-pointer"
+                className="flex-1 accent-[var(--pub-primary)] cursor-pointer"
               />
             </div>
           )}
@@ -746,7 +746,7 @@ export default function SchemesGuidePage() {
             </div>
             <div className="p-3 rounded-xl bg-white border border-slate-200">
               <div className="text-slate-500 font-medium">{u.winnerNet}</div>
-              <div className="font-bold font-mono tabular-nums text-[#2642b5] mt-1 text-sm">
+              <div className="font-bold font-mono tabular-nums text-[var(--pub-primary)] mt-1 text-sm">
                 ₹{netPrizePayout.toLocaleString('en-IN')}
               </div>
             </div>
@@ -754,15 +754,15 @@ export default function SchemesGuidePage() {
               <div className="text-slate-500 font-medium">
                 {selectedScheme === 'ACCUMULATION' ? u.surplusRes : u.divMember}
               </div>
-              <div className="font-bold font-mono tabular-nums text-[#035b3f] mt-1 text-sm">
+              <div className="font-bold font-mono tabular-nums text-[var(--pub-secondary)] mt-1 text-sm">
                 {selectedScheme === 'ACCUMULATION'
                   ? `₹${surplusAdded.toLocaleString('en-IN')}`
                   : `₹${perMemberDividend.toLocaleString('en-IN')}`}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-[#a9efb3]/30 border border-[#39bf54]/40">
-              <div className="text-[#035b3f] font-semibold">{u.memberNetDue}</div>
-              <div className="font-bold font-mono tabular-nums text-[#035b3f] mt-1 text-sm">
+            <div className="p-3 rounded-xl bg-[var(--pub-tint-primary)] border border-[var(--pub-border-primary)]">
+              <div className="text-[var(--pub-primary)] font-semibold">{u.memberNetDue}</div>
+              <div className="font-bold font-mono tabular-nums text-[var(--pub-primary)] mt-1 text-sm">
                 ₹{memberNetDue.toLocaleString('en-IN')}
               </div>
             </div>
@@ -780,8 +780,8 @@ export default function SchemesGuidePage() {
         </div>
 
         {/* Live Concrete Example Breakdown */}
-        <div className="p-6 rounded-2xl bg-[#5290b5]/10 border border-[#5290b5]/30">
-          <div className="flex items-center gap-2 text-xs font-bold tracking-normal text-[#2642b5] mb-4">
+        <div className="p-6 rounded-2xl bg-[var(--pub-tint-primary)] border border-[var(--pub-border-primary)]">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-normal text-[var(--pub-primary)] mb-4">
             <Sparkles size={15} /> {u.exampleTitle}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs font-medium">
@@ -799,11 +799,11 @@ export default function SchemesGuidePage() {
             </div>
             <div>
               <div className="text-slate-400 text-xs font-bold uppercase">{u.exPayout}</div>
-              <div className="font-bold text-[#2642b5] mt-0.5">{activeScheme.example.netPayout}</div>
+              <div className="font-bold text-[var(--pub-primary)] mt-0.5">{activeScheme.example.netPayout}</div>
             </div>
             <div className="col-span-2 sm:col-span-1">
               <div className="text-slate-400 text-xs font-bold uppercase">{u.exDue}</div>
-              <div className="font-bold text-[#035b3f] mt-0.5">{activeScheme.example.memberDue}</div>
+              <div className="font-bold text-[var(--pub-secondary)] mt-0.5">{activeScheme.example.memberDue}</div>
             </div>
           </div>
         </div>
@@ -811,13 +811,13 @@ export default function SchemesGuidePage() {
         {/* Pros & Cons / Operator Considerations */}
         <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
           <div>
-            <h4 className="text-xs font-bold tracking-normal text-[#035b3f] flex items-center gap-1.5 mb-3">
-              <CheckCircle2 size={15} className="text-[#39bf54]" /> {u.prosTitle}
+            <h4 className="text-xs font-bold tracking-normal text-[var(--pub-secondary)] flex items-center gap-1.5 mb-3">
+              <CheckCircle2 size={15} className="text-[var(--pub-green)]" /> {u.prosTitle}
             </h4>
             <ul className="space-y-2">
               {activeScheme.pros.map((pro, i) => (
                 <li key={i} className="text-xs text-slate-600 font-medium flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#39bf54] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--pub-green)] mt-1.5 shrink-0" />
                   <span>{pro}</span>
                 </li>
               ))}
@@ -841,9 +841,9 @@ export default function SchemesGuidePage() {
       </div>
 
       {/* ── Statutory & Audit Compliance (Clean Seyon Light Card) ── */}
-      <section className="p-5 p-6 rounded-2xl bg-white border-2 border-[#035b3f]/25 shadow-md space-y-6">
+      <section className="p-5 p-6 rounded-2xl bg-white border-2 border-[var(--pub-border-primary)] shadow-md space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#a9efb3]/35 text-[#035b3f] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[var(--pub-tint-primary)] text-[var(--pub-primary)] flex items-center justify-center">
             <ShieldCheck size={22} />
           </div>
           <div>

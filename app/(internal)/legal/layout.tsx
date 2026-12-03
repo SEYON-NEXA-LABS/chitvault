@@ -7,7 +7,7 @@ import { APP_VERSION, APP_COMMIT_ID } from '@/lib/utils'
 
 export default function LegalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#F7FBF8] text-slate-900 flex flex-col justify-between selection:bg-[#035b3f] selection:text-white">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-slate-900 flex flex-col justify-between selection:bg-[var(--pub-primary)] selection:text-white">
       <PublicHeader subtitle="Legal & Compliance" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
@@ -25,12 +25,12 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-5 text-xs font-semibold">
-              <Link href="/" className="hover:text-[#035b3f] transition-colors">Home</Link>
-              <Link href="/schemes" className="hover:text-[#035b3f] transition-colors">Chit Schemes</Link>
-              <Link href="/plans" className="hover:text-[#035b3f] transition-colors">Plans</Link>
-              <Link href="/legal/terms" className="hover:text-[#035b3f] transition-colors">Terms of Service</Link>
-              <Link href="/legal/disclaimer" className="hover:text-[#035b3f] transition-colors">Regulatory Disclaimer</Link>
-              <Link href="/legal/privacy" className="hover:text-[#035b3f] transition-colors">Privacy Policy</Link>
+              <Link href="/" className="hover:text-[var(--pub-primary)] transition-colors">Home</Link>
+              <Link href="/schemes" className="hover:text-[var(--pub-primary)] transition-colors">Chit Schemes</Link>
+              <Link href="/plans" className="hover:text-[var(--pub-primary)] transition-colors">Plans</Link>
+              <Link href="/legal/terms" className="hover:text-[var(--pub-primary)] transition-colors">Terms of Service</Link>
+              <Link href="/legal/disclaimer" className="hover:text-[var(--pub-primary)] transition-colors">Regulatory Disclaimer</Link>
+              <Link href="/legal/privacy" className="hover:text-[var(--pub-primary)] transition-colors">Privacy Policy</Link>
             </div>
           </div>
 
@@ -39,7 +39,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
               &copy; {new Date().getFullYear()} <span className="font-bold text-slate-700" translate="no">CHITVAULT</span>. All rights reserved.
             </p>
             <p className="text-xs text-slate-500 font-medium">
-              Developed by <span className="text-slate-700 font-semibold" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#2642b5] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
+              Developed by <span className="text-slate-700 font-semibold" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--pub-primary)] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
             </p>
           </div>
         </div>

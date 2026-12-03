@@ -32,7 +32,7 @@ export default function SchemesLayout({ children }: { children: React.ReactNode 
   const c = LAYOUT_COPY[lang] || LAYOUT_COPY.en
 
   return (
-    <div className="min-h-screen bg-[#F7FBF8] text-slate-900 flex flex-col justify-between selection:bg-[#035b3f] selection:text-white">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-slate-900 flex flex-col justify-between selection:bg-[var(--pub-primary)] selection:text-white">
       <PublicHeader />
 
       <main className="flex-1">
@@ -51,12 +51,12 @@ export default function SchemesLayout({ children }: { children: React.ReactNode 
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-5 text-xs font-semibold">
-              <Link href={`/?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.home}</Link>
-              <Link href={`/schemes?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.schemes}</Link>
-              <Link href={`/plans?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.plans}</Link>
-              <Link href={`/legal/terms?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.terms}</Link>
-              <Link href={`/legal/disclaimer?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.disclaimer}</Link>
-              <Link href={`/legal/privacy?lang=${lang}`} className="hover:text-[#035b3f] transition-colors">{c.privacy}</Link>
+              <Link href={`/?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.home}</Link>
+              <Link href={`/schemes?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.schemes}</Link>
+              <Link href={`/plans?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.plans}</Link>
+              <Link href={`/legal/terms?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.terms}</Link>
+              <Link href={`/legal/disclaimer?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.disclaimer}</Link>
+              <Link href={`/legal/privacy?lang=${lang}`} className="hover:text-[var(--pub-primary)] transition-colors">{c.privacy}</Link>
             </div>
           </div>
 
@@ -65,7 +65,7 @@ export default function SchemesLayout({ children }: { children: React.ReactNode 
               &copy; {new Date().getFullYear()} <span className="font-bold text-slate-700" translate="no">CHITVAULT</span>. All rights reserved.
             </p>
             <p className="text-xs text-slate-500 font-medium">
-              Developed by <span className="text-slate-700 font-semibold" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#2642b5] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
+              Developed by <span className="text-slate-700 font-semibold" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--pub-primary)] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
             </p>
           </div>
         </div>

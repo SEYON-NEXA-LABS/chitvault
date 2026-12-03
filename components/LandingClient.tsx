@@ -225,11 +225,11 @@ export function LandingClient() {
   const c = COPY[lang] || COPY.en
 
   return (
-    <div className="min-h-screen bg-[#F7FBF8] text-slate-900 flex flex-col justify-between selection:bg-[#035b3f] selection:text-white">
+    <div className="min-h-screen bg-[var(--pub-bg)] text-slate-900 flex flex-col justify-between selection:bg-[var(--pub-primary)] selection:text-white">
       <PublicHeader />
 
       {/* ── Compact Split Hero & Live Ledger Preview ── */}
-      <section className="py-8 sm:py-10 px-4 sm:px-6 bg-[#F7FBF8]">
+      <section className="py-8 sm:py-10 px-4 sm:px-6 bg-[var(--pub-bg)]">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Left: Value Prop & Actions */}
           <div className="lg:col-span-6">
@@ -243,14 +243,14 @@ export function LandingClient() {
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <Link 
                 href={`/start-trial?lang=${lang}`} 
-                className="px-5 py-2.5 rounded-xl bg-[#035b3f] hover:bg-[#2642b5] text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors"
               >
                 <span>{c.hero.ctaPrimary}</span>
                 <ArrowRight size={16} />
               </Link>
               <Link 
                 href={`/plans?lang=${lang}`} 
-                className="text-sm font-semibold text-[#2642b5] hover:text-[#035b3f] hover:underline px-2 py-2 transition-colors"
+                className="text-sm font-semibold text-[var(--pub-secondary)] hover:text-[var(--pub-primary)] hover:underline px-2 py-2 transition-colors"
               >
                 {c.hero.ctaSecondary}
               </Link>
@@ -258,30 +258,30 @@ export function LandingClient() {
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-medium text-slate-700">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#39bf54] shrink-0" /> {c.hero.b1}
+                <CheckCircle2 size={14} className="text-[var(--pub-green)] shrink-0" /> {c.hero.b1}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#39bf54] shrink-0" /> {c.hero.b2}
+                <CheckCircle2 size={14} className="text-[var(--pub-green)] shrink-0" /> {c.hero.b2}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#39bf54] shrink-0" /> {c.hero.b3}
+                <CheckCircle2 size={14} className="text-[var(--pub-green)] shrink-0" /> {c.hero.b3}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#39bf54] shrink-0" /> {c.hero.b4}
+                <CheckCircle2 size={14} className="text-[var(--pub-green)] shrink-0" /> {c.hero.b4}
               </span>
             </div>
           </div>
 
           {/* Right: Compact Live Ledger Console Preview */}
-          <div id="interactive-preview" className="lg:col-span-6 rounded-xl border border-[#5290b5]/30 bg-white shadow-sm p-4 relative overflow-hidden">
+          <div id="interactive-preview" className="lg:col-span-6 rounded-xl border border-[var(--pub-border-primary)] bg-white shadow-sm p-4 relative overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div>
                 <div className="text-sm font-bold text-slate-900">{c.preview.title}</div>
                 <div className="text-xs text-slate-500">{c.preview.sub}</div>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums">
-                <span className="px-2 py-0.5 rounded-md bg-[#a9efb3]/40 text-[#035b3f] font-semibold border border-[#39bf54]/30">{c.preview.badgeRecorded}</span>
-                <span className="px-2 py-0.5 rounded-md bg-[#5290b5]/15 text-[#2642b5] font-medium">{c.preview.badgeFee}</span>
+                <span className="px-2 py-0.5 rounded-md bg-[var(--pub-tint-primary)] text-[var(--pub-primary)] font-semibold border border-[var(--pub-border-primary)]">{c.preview.badgeRecorded}</span>
+                <span className="px-2 py-0.5 rounded-md bg-[var(--pub-tint-secondary)] text-[var(--pub-secondary)] font-medium">{c.preview.badgeFee}</span>
               </div>
             </div>
 
@@ -301,14 +301,14 @@ export function LandingClient() {
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
                 <div className="text-xs font-medium text-slate-500">{c.preview.c3Label}</div>
-                <div className="text-xl font-bold font-mono tabular-nums text-[#2642b5] mt-0.5">₹7,20,000</div>
-                <div className="text-xs text-[#5290b5] font-medium mt-0.5">{c.preview.c3Sub}</div>
+                <div className="text-xl font-bold font-mono tabular-nums text-[var(--pub-secondary)] mt-0.5">₹7,20,000</div>
+                <div className="text-xs text-[var(--pub-accent)] font-medium mt-0.5">{c.preview.c3Sub}</div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#a9efb3]/25 border border-[#39bf54]/35">
-                <div className="text-xs font-medium text-[#035b3f]">{c.preview.c4Label}</div>
-                <div className="text-xl font-bold font-mono tabular-nums text-[#035b3f] mt-0.5">₹38,500</div>
-                <div className="text-xs text-[#035b3f] font-medium mt-0.5">{c.preview.c4Sub}</div>
+              <div className="p-3 rounded-xl bg-[var(--pub-tint-primary)] border border-[var(--pub-border-primary)]">
+                <div className="text-xs font-medium text-[var(--pub-primary)]">{c.preview.c4Label}</div>
+                <div className="text-xl font-bold font-mono tabular-nums text-[var(--pub-primary)] mt-0.5">₹38,500</div>
+                <div className="text-xs text-[var(--pub-primary)] font-medium mt-0.5">{c.preview.c4Sub}</div>
               </div>
             </div>
 
@@ -316,11 +316,11 @@ export function LandingClient() {
             <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="flex items-center justify-between text-xs font-semibold mb-2">
                 <span className="text-slate-700">{c.preview.streakTitle}</span>
-                <span className="text-[#5290b5] font-mono tabular-nums">{c.preview.streakCount}</span>
+                <span className="text-[var(--pub-accent)] font-mono tabular-nums">{c.preview.streakCount}</span>
               </div>
               <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
                 {[...Array(7)].map((_, i) => (
-                  <div key={i} className="flex-1 min-w-[26px] h-7 rounded-md bg-[#035b3f] text-white flex items-center justify-center text-xs font-mono font-semibold">
+                  <div key={i} className="flex-1 min-w-[26px] h-7 rounded-md bg-[var(--pub-primary)] text-white flex items-center justify-center text-xs font-mono font-semibold">
                     M{i+1}
                   </div>
                 ))}
@@ -351,9 +351,9 @@ export function LandingClient() {
             {c.features.items.map((item, idx) => {
               const Icon = FEATURE_ICONS[idx] || Gavel
               return (
-                <div key={idx} className="p-4 rounded-xl bg-[#F7FBF8] border border-[#5290b5]/25">
+                <div key={idx} className="p-4 rounded-xl bg-[var(--pub-bg)] border border-[var(--pub-border-primary)]">
                   <div className="flex items-center gap-2.5 mb-2">
-                    <Icon size={18} strokeWidth={1.75} className="text-[#035b3f] shrink-0" />
+                    <Icon size={18} strokeWidth={1.75} className="text-[var(--pub-primary)] shrink-0" />
                     <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
@@ -365,7 +365,7 @@ export function LandingClient() {
       </section>
 
       {/* ── 3-Step Workflow ── */}
-      <section id="how-it-works" className="py-10 px-4 sm:px-6 bg-[#F7FBF8]">
+      <section id="how-it-works" className="py-10 px-4 sm:px-6 bg-[var(--pub-bg)]">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-6">
             <h2 className="text-xl font-bold text-slate-900 tracking-tight">
@@ -378,8 +378,8 @@ export function LandingClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {c.workflow.steps.map((s, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-white border border-[#5290b5]/25">
-                <div className="text-xs font-mono font-bold text-[#2642b5] mb-1.5">{s.num}</div>
+              <div key={idx} className="p-4 rounded-xl bg-white border border-[var(--pub-border-primary)]">
+                <div className="text-xs font-mono font-bold text-[var(--pub-secondary)] mb-1.5">{s.num}</div>
                 <h3 className="text-base font-bold text-slate-900 mb-1.5">{s.title}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
               </div>
@@ -393,7 +393,7 @@ export function LandingClient() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <ShieldCheck size={20} strokeWidth={1.75} className="text-[#035b3f] shrink-0" />
+              <ShieldCheck size={20} strokeWidth={1.75} className="text-[var(--pub-primary)] shrink-0" />
               <h2 className="text-xl font-bold text-slate-900 tracking-tight">
                 {c.compliance.heading}
               </h2>
@@ -403,22 +403,22 @@ export function LandingClient() {
             </p>
             <div className="space-y-2 text-xs font-medium text-slate-700">
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#39bf54] shrink-0" />
+                <CheckCircle2 size={15} className="text-[var(--pub-green)] shrink-0" />
                 <span>{c.compliance.p1}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#39bf54] shrink-0" />
+                <CheckCircle2 size={15} className="text-[var(--pub-green)] shrink-0" />
                 <span>{c.compliance.p2}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-[#39bf54] shrink-0" />
+                <CheckCircle2 size={15} className="text-[var(--pub-green)] shrink-0" />
                 <span>{c.compliance.p3}</span>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#F7FBF8] p-4 rounded-xl border border-[#5290b5]/30">
-            <h3 className="text-xs font-bold text-[#2642b5] mb-3">{c.compliance.formulaTitle}</h3>
+          <div className="bg-[var(--pub-bg)] p-4 rounded-xl border border-[var(--pub-border-primary)]">
+            <h3 className="text-xs font-bold text-[var(--pub-secondary)] mb-3">{c.compliance.formulaTitle}</h3>
             <div className="space-y-2.5 font-mono text-xs">
               <div className="p-3 rounded-lg bg-white border border-slate-200">
                 <div className="text-slate-500 mb-0.5">{c.compliance.f1Label}</div>
@@ -428,9 +428,9 @@ export function LandingClient() {
                 <div className="text-slate-500 mb-0.5">{c.compliance.f2Label}</div>
                 <div className="font-semibold text-slate-900">{c.compliance.f2Val}</div>
               </div>
-              <div className="p-3 rounded-lg bg-[#a9efb3]/25 border border-[#39bf54]/35">
-                <div className="text-[#035b3f] mb-0.5">{c.compliance.f3Label}</div>
-                <div className="font-semibold text-[#035b3f]">{c.compliance.f3Val}</div>
+              <div className="p-3 rounded-lg bg-[var(--pub-tint-secondary)] border border-[var(--pub-border-secondary)]">
+                <div className="text-[var(--pub-secondary)] mb-0.5">{c.compliance.f3Label}</div>
+                <div className="font-semibold text-[var(--pub-secondary)]">{c.compliance.f3Val}</div>
               </div>
             </div>
           </div>
@@ -438,7 +438,7 @@ export function LandingClient() {
       </section>
 
       {/* ── FAQ Section ── */}
-      <section id="faq" className="py-10 px-4 sm:px-6 bg-[#F7FBF8]">
+      <section id="faq" className="py-10 px-4 sm:px-6 bg-[var(--pub-bg)]">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-xl font-bold text-slate-900 tracking-tight mb-5">
             {c.faq.heading}
@@ -446,7 +446,7 @@ export function LandingClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {c.faq.items.map((item, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-white border border-[#5290b5]/25">
+              <div key={idx} className="p-4 rounded-xl bg-white border border-[var(--pub-border-primary)]">
                 <h3 className="font-bold text-sm text-slate-900 mb-1.5">{item.q}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{item.a}</p>
               </div>
@@ -457,7 +457,7 @@ export function LandingClient() {
 
       {/* ── CTA Banner ── */}
       <section className="py-8 px-4 sm:px-6 bg-white border-t border-slate-200">
-        <div className="max-w-6xl mx-auto rounded-xl bg-[#a9efb3]/20 border border-[#39bf54]/40 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto rounded-xl bg-[var(--pub-tint-primary)] border border-[var(--pub-border-primary)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-slate-900">{c.cta.heading}</h2>
             <p className="text-xs text-slate-600 mt-1">{c.cta.desc}</p>
@@ -465,14 +465,14 @@ export function LandingClient() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href={`/start-trial?lang=${lang}`}
-              className="px-5 py-2.5 rounded-xl bg-[#035b3f] hover:bg-[#2642b5] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-[var(--pub-primary)] hover:bg-[var(--pub-primary-hover)] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
             >
               <span>{c.cta.primary}</span>
               <ArrowRight size={15} />
             </Link>
             <Link
               href={`/login?lang=${lang}`}
-              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#2642b5] font-semibold text-xs sm:text-sm border border-[#5290b5]/40 transition-colors"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[var(--pub-secondary)] font-semibold text-xs sm:text-sm border border-[var(--pub-border-secondary)] transition-colors"
             >
               {c.cta.secondary}
             </Link>
@@ -481,7 +481,7 @@ export function LandingClient() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-slate-200 py-8 px-4 sm:px-6 text-xs text-slate-500 bg-[#F7FBF8]">
+      <footer className="border-t border-slate-200 py-8 px-4 sm:px-6 text-xs text-slate-500 bg-[var(--pub-bg)]">
         <div className="max-w-6xl mx-auto space-y-5">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
             <div className="flex items-center gap-2.5">
@@ -492,13 +492,13 @@ export function LandingClient() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-5 text-xs font-semibold">
-              <Link href="/schemes" className="hover:text-[#035b3f] transition-colors">{c.footer.schemes}</Link>
-              <Link href="/plans" className="hover:text-[#035b3f] transition-colors">{c.footer.plans}</Link>
-              <Link href="/legal/terms" className="hover:text-[#035b3f] transition-colors">{c.footer.terms}</Link>
-              <Link href="/legal/disclaimer" className="hover:text-[#035b3f] transition-colors">{c.footer.disclaimer}</Link>
-              <Link href="/legal/privacy" className="hover:text-[#035b3f] transition-colors">{c.footer.privacy}</Link>
-              <Link href="/login" className="hover:text-[#2642b5] transition-colors">{c.footer.signIn}</Link>
-              <Link href="/start-trial" className="text-[#035b3f] hover:underline font-bold">{c.footer.startTrial}</Link>
+              <Link href="/schemes" className="hover:text-[var(--pub-primary)] transition-colors">{c.footer.schemes}</Link>
+              <Link href="/plans" className="hover:text-[var(--pub-primary)] transition-colors">{c.footer.plans}</Link>
+              <Link href="/legal/terms" className="hover:text-[var(--pub-primary)] transition-colors">{c.footer.terms}</Link>
+              <Link href="/legal/disclaimer" className="hover:text-[var(--pub-primary)] transition-colors">{c.footer.disclaimer}</Link>
+              <Link href="/legal/privacy" className="hover:text-[var(--pub-primary)] transition-colors">{c.footer.privacy}</Link>
+              <Link href="/login" className="hover:text-[var(--pub-secondary)] transition-colors">{c.footer.signIn}</Link>
+              <Link href="/start-trial" className="text-[var(--pub-primary)] hover:underline font-bold">{c.footer.startTrial}</Link>
             </div>
           </div>
 
@@ -507,7 +507,7 @@ export function LandingClient() {
               &copy; {new Date().getFullYear()} <span className="font-bold text-slate-700" translate="no">CHITVAULT</span>. All rights reserved.
             </p>
             <p className="text-xs text-slate-500 font-medium">
-              Developed by <span className="text-slate-700 font-semibold" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#2642b5] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
+              Developed by <span className="text-slate-700 font-semibold" translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--pub-primary)] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
             </p>
           </div>
         </div>
