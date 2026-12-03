@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0038b8" />
+        <meta name="theme-color" content="#107B88" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Baloo+Thambi+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -136,14 +136,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               handleSync(msg); 
             });
 
-            // Unregister legacy PWA Service Worker if present
+            // Register lightweight PWA Service Worker tied to build version
             if ('serviceWorker' in navigator) {
-              navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                for (var i = 0; i < registrations.length; i++) {
-                  registrations[i].unregister();
-                }
-              }).catch(function(err) {
-                console.warn('SW unregistration failed: ', err);
+              window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js?b=${APP_COMMIT_ID}').catch(function(err) {
+                  console.warn('SW registration failed: ', err);
+                });
               });
             }
           })();

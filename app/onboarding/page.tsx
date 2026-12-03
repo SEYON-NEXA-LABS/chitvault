@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import type { Firm } from '@/types'
 import { ChitVaultLogo } from '@/components/ui/ChitVaultLogo'
+import { useI18n } from '@/lib/i18n/context'
 import { completeOnboardingAction } from '@/app/actions/complete-onboarding'
 import { 
   ShieldCheck, Scale, CheckCircle2, ArrowRight, ArrowLeft, 
@@ -16,6 +17,7 @@ import { APP_VERSION, APP_COMMIT_ID } from '@/lib/utils'
 export default function OnboardingPage() {
   const router = useRouter()
   const supabase = createClient()
+  const { lang, setLang } = useI18n()
   
   const [firm, setFirm] = useState<Firm | null>(null)
   const [loading, setLoading] = useState(true)
@@ -137,7 +139,27 @@ export default function OnboardingPage() {
           <div className="flex items-center gap-3">
             <ChitVaultLogo size={36} showText subtitle="Onboarding & Compliance" textClassName="text-lg text-slate-900" />
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2 py-0.5 rounded-md text-xs font-bold transition-colors ${
+                  lang === 'en' ? 'bg-white text-[#0C626D] shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('ta')}
+                className={`px-2 py-0.5 rounded-md text-xs font-bold transition-colors ${
+                  lang === 'ta' ? 'bg-white text-[#0C626D] shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                தமிழ்
+              </button>
+            </div>
             <span className="text-xs font-bold text-slate-400">Step {currentStep} of 4</span>
           </div>
         </div>

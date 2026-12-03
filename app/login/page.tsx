@@ -148,16 +148,16 @@
    }
  
    return (
-     <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] p-0 sm:p-5 overflow-x-hidden selection:bg-[var(--accent)] selection:text-white font-sans text-[#0f172a]">
+     <div className="min-h-screen flex items-center justify-center bg-[#F7FBF8] p-0 sm:p-5 overflow-x-hidden selection:bg-[#035b3f] selection:text-white font-sans text-[#0f172a]">
  
-       <div className="w-full max-w-[1100px] h-full sm:h-auto lg:min-h-[750px] flex flex-col lg:flex-row bg-white border-0 sm:border border-slate-200 rounded-none sm:rounded-[40px] overflow-hidden shadow-none sm:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.08)] relative z-10">
+       <div className="w-full max-w-[1100px] h-full sm:h-auto lg:min-h-[750px] flex flex-col lg:flex-row bg-white border-0 sm:border border-[#5290b5]/30 rounded-none sm:rounded-[40px] overflow-hidden shadow-none sm:shadow-[0_20px_50px_-12px_rgba(3,91,63,0.08)] relative z-10">
  
-         <div className="hidden lg:flex flex-[1] flex-col justify-between p-16 relative overflow-hidden bg-slate-50 border-r border-slate-100">
-           <div className="absolute top-0 left-0 w-2 h-full bg-[var(--accent)]" />
+         <div className="hidden lg:flex flex-[1] flex-col justify-between p-16 relative overflow-hidden bg-[#F7FBF8] border-r border-[#5290b5]/20">
+           <div className="absolute top-0 left-0 w-2 h-full bg-[#035b3f]" />
            
            <div className="relative z-10">
              <div className="flex items-center gap-4 mb-16">
-               <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-100">
+               <div className="p-3 bg-white rounded-2xl shadow-sm border border-[#5290b5]/25">
                  <Image src="/icons/icon-512.png" alt="Logo" width={40} height={40} className="object-contain" />
                </div>
                <span className="text-3xl font-bold text-[#0f172a] uppercase tracking-tighter font-brand">{APP_NAME}</span>
@@ -166,24 +166,24 @@
              <div className="max-w-xs">
                <h1 className="text-3xl font-bold text-[#0f172a] leading-[1.1] mb-8">
                  {t('login_welcome')} <br /> 
-                 <span className="text-[var(--accent)]">{branding.name}</span>.
+                 <span className="text-[#035b3f]">{branding.name}</span>.
                </h1>
-               <p className="text-sm text-slate-500 font-medium leading-relaxed mb-6">
+               <p className="text-sm text-slate-600 font-medium leading-relaxed mb-6">
                  {t('login_professional')}
                </p>
-               <div className="flex items-center gap-2 text-xs font-bold text-slate-400 tracking-normal">
-                 <ShieldCheck size={14} /> {t('login_external_notice')}
+               <div className="flex items-center gap-2 text-xs font-bold text-[#5290b5] tracking-normal">
+                 <ShieldCheck size={14} className="text-[#39bf54]" /> {t('login_external_notice')}
                </div>
              </div>
            </div>
  
-           <div className="relative z-10 mt-auto pt-10 border-t border-slate-200/60 flex flex-col gap-4">
+           <div className="relative z-10 mt-auto pt-10 border-t border-[#5290b5]/20 flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div className="flex flex-col">
-                  <a href={DEVELOPER_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-slate-900 tracking-normal hover:underline hover:text-[var(--accent)] transition-colors">
+                  <a href={DEVELOPER_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-slate-900 tracking-normal hover:underline hover:text-[#2642b5] transition-colors">
                     &copy; 2026 {APP_DEVELOPER}
                   </a>
-                  <span className="text-xs font-bold text-[var(--accent)] mt-0.5">Build V{APP_VERSION} - {APP_COMMIT_ID}</span>
+                  <span className="text-xs font-bold text-[#2642b5] mt-0.5">Build V{APP_VERSION} - {APP_COMMIT_ID}</span>
                 </div>
                 {/* <Badge variant="gray" className="bg-slate-200/50 text-slate-500 border-0">{t('login_audited')}</Badge> */}
               </div>
@@ -192,12 +192,12 @@
  
          <div className={cn("flex-1 flex flex-col justify-center p-6 pt-16 lg:pt-6 relative z-20 transition-transform", shake && "animate-shake")}>
            
-           <div className="absolute top-6 right-6 flex items-center gap-1 bg-slate-50/80 p-1 rounded-xl border border-slate-100 shadow-sm">
+           <div className="absolute top-6 right-6 flex items-center gap-1 bg-[#a9efb3]/25 p-1 rounded-xl border border-[#5290b5]/30 shadow-sm">
              <button
                onClick={() => setLang('en')}
                className={cn(
                  "px-3 py-1.5 rounded-lg text-xs font-bold tracking-normal transition-colors",
-                 lang === 'en' ? "bg-white text-[var(--accent)] shadow-sm border border-slate-100" : "text-slate-400 hover:text-slate-600"
+                 lang === 'en' ? "bg-white text-[#035b3f] shadow-sm border border-[#5290b5]/20" : "text-slate-500 hover:text-[#035b3f]"
                )}
              >
                EN
@@ -206,7 +206,7 @@
                onClick={() => setLang('ta')}
                className={cn(
                  "px-3 py-1.5 rounded-lg text-xs font-bold tracking-normal transition-colors",
-                 lang === 'ta' ? "bg-white text-[var(--accent)] shadow-sm border border-slate-100" : "text-slate-400 hover:text-slate-600"
+                 lang === 'ta' ? "bg-white text-[#035b3f] shadow-sm border border-[#5290b5]/20" : "text-slate-500 hover:text-[#035b3f]"
                )}
              >
                தமிழ்
@@ -290,9 +290,9 @@
                     <form onSubmit={handleSignIn} method="POST" className="space-y-8">
                       <div className="space-y-5">
                       <div className="space-y-1 group">
-                        <label className="text-xs font-bold tracking-normal text-slate-400 ml-1 group-focus-within:text-[var(--accent)] transition-colors">{t('login_email')}</label>
+                        <label className="text-xs font-bold tracking-normal text-slate-500 ml-1 group-focus-within:text-[#035b3f] transition-colors">{t('login_email')}</label>
                         <div className="relative">
-                          <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[var(--accent)] transition-colors" />
+                          <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#035b3f] transition-colors" />
                           <input
                             type="email"
                             name="email"
@@ -300,24 +300,24 @@
                             onChange={e => setSiEmail(e.target.value)}
                             placeholder="name@company.com"
                             required
-                            className="w-full pl-11 pr-4 py-4 rounded-2xl bg-slate-50 border-2 border-transparent text-slate-900 placeholder:text-slate-300 text-sm outline-none focus:border-[var(--accent)] focus:bg-white transition-colors font-medium"
+                            className="w-full pl-11 pr-4 py-4 rounded-2xl bg-slate-50 border-2 border-transparent text-slate-900 placeholder:text-slate-300 text-sm outline-none focus:border-[#035b3f] focus:bg-white transition-colors font-medium"
                           />
                         </div>
                       </div>
     
                       <div className="space-y-1 group">
                         <div className="flex items-center justify-between ml-1">
-                          <label className="text-xs font-bold tracking-normal text-slate-400 group-focus-within:text-[var(--accent)] transition-colors">{t('login_password')}</label>
+                          <label className="text-xs font-bold tracking-normal text-slate-500 group-focus-within:text-[#035b3f] transition-colors">{t('login_password')}</label>
                           <button
                             type="button"
                             onClick={() => setTab('forgot')}
-                            className="text-xs font-bold tracking-normal text-[var(--accent)] hover:opacity-70 transition-colors"
+                            className="text-xs font-bold tracking-normal text-[#2642b5] hover:text-[#035b3f] transition-colors"
                           >
                             {t('login_recovery')}
                           </button>
                         </div>
                         <div className="relative">
-                          <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[var(--accent)] transition-colors" />
+                          <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#035b3f] transition-colors" />
                           <input
                             type={showPassword ? "text" : "password"}
                             name="password"
@@ -325,7 +325,7 @@
                             onChange={e => setSiPass(e.target.value)}
                             placeholder="••••••••"
                             required
-                            className="w-full pl-11 pr-12 py-4 rounded-2xl bg-slate-50 border-2 border-transparent text-slate-900 placeholder:text-slate-300 text-sm outline-none focus:border-[var(--accent)] focus:bg-white transition-colors font-mono tracking-widest"
+                            className="w-full pl-11 pr-12 py-4 rounded-2xl bg-slate-50 border-2 border-transparent text-slate-900 placeholder:text-slate-300 text-sm outline-none focus:border-[#035b3f] focus:bg-white transition-colors font-mono tracking-widest"
                             onKeyDown={e => { if (e.key === 'Enter') handleSignIn(e as any) }}
                           />
                           <button
@@ -339,7 +339,7 @@
                       </div>
                    </div>
  
-                   <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-100 space-y-4">
+                   <div className="bg-[#a9efb3]/20 p-4 rounded-2xl border border-[#39bf54]/30 space-y-4">
                      <label className="relative flex items-center gap-3 cursor-pointer group">
                        <div className="relative">
                          <input
@@ -348,10 +348,10 @@
                            onChange={e => setSaveCreds(e.target.checked)}
                            className="peer sr-only"
                          />
-                         <div className="w-5 h-5 rounded-lg border-2 border-slate-200 bg-white transition-colors peer-checked:bg-[var(--accent)] peer-checked:border-[var(--accent)]" />
+                         <div className="w-5 h-5 rounded-lg border-2 border-slate-200 bg-white transition-colors peer-checked:bg-[#035b3f] peer-checked:border-[#035b3f]" />
                          <CheckCircle2 size={12} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white scale-0 peer-checked:scale-100 transition-transform" />
                        </div>
-                       <span className="text-xs font-bold tracking-normal text-slate-500 group-hover:text-slate-900 transition-colors">
+                       <span className="text-xs font-bold tracking-normal text-slate-600 group-hover:text-slate-900 transition-colors">
                          {t('login_save_creds')}
                        </span>
                      </label>
@@ -365,19 +365,19 @@
                            className="peer sr-only"
                          />
                          <div className={cn(
-                           "w-5 h-5 rounded-lg border-2 bg-white transition-colors peer-checked:bg-[var(--accent)] peer-checked:border-[var(--accent)]",
+                           "w-5 h-5 rounded-lg border-2 bg-white transition-colors peer-checked:bg-[#035b3f] peer-checked:border-[#035b3f]",
                            !agreed && shake ? "border-red-500" : "border-slate-200"
                          )} />
                          <CheckCircle2 size={12} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white scale-0 peer-checked:scale-100 transition-transform" />
                        </div>
                        <span className={cn(
                          "text-xs font-bold tracking-normal transition-colors leading-tight",
-                         !agreed && shake ? "text-red-500" : "text-slate-500"
+                         !agreed && shake ? "text-red-500" : "text-slate-600"
                        )}>
                          {t('login_agree_to')} {' '}
-                         <Link href='/legal/cookie-policy' className='text-[var(--accent)] hover:underline'>Cookies</Link> , {' '}
-                         <Link href="/legal/terms" className="text-[var(--accent)] hover:underline">{t('login_terms')}</Link> , {' and '}
-                         <Link href="/legal/privacy" className="text-[var(--accent)] hover:underline">{t('login_privacy')} </Link>
+                         <Link href='/legal/cookie-policy' className='text-[#2642b5] hover:underline'>Cookies</Link> , {' '}
+                         <Link href="/legal/terms" className="text-[#2642b5] hover:underline">{t('login_terms')}</Link> , {' and '}
+                         <Link href="/legal/privacy" className="text-[#2642b5] hover:underline">{t('login_privacy')} </Link>
                        </span>
                      </label>
                    </div>
@@ -385,7 +385,7 @@
                    <button
                      type="submit"
                      disabled={loading}
-                     className="w-full group py-5 rounded-2xl bg-[#0038b8] text-white font-bold tracking-normal text-sm flex items-center justify-center gap-3 transition-colors disabled:opacity-50 shadow-xl hover:bg-[#002da0]"
+                     className="w-full group py-5 rounded-2xl bg-[#035b3f] text-white font-bold tracking-normal text-sm flex items-center justify-center gap-3 transition-colors disabled:opacity-50 shadow-xl hover:bg-[#2642b5]"
                    >
                      {loading ? (
                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -400,16 +400,16 @@
                ) ) : (
                  <form onSubmit={handleForgotPassword} method="POST" className="space-y-8">
                    <div className="space-y-2 group">
-                     <label className="text-xs font-bold tracking-normal text-slate-400 ml-1">{t('login_recovery_email')}</label>
+                     <label className="text-xs font-bold tracking-normal text-slate-500 ml-1">{t('login_recovery_email')}</label>
                      <div className="relative">
-                       <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[var(--accent)] transition-colors" />
+                       <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#035b3f] transition-colors" />
                        <input
                          type="email"
                          value={fpEmail}
                          onChange={e => setFpEmail(e.target.value)}
                          placeholder="your@email.com"
                          required
-                         className="w-full pl-11 pr-4 py-4 rounded-2xl bg-slate-50 border-2 border-transparent text-slate-900 placeholder:text-slate-300 text-sm outline-none focus:border-[var(--accent)] focus:bg-white transition-colors font-medium"
+                         className="w-full pl-11 pr-4 py-4 rounded-2xl bg-slate-50 border-2 border-transparent text-slate-900 placeholder:text-slate-300 text-sm outline-none focus:border-[#035b3f] focus:bg-white transition-colors font-medium"
                        />
                      </div>
                    </div>
@@ -417,7 +417,7 @@
                    <button
                      type="submit"
                      disabled={loading}
-                     className="w-full py-5 rounded-2xl bg-[#107B88] text-white font-bold tracking-normal text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                     className="w-full py-5 rounded-2xl bg-[#035b3f] hover:bg-[#2642b5] text-white font-bold tracking-normal text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                    >
                      {loading ? 'Sending...' : t('login_send_recovery')}
                    </button>
@@ -425,7 +425,7 @@
                    <button
                      type="button"
                      onClick={() => { setTab('signin'); setError(''); setSuccess('') }}
-                     className="w-full text-center text-xs font-bold tracking-normal text-slate-400 hover:text-slate-900 transition-colors"
+                     className="w-full text-center text-xs font-bold tracking-normal text-slate-500 hover:text-[#2642b5] transition-colors"
                    >
                      &larr; {t('login_back')}
                    </button>
@@ -435,15 +435,15 @@
                <div className="pt-8 border-t border-slate-100 flex flex-col items-center gap-6">
                  <Link 
                    href="/schemes" 
-                   className="group w-full py-4 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-[#107B88] hover:text-white hover:border-[#107B88] transition-colors flex items-center justify-center gap-3"
+                   className="group w-full py-4 rounded-2xl bg-[#F7FBF8] border border-[#5290b5]/30 hover:bg-[#035b3f] hover:text-white hover:border-[#035b3f] transition-colors flex items-center justify-center gap-3"
                  >
-                   <BookOpen size={18} className="text-[var(--accent)] group-hover:text-white" />
-                   <span className="text-xs font-bold tracking-normal text-slate-600 group-hover:text-white">
+                   <BookOpen size={18} className="text-[#035b3f] group-hover:text-white" />
+                   <span className="text-xs font-bold tracking-normal text-slate-700 group-hover:text-white">
                      {t('login_schemes_guide')}
                    </span>
                  </Link>
  
-                 <Link href="/legal" className="text-xs font-bold tracking-normal text-slate-400 hover:text-slate-900 transition-colors">
+                 <Link href="/legal" className="text-xs font-bold tracking-normal text-slate-500 hover:text-[#2642b5] transition-colors">
                    {t('login_legal_hub')}
                  </Link>
                </div>

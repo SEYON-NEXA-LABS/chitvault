@@ -16,10 +16,18 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    const saved = localStorage.getItem('lang') as Lang
-    if (saved && (saved === 'en' || saved === 'ta')) {
-      setLangState(saved)
-      document.documentElement.lang = saved
+    const params = new URLSearchParams(window.location.search)
+    const urlLang = params.get('lang')
+    if (urlLang === 'en' || urlLang === 'ta') {
+      setLangState(urlLang)
+      localStorage.setItem('lang', urlLang)
+      document.documentElement.lang = urlLang
+    } else {
+      const saved = localStorage.getItem('lang') as Lang
+      if (saved && (saved === 'en' || saved === 'ta')) {
+        setLangState(saved)
+        document.documentElement.lang = saved
+      }
     }
     setMounted(true)
   }, [])

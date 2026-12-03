@@ -1,23 +1,39 @@
 {
   "name": "ChitVault",
   "short_name": "ChitVault",
-  "description": "Premium Chit Fund Management Platform",
+  "description": "Digital Ledger & Auction Management for Chit Funds",
   "start_url": "/dashboard",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0038b8",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FBFA",
+  "theme_color": "#107B88",
   "icons": [
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Record Collection",
+      "short_name": "Collect",
+      "url": "/collection",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Chit Groups",
+      "short_name": "Groups",
+      "url": "/groups",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

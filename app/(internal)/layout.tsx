@@ -165,10 +165,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     ? Math.max(0, Math.ceil((new Date(firm.trial_ends).getTime() - Date.now()) / 86400000))
     : null
 
-  // Public access check: If not logged in and on a public-allowed page, render without sidebar
+  // Public documentation & legal pages render their own PublicHeader/footer cleanly without sidebar flash
   const isPublicRoute = pathname.startsWith('/legal') || pathname.startsWith('/schemes')
-  if (!loading && !profile && isPublicRoute) {
-    return <main className="flex-1 p-5 sm:p-20 bg-white min-h-screen text-sm">{children}</main>
+  if (isPublicRoute) {
+    return <>{children}</>
   }
 
   return (
@@ -303,9 +303,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
-        <div className="flex-1 flex flex-col lg:ml-64 bg-[var(--bg)] transition-colors h-screen overflow-hidden">
-          <main className="flex-1 m-1.5 lg:m-2 bg-[var(--surface)] rounded-xl border border-[var(--border)] overflow-auto flex flex-col transition-colors">
-            <header className="sticky top-0 z-30 flex items-center justify-between px-3 py-2 border-b no-print bg-[var(--surface)]"
+        <div className="flex-1 flex flex-col lg:ml-64 bg-[var(--bg)] transition-colors h-[100dvh] overflow-hidden">
+          <main className="flex-1 lg:m-2 bg-[var(--surface)] lg:rounded-xl lg:border border-[var(--border)] overflow-auto flex flex-col transition-colors">
+            <header className="sticky top-0 z-30 flex items-center justify-between px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] border-b no-print bg-[var(--surface)]"
               style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center gap-3">
                 <button className="lg:hidden p-1.5 -ml-1 text-slate-400 hover:text-slate-900" onClick={() => setSidebarOpen(true)}>
@@ -316,6 +316,27 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </h2>
               </div>
               <div className="flex items-center gap-2">
+                <div className="flex items-center p-0.5 rounded-lg bg-[var(--surface2)] border border-[var(--border)]">
+                  <button
+                    type="button"
+                    onClick={() => setLang('en')}
+                    className={`px-2 py-0.5 rounded-md text-xs font-bold transition-colors ${
+                      lang === 'en' ? 'bg-[var(--surface)] text-[#0C626D] shadow-sm' : 'text-[var(--text3)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang('ta')}
+                    className={`px-2 py-0.5 rounded-md text-xs font-bold transition-colors ${
+                      lang === 'ta' ? 'bg-[var(--surface)] text-[#0C626D] shadow-sm' : 'text-[var(--text3)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    தமிழ்
+                  </button>
+                </div>
+
                 {hasPin ? (
                   <button onClick={lock} className="px-3 py-1 rounded-lg bg-[#107B88] text-white text-xs font-bold flex items-center gap-1.5 hover:bg-[#0C626D] transition-colors">
                     <Lock size={12} /> Lock
@@ -343,7 +364,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
             )}
 
-            <div className="flex-1 p-3 pb-28 lg:pb-3 text-sm">
+            <div className="flex-1 p-3 pb-24 lg:pb-3 text-sm">
               {children}
             </div>
           </main>

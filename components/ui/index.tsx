@@ -353,7 +353,7 @@ export function Toast({ msg, type, onClose }: {
   }, [onClose])
 
   return (
-    <div className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-xl border shadow-xl text-sm font-bold bg-white"
+    <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-xl border shadow-xl text-sm font-bold bg-white"
       style={{
         borderColor: type === 'success' ? 'var(--accent)' : 'var(--danger)',
         color: type === 'success' ? 'var(--accent)' : 'var(--danger)',
