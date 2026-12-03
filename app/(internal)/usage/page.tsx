@@ -34,7 +34,7 @@ export default function UsageHubPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-           <h1 className="text-3xl font-black text-[var(--text)] flex items-center gap-3">
+           <h1 className="text-3xl font-bold text-[var(--text)] flex items-center gap-3">
              <BarChart3 className="text-[var(--accent)]" size={32} />
              {t('usage_hub_title') || 'Usage Hub'}
            </h1>
@@ -47,7 +47,7 @@ export default function UsageHubPage() {
         </div>
         <div className="flex items-center gap-3">
           {lastUpdated && (
-            <div className="text-[10px] font-mono opacity-40 uppercase tracking-widest hidden md:block">
+            <div className="text-xs font-mono opacity-40 tracking-normal hidden md:block">
               Sync: {new Date(lastUpdated).toLocaleTimeString()}
             </div>
           )}
@@ -57,10 +57,10 @@ export default function UsageHubPage() {
         </div>
       </div>
 
-      <div className="relative group overflow-hidden rounded-3xl p-8 bg-[var(--surface2)] border-2 shadow-xl" style={{ borderColor: 'var(--border)' }}>
+      <div className="relative group overflow-hidden rounded-xl p-5 bg-[var(--surface2)] border-2 shadow-xl" style={{ borderColor: 'var(--border)' }}>
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 relative z-10">
           <div className="lg:col-span-3 flex flex-col justify-center">
-              <h2 className="text-3xl font-black mb-2 flex items-center gap-2">
+              <h2 className="text-3xl font-bold mb-2 flex items-center gap-2">
                 <ShieldCheck className="text-[var(--success)]" /> 
                 System Fidelity Dashboard
               </h2>
@@ -122,13 +122,13 @@ export default function UsageHubPage() {
                     { label: 'Edge Functions', val: stats.edge_functions, color: 'var(--danger)' },
                   ].map((item, i) => (
                     <div key={i} className="space-y-1.5">
-                      <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
+                      <div className="flex justify-between text-xs font-bold tracking-normal">
                         <span>{item.label}</span>
                         <span style={{ color: item.color }}>{formatBytes(item.val)}</span>
                       </div>
                       <div className="h-2 rounded-full bg-[var(--surface3)] overflow-hidden">
                         <div 
-                          className="h-full transition-all duration-1000" 
+                          className="h-full transition-colors duration-1000" 
                           style={{ 
                             background: item.color, 
                             width: `${(item.val / (Math.max(stats.total_estimate, 1))) * 100}%` 
@@ -170,7 +170,7 @@ export default function UsageHubPage() {
                  ))}
                  {(!data?.top_users || data.top_users.length === 0) && (
                    <Tr>
-                     <Td colSpan={4} className="text-center py-20 opacity-40 italic">
+                     <Td colSpan={4} className="text-center py-20 opacity-40">
                        No activity recorded for the current period.
                      </Td>
                    </Tr>
@@ -184,11 +184,11 @@ export default function UsageHubPage() {
           <div className="space-y-6">
              <Card title="Plan Efficiency" subtitle="Usage vs Limits">
                 <div className="p-6 space-y-6">
-                   <div className="flex flex-col items-center justify-center p-8 rounded-full border-8 border-[var(--surface3)] relative" style={{ borderColor: 'var(--surface3)' }}>
+                   <div className="flex flex-col items-center justify-center p-5 rounded-full border-8 border-[var(--surface3)] relative" style={{ borderColor: 'var(--surface3)' }}>
                       <div className="text-center">
-                         <p className="text-[10px] font-black uppercase opacity-40">Monthly Egress</p>
-                         <p className="text-3xl font-black">{((stats.total_estimate / (5 * 1024 * 1024 * 1024)) * 100).toFixed(1)}%</p>
-                         <p className="text-[10px] opacity-40 mt-1">of 5GB Allowance</p>
+                         <p className="text-xs font-bold uppercase opacity-40">Monthly Egress</p>
+                         <p className="text-3xl font-bold">{((stats.total_estimate / (5 * 1024 * 1024 * 1024)) * 100).toFixed(1)}%</p>
+                         <p className="text-xs opacity-40 mt-1">of 5GB Allowance</p>
                       </div>
                       {/* Gauge placeholder - would ideally be a circular progress svg */}
                    </div>
@@ -198,7 +198,7 @@ export default function UsageHubPage() {
                          <AlertCircle className="text-orange-500 shrink-0" size={18} />
                          <div>
                             <p className="text-xs font-bold text-orange-500">Approaching Free Limit?</p>
-                            <p className="text-[10px] opacity-70 mt-1">
+                            <p className="text-xs opacity-70 mt-1">
                                Your Supabase Free Tier has a 5GB monthly limit. Exceeding this may cause service interruptions.
                             </p>
                          </div>

@@ -42,16 +42,16 @@ export const PayoutSettlementModal: React.FC<PayoutSettlementModalProps> = ({
   return (
     <Modal open={open} onClose={onClose} title="Confirm Payout Settlement">
       <div className="space-y-6">
-        <div className="p-4 rounded-2xl border-2 flex items-center gap-4 transition-all" style={{ borderColor: 'var(--accent-border)', background: 'var(--accent-dim)' }}>
-          <div className="w-12 h-12 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-black text-xl shadow-lg ring-4 ring-[var(--accent-dim)]">
+        <div className="p-4 rounded-2xl border-2 flex items-center gap-4 transition-colors" style={{ borderColor: 'var(--accent-border)', background: 'var(--accent-dim)' }}>
+          <div className="w-12 h-12 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-xl shadow-lg ring-4 ring-[var(--accent-dim)]">
             {winner?.persons?.name?.charAt(0)}
           </div>
           <div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-[var(--accent)] opacity-60">Settling Payout For</div>
-            <div className="text-xl font-black text-[var(--text)] leading-tight">{winner?.persons?.name}</div>
+            <div className="text-xs font-bold tracking-normal text-[var(--accent)] opacity-60">Settling Payout For</div>
+            <div className="text-xl font-bold text-[var(--text)] leading-tight">{winner?.persons?.name}</div>
             <div className="flex gap-3 mt-1">
-              <Badge variant="gray" className="text-[9px] font-mono">Ticket #{winner?.ticket_no}</Badge>
-              <Badge variant="info" className="text-[9px] font-mono">{fmtMonth(settling.month, group?.start_date)}</Badge>
+              <Badge variant="gray" className="text-xs font-mono">Ticket #{winner?.ticket_no}</Badge>
+              <Badge variant="info" className="text-xs font-mono">{fmtMonth(settling.month, group?.start_date)}</Badge>
             </div>
           </div>
         </div>
@@ -68,7 +68,7 @@ export const PayoutSettlementModal: React.FC<PayoutSettlementModalProps> = ({
           </Field>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Payout Date">
             <input
               type="date"

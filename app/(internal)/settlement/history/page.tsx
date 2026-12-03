@@ -90,14 +90,14 @@ function SettlementHistoryPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-           <button onClick={() => router.push('/settlement')} className="w-12 h-12 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-center hover:bg-[var(--accent-dim)] hover:text-[var(--accent)] transition-all">
+           <button onClick={() => router.push('/settlement')} className="w-12 h-12 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-center hover:bg-[var(--accent-dim)] hover:text-[var(--accent)] transition-colors">
               <ArrowLeft size={20} />
            </button>
            <div>
-              <h1 className="text-3xl font-black tracking-tighter text-[var(--text)]">
+              <h1 className="text-3xl font-bold tracking-tighter text-[var(--text)]">
                  {t('audit_log')}
               </h1>
-              <p className="text-[var(--text-xs)] font-bold opacity-40 uppercase tracking-widest flex items-center gap-2">
+              <p className="text-[var(--text-xs)] font-bold opacity-40 tracking-normal flex items-center gap-2">
                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                  {t('history_desc')}
               </p>
@@ -110,19 +110,19 @@ function SettlementHistoryPage() {
 
       {/* Stats Summary */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-         <div className="p-8 rounded-[2.5rem] bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-between">
+         <div className="p-5 rounded-xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-between">
             <div>
-               <p className="text-[10px] font-black uppercase tracking-widest opacity-40 mb-1">Total Settled Payouts</p>
-               <p className="text-3xl font-black text-[var(--success)] tracking-tighter">{fmt(stats.totalVolume)}</p>
+               <p className="text-xs font-bold tracking-normal opacity-40 mb-1">Total Settled Payouts</p>
+               <p className="text-3xl font-bold text-[var(--success)] tracking-tighter">{fmt(stats.totalVolume)}</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                <TrendingUp size={24} />
             </div>
          </div>
-         <div className="p-8 rounded-[2.5rem] bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-between">
+         <div className="p-5 rounded-xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-between">
             <div>
-               <p className="text-[10px] font-black uppercase tracking-widest opacity-40 mb-1">Records Found</p>
-               <p className="text-3xl font-black text-[var(--info)] tracking-tighter">{stats.count}</p>
+               <p className="text-xs font-bold tracking-normal opacity-40 mb-1">Records Found</p>
+               <p className="text-3xl font-bold text-[var(--info)] tracking-tighter">{stats.count}</p>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
                <FileText size={24} />
@@ -131,9 +131,9 @@ function SettlementHistoryPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-[var(--surface2)] p-6 rounded-[2rem] border border-[var(--border)] flex flex-col lg:flex-row gap-6 lg:items-end no-print">
+      <div className="bg-[var(--surface2)] p-6 rounded-xl border border-[var(--border)] flex flex-col lg:flex-row gap-6 lg:items-end no-print">
          <div className="flex-1 space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 ml-1">{t('search_registry_placeholder') || 'Search Member'}</label>
+            <label className="text-xs font-bold tracking-normal opacity-40 ml-1">{t('search_registry_placeholder') || 'Search Member'}</label>
             <div className="relative">
                <input className={cn(inputClass, "pl-10")} style={inputStyle} value={searchTerm} onChange={e => setSearchTerm(e.target.value)} placeholder="Name or group..." />
                <Search size={18} className="absolute left-3.5 top-3 opacity-20" />
@@ -141,7 +141,7 @@ function SettlementHistoryPage() {
          </div>
 
          <div className="w-full lg:w-64 space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 ml-1">{t('select_group')}</label>
+            <label className="text-xs font-bold tracking-normal opacity-40 ml-1">{t('select_group')}</label>
             <select className={inputClass} style={inputStyle} value={selectedGroupId} onChange={e => setSelectedGroupId(e.target.value)}>
                <option value="">{t('all_groups')}</option>
                {groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -149,10 +149,10 @@ function SettlementHistoryPage() {
          </div>
 
          <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 ml-1">Date Range</label>
+            <label className="text-xs font-bold tracking-normal opacity-40 ml-1">Date Range</label>
             <div className="flex items-center gap-3">
                <input type="date" className={inputClass} style={{ ...inputStyle, padding: '10px 14px' }} value={dateRange.start} onChange={e => setDateRange(r => ({ ...r, start: e.target.value }))} />
-               <span className="text-[10px] font-black opacity-20 uppercase">to</span>
+               <span className="text-xs font-bold opacity-20 uppercase">to</span>
                <input type="date" className={inputClass} style={{ ...inputStyle, padding: '10px 14px' }} value={dateRange.end} onChange={e => setDateRange(r => ({ ...r, end: e.target.value }))} />
             </div>
          </div>
@@ -181,29 +181,29 @@ function SettlementHistoryPage() {
                      </Td>
                      <Td>
                         <div className="flex items-center gap-3">
-                           <div className="w-9 h-9 rounded-xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-center font-black text-[10px] group-hover:bg-[var(--accent)] group-hover:text-white transition-all">
+                           <div className="w-9 h-9 rounded-xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs group-hover:bg-[var(--accent)] group-hover:text-white transition-colors">
                               {(s.members?.persons?.name || 'G').charAt(0)}
                            </div>
                            <div>
-                              <div className="font-black text-xs uppercase tracking-tight">{s.members?.persons?.name || 'General Calculation'}</div>
-                              <div className="text-[10px] font-bold opacity-30 uppercase tracking-widest">{s.members?.groups?.name || 'Manual'}</div>
+                              <div className="font-bold text-xs uppercase tracking-tight">{s.members?.persons?.name || 'General Calculation'}</div>
+                              <div className="text-xs font-bold opacity-30 tracking-normal">{s.members?.groups?.name || 'Manual'}</div>
                            </div>
                         </div>
                      </Td>
                      <Td right className="text-[var(--text-xs)] font-bold opacity-40">{fmt(s.total_amount)}</Td>
-                     <Td right className="text-[var(--text-xs)] font-black text-[var(--success)]">{fmt(s.average_per_month)}</Td>
+                     <Td right className="text-[var(--text-xs)] font-bold text-[var(--success)]">{fmt(s.average_per_month)}</Td>
                      <Td right>
-                        <Badge variant="accent" className="font-black text-xs">
+                        <Badge variant="accent" className="font-bold text-xs">
                            {fmt(s.final_payout_amount)}
                         </Badge>
                      </Td>
                      <Td className="text-center">
                         <div className="flex items-center justify-center gap-1">
-                           <button className="p-2 opacity-0 group-hover:opacity-100 hover:text-[var(--accent)] transition-all">
+                           <button className="p-2 opacity-0 group-hover:opacity-100 hover:text-[var(--accent)] transition-colors">
                               <Printer size={15} />
                            </button>
                            {can('deleteSettlement') && (
-                              <button onClick={() => handleDelete(s.id)} className="p-2 opacity-0 group-hover:opacity-100 hover:text-rose-500 transition-all">
+                              <button onClick={() => handleDelete(s.id)} className="p-2 opacity-0 group-hover:opacity-100 hover:text-rose-500 transition-colors">
                                  <Trash2 size={15} />
                               </button>
                            )}
@@ -216,11 +216,11 @@ function SettlementHistoryPage() {
       </Card>
 
       {/* Persistence Note */}
-      <div className="no-print mt-10 p-10 rounded-[3rem] bg-[var(--surface2)] border border-dashed border-[var(--border)] text-center">
+      <div className="no-print mt-10 p-5 rounded-[3rem] bg-[var(--surface2)] border border-dashed border-[var(--border)] text-center">
           <div className="w-16 h-16 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center mx-auto mb-4">
              <Calculator size={32} />
           </div>
-          <h3 className="text-xl font-black tracking-tighter mb-2">Need a new calculation?</h3>
+          <h3 className="text-xl font-bold tracking-tighter mb-2">Need a new calculation?</h3>
           <p className="text-sm opacity-50 mb-6 max-w-md mx-auto">Click below to go back to the settlement calculator and generate a new payout estimate.</p>
           <Btn variant="secondary" onClick={() => router.push('/settlement')}>Go to Calculator</Btn>
       </div>

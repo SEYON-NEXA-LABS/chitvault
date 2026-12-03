@@ -53,12 +53,12 @@ export const AuctionForm: React.FC<AuctionFormProps> = ({
   checkWinnerBalance,
   t
 }) => {
-  const inputClass = "w-full bg-[var(--surface2)] border-2 border-transparent focus:border-[var(--accent)] rounded-xl px-4 py-2.5 text-sm font-bold transition-all outline-none"
+  const inputClass = "w-full bg-[var(--surface2)] border-2 border-transparent focus:border-[var(--accent)] rounded-xl px-4 py-2.5 text-sm font-bold transition-colors outline-none"
   const inputStyle = { borderColor: 'var(--border)' }
 
   return (
     <Modal open={open} onClose={onClose} title="Record Group Auction" size="lg">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Auction Month">
           <input className={inputClass} style={inputStyle} value={`Month ${aucForm.month}`} disabled />
         </Field>
@@ -78,10 +78,10 @@ export const AuctionForm: React.FC<AuctionFormProps> = ({
 
         {checkingWinner ? <div className="col-span-2 flex justify-center py-2"><Loading /></div> : winnerBalance > 0.01 && (
           <div className="col-span-2 p-4 rounded-2xl border bg-red-500/5 border-red-500/20">
-            <div className="text-red-600 font-black text-sm uppercase tracking-tight">Owes ₹{fmt(winnerBalance)} ({winnerAging} months)</div>
+            <div className="text-red-600 font-bold text-sm uppercase tracking-tight">Owes ₹{fmt(winnerBalance)} ({winnerAging} months)</div>
             <label className="flex items-center gap-2 mt-2 cursor-pointer">
               <input type="checkbox" checked={acknowledge} onChange={e => setAcknowledge(e.target.checked)} />
-              <span className="text-[10px] font-black uppercase opacity-60">I acknowledge these dues and the member is eligible to win</span>
+              <span className="text-xs font-bold uppercase opacity-60">I acknowledge these dues and the member is eligible to win</span>
             </label>
           </div>
         )}
@@ -96,39 +96,39 @@ export const AuctionForm: React.FC<AuctionFormProps> = ({
             disabled={['LOTTERY', 'FIXED_ROTATION'].includes(group?.auction_scheme)}
           />
           {['LOTTERY', 'FIXED_ROTATION'].includes(group?.auction_scheme) && (
-            <div className="text-[10px] opacity-60 mt-1 font-bold uppercase">No bidding required for this scheme. Enter 0.</div>
+            <div className="text-xs opacity-60 mt-1 font-bold uppercase">No bidding required for this scheme. Enter 0.</div>
           )}
           {calc && (
             <div className="mt-3 p-3 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] grid grid-cols-2 gap-y-2">
-              <div className="text-[9px] font-black uppercase opacity-40">Gross Discount</div>
-              <div className="text-xs font-black text-right">{fmt(calc.auction_discount)}</div>
+              <div className="text-xs font-bold uppercase opacity-40">Gross Discount</div>
+              <div className="text-xs font-bold text-right">{fmt(calc.auction_discount)}</div>
               
-              <div className="text-[9px] font-black uppercase opacity-40">Foreman Fee</div>
-              <div className="text-xs font-black text-right">{fmt(calc.commission_amt)}</div>
+              <div className="text-xs font-bold uppercase opacity-40">Foreman Fee</div>
+              <div className="text-xs font-bold text-right">{fmt(calc.commission_amt)}</div>
               
               {group?.auction_scheme === 'ACCUMULATION' && (
                 <>
-                  <div className="text-[9px] font-black uppercase opacity-40">Surplus Added</div>
-                  <div className="text-xs font-black text-right text-[var(--accent)]">{fmt(calc.auction_discount - calc.commission_amt)}</div>
+                  <div className="text-xs font-bold uppercase opacity-40">Surplus Added</div>
+                  <div className="text-xs font-bold text-right text-[var(--accent)]">{fmt(calc.auction_discount - calc.commission_amt)}</div>
                 </>
               )}
               
               {group?.auction_scheme === 'HYBRID_SPLIT' && (
                 <>
-                  <div className="text-[9px] font-black uppercase opacity-40">Surplus Added</div>
-                  <div className="text-xs font-black text-right text-orange-500">{fmt((calc.auction_discount - calc.commission_amt) * (group.surplus_split_pct || 0.5))}</div>
+                  <div className="text-xs font-bold uppercase opacity-40">Surplus Added</div>
+                  <div className="text-xs font-bold text-right text-orange-500">{fmt((calc.auction_discount - calc.commission_amt) * (group.surplus_split_pct || 0.5))}</div>
                 </>
               )}
               
               {['DIVIDEND_SHARE', 'HYBRID_SPLIT', 'BOUNDED_AUCTION', 'SEALED_TENDER', 'STEPPED_INSTALLMENT'].includes(group?.auction_scheme) && (
                 <>
-                  <div className="text-[9px] font-black uppercase opacity-40">Individual Share</div>
-                  <div className="text-xs font-black text-right text-[var(--accent)]">{fmt(calc.per_member_div)}</div>
+                  <div className="text-xs font-bold uppercase opacity-40">Individual Share</div>
+                  <div className="text-xs font-bold text-right text-[var(--accent)]">{fmt(calc.per_member_div)}</div>
                 </>
               )}
             </div>
           )}
-          {calcError && <div className="text-[10px] text-red-500 mt-1 font-bold">{calcError}</div>}
+          {calcError && <div className="text-xs text-red-500 mt-1 font-bold">{calcError}</div>}
         </Field>
       </div>
 

@@ -48,7 +48,7 @@ export function ReportActivityLog({ logs, profiles, totalCount }: { logs: any[],
       actions={
         <div className="flex items-center gap-3">
            <Btn size="sm" variant="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Prev</Btn>
-           <span className="text-[10px] font-bold opacity-60">Page {page} of {totalPages || 1}</span>
+           <span className="text-xs font-bold opacity-60">Page {page} of {totalPages || 1}</span>
            <Btn size="sm" variant="secondary" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Btn>
         </div>
       }
@@ -58,10 +58,10 @@ export function ReportActivityLog({ logs, profiles, totalCount }: { logs: any[],
         <tbody>
           {displayLogs.map(l => (
             <Tr key={l.id}>
-              <Td className="text-[10px] opacity-60"><Clock size={10} className="inline mr-1" />{new Date(l.created_at).toLocaleString()}</Td>
+              <Td className="text-xs opacity-60"><Clock size={10} className="inline mr-1" />{new Date(l.created_at).toLocaleString()}</Td>
               <Td className="font-bold text-xs">{profiles.find(p => p.id === l.user_id)?.full_name || 'System'}</Td>
               <Td><Badge variant={l.action.includes('DELETED') ? 'danger' : 'info'}>{l.action}</Badge></Td>
-              <Td className="text-[10px] font-mono opacity-80">{l.metadata ? JSON.stringify(l.metadata).substring(0, 100) + '...' : '—'}</Td>
+              <Td className="text-xs font-mono opacity-80">{l.metadata ? JSON.stringify(l.metadata).substring(0, 100) + '...' : '—'}</Td>
             </Tr>
           ))}
         </tbody>

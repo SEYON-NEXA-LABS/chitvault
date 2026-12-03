@@ -75,7 +75,7 @@ export default function LegalHubPage() {
           <ArrowLeft size={18} />
         </button>
         <div>
-          <h1 className="text-3xl font-black tracking-tight">{t('legal_title')}</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t('legal_title')}</h1>
           <p className="text-sm opacity-60 mt-1">{t('legal_desc')}</p>
         </div>
       </div>
@@ -83,8 +83,8 @@ export default function LegalHubPage() {
       {/* Policy Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {policies.map((p) => (
-          <Card key={p.id} className="group overflow-hidden hover:border-[var(--accent)] transition-all cursor-pointer" onClick={() => router.push(p.href)}>
-            <div className="p-8 flex flex-col h-full">
+          <Card key={p.id} className="group overflow-hidden hover:border-[var(--accent)] transition-colors cursor-pointer" onClick={() => router.push(p.href)}>
+            <div className="p-5 flex flex-col h-full">
               <div className="flex items-start justify-between mb-6">
                 <div className="p-3 rounded-2xl" style={{ background: p.bg, color: p.color }}>
                   {(() => {
@@ -92,7 +92,7 @@ export default function LegalHubPage() {
                     return <PIcon size={24} />
                   })()}
                 </div>
-                <ArrowRight size={20} className="opacity-0 group-hover:opacity-40 -translate-x-4 group-hover:translate-x-0 transition-all" />
+                <ArrowRight size={20} className="opacity-0 group-hover:opacity-40 -translate-x-4 group-hover:translate-x-0 transition-colors" />
               </div>
               
               <div className="flex-1">
@@ -101,7 +101,7 @@ export default function LegalHubPage() {
               </div>
 
               <div className="mt-6 pt-6 border-t border-white/5 flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-widest opacity-40">Doc Ref: CV-POL-{p.id.toUpperCase()}</span>
+                <span className="text-xs font-bold tracking-normal opacity-40">Doc Ref: CV-POL-{p.id.toUpperCase()}</span>
                 <Badge variant="gray">v1.0.0</Badge>
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function LegalHubPage() {
       </div>
 
       {/* Footer Info */}
-      <div className="p-6 rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface2)]/50">
+      <div className="p-6 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface2)]/50">
         <div className="flex items-start gap-4">
           <div className="p-2 rounded-lg bg-[var(--surface3)] text-[var(--accent)]">
             <Gavel size={20} />

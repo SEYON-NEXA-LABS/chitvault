@@ -280,12 +280,12 @@ function ReportContent() {
           <div className="space-y-4">
             {/* Searchable Member Picker with Single Unified Input */}
             <div className="max-w-xl no-print relative">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--text2)] mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-bold tracking-normal text-[var(--text2)] mb-1.5 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   <User size={13} className="text-[var(--accent)]" />
                   Select Member Statement
                 </span>
-                <span className="text-[11px] font-normal text-[var(--text3)] lowercase">
+                <span className="text-xs font-normal text-[var(--text3)] lowercase">
                   ({uniquePersons.length} members • A-Z)
                 </span>
               </label>
@@ -308,7 +308,7 @@ function ReportContent() {
                       if (!memberDropdownOpen) setMemberDropdownOpen(true)
                     }}
                     placeholder="Search by member name, phone or chit group..."
-                    className={`w-full pl-10 pr-20 py-2.5 text-sm rounded-xl border bg-[var(--surface)] text-[var(--text)] transition-all ${
+                    className={`w-full pl-10 pr-20 py-2.5 text-sm rounded-xl border bg-[var(--surface)] text-[var(--text)] transition-colors ${
                       memberDropdownOpen
                         ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/20 shadow-sm'
                         : 'border-[var(--border)] hover:border-slate-400'
@@ -347,7 +347,7 @@ function ReportContent() {
                       onClick={() => setMemberDropdownOpen(false)}
                     />
                     <div 
-                      className="absolute z-50 left-0 right-0 mt-1.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150 max-h-72 overflow-y-auto divide-y divide-[var(--border)]/50"
+                      className="absolute z-50 left-0 right-0 mt-1.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-sm overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150 max-h-72 overflow-y-auto divide-y divide-[var(--border)]/50"
                     >
                       {filteredPersons.map(([pId, info]) => {
                         const isMatch = String(info.firstMemberId) === String(selectedMemberId)
@@ -369,13 +369,13 @@ function ReportContent() {
                                   {info.person?.name || 'Member'}
                                 </span>
                                 {info.person?.phone && (
-                                  <span className="text-[11px] text-[var(--text3)] font-mono">
+                                  <span className="text-xs text-[var(--text3)] font-mono">
                                     {info.person.phone}
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-[var(--text3)] flex items-center gap-1.5 mt-0.5 flex-wrap">
-                                <span className="px-1.5 py-0.2 rounded bg-[var(--surface2)] border border-[var(--border)] font-semibold text-[10px] text-[var(--text2)]">
+                              <div className="text-xs text-[var(--text3)] flex items-center gap-1.5 mt-0.5 flex-wrap">
+                                <span className="px-1.5 py-0.2 rounded bg-[var(--surface2)] border border-[var(--border)] font-semibold text-xs text-[var(--text2)]">
                                   {info.groups.length} {info.groups.length === 1 ? 'Group' : 'Groups'}
                                 </span>
                                 <span className="truncate text-slate-500">
@@ -421,10 +421,10 @@ function ReportContent() {
   if (loading) return <Loading />
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between no-print border-b pb-4" style={{ borderColor: 'var(--border)' }}>
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 no-print border-b pb-3" style={{ borderColor: 'var(--border)' }}>
         <div className="flex flex-col">
-          <button onClick={() => router.push('/reports')} className="flex items-center gap-1 text-xs font-medium mb-1 hover:underline opacity-50">
+          <button onClick={() => router.push('/reports')} className="flex items-center gap-1 text-xs font-semibold mb-0.5 text-[var(--text3)] hover:text-[var(--text)] hover:underline">
             <ChevronLeft size={14} /> Back to Reports
           </button>
           <h1 className="text-2xl font-bold">{activeReport?.title}</h1>

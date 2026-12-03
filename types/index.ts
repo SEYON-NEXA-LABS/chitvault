@@ -23,6 +23,9 @@ export interface Firm {
   color_profile:  string | null
   register_token: string | null
   enabled_schemes: string[]
+  legal_accepted_at?: string | null
+  legal_accepted_by?: string | null
+  legal_undertaking_version?: string | null
   created_at:     string
   created_by:     string | null
   updated_at:     string | null

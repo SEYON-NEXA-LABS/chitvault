@@ -171,7 +171,7 @@ export default function TrashPage() {
 
   if (!isAdmin) return (
     <div className="flex items-center justify-center py-20 text-center">
-      <div className="bg-[var(--surface)] p-8 rounded-3xl border shadow-xl">
+      <div className="bg-[var(--surface)] p-5 rounded-xl border shadow-xl">
         <ShieldAlert size={48} className="mx-auto mb-4 text-[var(--danger)]" />
         <h2 className="text-xl font-bold mb-2">Access Restricted</h2>
         <p className="text-sm opacity-60">Only Firm Owners or Superadmins can access the recovery trash.</p>
@@ -183,7 +183,7 @@ export default function TrashPage() {
     <div className="space-y-6 max-w-6xl pb-24">
       <div className="flex items-center justify-between gap-4 flex-wrap bg-[var(--surface)] p-4 rounded-2xl border shadow-sm" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <h1 className="text-2xl font-black text-[var(--text)]">Trash & Recover</h1>
+          <h1 className="text-2xl font-bold text-[var(--text)]">Trash & Recover</h1>
           <p className="text-xs opacity-50 mt-1 flex items-center gap-1.5"><Clock size={12}/> 90-day retention policy</p>
         </div>
         <div className="flex bg-[var(--surface2)] p-1 rounded-xl border flex-wrap gap-1" style={{ borderColor: 'var(--border)' }}>
@@ -203,7 +203,7 @@ export default function TrashPage() {
 
       <TableCard title={`${activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} Archive`} subtitle={`Manage deleted ${activeTab} records.`}>
         {loading ? <Loading /> : data.length === 0 ? (
-          <Empty icon="🗑️" text={`The ${activeTab} trash is empty.`} />
+          <Empty text={`The ${activeTab} trash is empty.`} />
         ) : (
           <Table>
             <thead>
@@ -230,55 +230,55 @@ export default function TrashPage() {
                       {activeTab === 'groups' && (
                         <div>
                           <div className="font-bold">{item.name}</div>
-                          <div className="text-[10px] opacity-40">Value: {fmt(item.chit_value)} · Duration: {item.duration}m</div>
+                          <div className="text-xs opacity-40">Value: {fmt(item.chit_value)} · Duration: {item.duration}m</div>
                         </div>
                       )}
                       {activeTab === 'members' && (
                         <div>
                           <div className="font-bold">{item.persons?.name || 'Unknown'}</div>
-                          <div className="text-[10px] opacity-40">{item.groups?.name || 'No Group'} · Ticket #{item.ticket_no}</div>
+                          <div className="text-xs opacity-40">{item.groups?.name || 'No Group'} · Ticket #{item.ticket_no}</div>
                         </div>
                       )}
                       {activeTab === 'persons' && (
                         <div>
                           <div className="font-bold">{item.name}</div>
-                          <div className="text-[10px] opacity-40">{item.phone || 'No Phone'} · {item.address || 'No Address'}</div>
+                          <div className="text-xs opacity-40">{item.phone || 'No Phone'} · {item.address || 'No Address'}</div>
                         </div>
                       )}
                       {activeTab === 'payments' && (
                         <div>
                           <div className="font-bold text-[var(--success)]">{fmt(item.amount)}</div>
-                          <div className="text-[10px] opacity-40">{item.members?.persons?.name} · {item.groups?.name} (Month {item.month})</div>
+                          <div className="text-xs opacity-40">{item.members?.persons?.name} · {item.groups?.name} (Month {item.month})</div>
                         </div>
                       )}
                       {activeTab === 'auctions' && (
                         <div>
                           <div className="font-bold">Month {item.month} Auction</div>
-                          <div className="text-[10px] opacity-40">{item.groups?.name} · Winner: {item.members?.persons?.name}</div>
+                          <div className="text-xs opacity-40">{item.groups?.name} · Winner: {item.members?.persons?.name}</div>
                         </div>
                       )}
                       {activeTab === 'settlements' && (
                         <div>
                           <div className="font-bold text-[var(--danger)]">{fmt(item.total_amount)}</div>
-                          <div className="text-[10px] opacity-40">Paid to: {item.members?.persons?.name}</div>
+                          <div className="text-xs opacity-40">Paid to: {item.members?.persons?.name}</div>
                         </div>
                       )}
                       {activeTab === 'commissions' && (
                         <div>
                           <div className="font-bold text-amber-500">{fmt(item.commission_amt)}</div>
-                          <div className="text-[10px] opacity-40">{item.groups?.name} · Month {item.month}</div>
+                          <div className="text-xs opacity-40">{item.groups?.name} · Month {item.month}</div>
                         </div>
                       )}
                       {activeTab === 'denominations' && (
                         <div>
                           <div className="font-bold">{fmt(item.total)}</div>
-                          <div className="text-[10px] opacity-40">Entry Date: {fmtDate(item.entry_date)}</div>
+                          <div className="text-xs opacity-40">Entry Date: {fmtDate(item.entry_date)}</div>
                         </div>
                       )}
                       {activeTab === 'staff' && (
                         <div>
                           <div className="font-bold">{item.full_name}</div>
-                          <div className="text-[10px] opacity-40">{item.role} · {item.status}</div>
+                          <div className="text-xs opacity-40">{item.role} · {item.status}</div>
                         </div>
                       )}
                     </Td>
@@ -290,7 +290,7 @@ export default function TrashPage() {
                          <div className="flex-1 h-1.5 w-16 bg-[var(--surface2)] rounded-full overflow-hidden">
                             <div className="h-full bg-[var(--info)]" style={{ width: `${(remaining/90)*100}%` }} />
                           </div>
-                          <span className={cn("text-[10px] font-bold", remaining < 10 ? "text-[var(--danger)]" : "text-[var(--text2)]")}>
+                          <span className={cn("text-xs font-bold", remaining < 10 ? "text-[var(--danger)]" : "text-[var(--text2)]")}>
                              {remaining} days left
                           </span>
                       </div>
@@ -314,10 +314,10 @@ export default function TrashPage() {
          <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-5 duration-300">
             <div className="bg-[var(--surface)] border border-[var(--accent)] shadow-2xl rounded-2xl p-2 px-4 flex items-center gap-6 backdrop-blur-md">
                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-black text-sm">
+                  <div className="w-8 h-8 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-sm">
                      {selectedIds.size}
                   </div>
-                  <div className="text-sm font-bold opacity-60 uppercase tracking-widest">Selected</div>
+                  <div className="text-sm font-bold opacity-60 tracking-normal">Selected</div>
                </div>
                <div className="h-8 w-px bg-[var(--border)]" />
                <div className="flex items-center gap-2">

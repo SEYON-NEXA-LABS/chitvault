@@ -123,7 +123,7 @@ export default function SuperadminDashboard() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-[var(--accent)] font-bold text-xs uppercase tracking-[0.2em] mb-1">
+          <div className="flex items-center gap-2 text-[var(--accent)] font-bold text-xs tracking-normal mb-1">
             <Crown size={14} /> Control Plane
           </div>
           <h1>System Overview</h1>
@@ -161,7 +161,7 @@ export default function SuperadminDashboard() {
              <div className="relative">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-30" />
                 <input 
-                  className="pl-9 pr-4 py-2 bg-[var(--surface2)] border border-[var(--border)] rounded-xl text-xs focus:ring-1 focus:ring-[var(--accent)] outline-none w-48 transition-all"
+                  className="pl-9 pr-4 py-2 bg-[var(--surface2)] border border-[var(--border)] rounded-xl text-xs focus:ring-1 focus:ring-[var(--accent)] outline-none w-48 transition-colors"
                   placeholder="Search firms..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
@@ -172,7 +172,7 @@ export default function SuperadminDashboard() {
                   <button 
                     key={f} 
                     onClick={() => setFilter(f)}
-                    className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all ${filter === f ? 'bg-white text-[var(--text)] shadow-sm' : 'text-[var(--text3)] hover:text-[var(--text)]'}`}
+                    className={`px-3 py-1.5 text-xs font-bold tracking-normal rounded-lg transition-colors ${filter === f ? 'bg-white text-[var(--text)] shadow-sm' : 'text-[var(--text3)] hover:text-[var(--text)]'}`}
                   >
                     {f}
                   </button>
@@ -197,12 +197,12 @@ export default function SuperadminDashboard() {
               <Tr key={firm.id}>
                 <Td>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center font-black">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center font-bold">
                       {firm.name?.[0]}
                     </div>
                     <div>
                       <div className="font-bold text-sm">{firm.name}</div>
-                      <div className="text-[10px] text-sub font-mono">ID: {firm.slug}</div>
+                      <div className="text-xs text-sub font-mono">ID: {firm.slug}</div>
                     </div>
                   </div>
                 </Td>
@@ -222,11 +222,11 @@ export default function SuperadminDashboard() {
                   </Badge>
                   {firm.plan === 'perpetual' ? (
                     <div className="space-y-1 mt-1">
-                      <div className="text-[9px] text-[var(--accent)] font-black uppercase">∞ Perpetual</div>
-                      {firm.trial_ends && <div className="text-[9px] text-[var(--danger)] font-bold">AMC Due: {fmtDate(firm.trial_ends)}</div>}
+                      <div className="text-xs text-[var(--accent)] font-bold uppercase">∞ Perpetual</div>
+                      {firm.trial_ends && <div className="text-xs text-[var(--danger)] font-bold">AMC Due: {fmtDate(firm.trial_ends)}</div>}
                     </div>
                   ) : firm.trial_ends && (
-                    <div className="text-[9px] text-sub mt-1">{fmtDate(firm.trial_ends)}</div>
+                    <div className="text-xs text-sub mt-1">{fmtDate(firm.trial_ends)}</div>
                   )}
                 </Td>
                 <Td>
@@ -249,7 +249,7 @@ export default function SuperadminDashboard() {
                         }); 
                         setEditOpen(true) 
                       }}
-                      className="p-2 rounded-lg hover:bg-[var(--surface3)] text-[var(--text3)] hover:text-[var(--text)] transition-all"
+                      className="p-2 rounded-lg hover:bg-[var(--surface3)] text-[var(--text3)] hover:text-[var(--text)] transition-colors"
                       title="Edit Firm Profile"
                     >
                       <Pencil size={16} />
@@ -257,12 +257,12 @@ export default function SuperadminDashboard() {
                     <a 
                       href={`https://${firm.slug}.chitvault.in`} 
                       target="_blank" 
-                      className="p-2 rounded-lg hover:bg-[var(--surface3)] text-[var(--text3)] hover:text-[var(--accent)] transition-all"
+                      className="p-2 rounded-lg hover:bg-[var(--surface3)] text-[var(--text3)] hover:text-[var(--accent)] transition-colors"
                       title="Open Instance"
                     >
                       <ExternalLink size={16} />
                     </a>
-                    <button className="p-2 rounded-lg hover:bg-[var(--surface3)] text-[var(--text3)] transition-all">
+                    <button className="p-2 rounded-lg hover:bg-[var(--surface3)] text-[var(--text3)] transition-colors">
                       <MoreVertical size={16} />
                     </button>
                   </div>
@@ -271,7 +271,7 @@ export default function SuperadminDashboard() {
             ))}
             {displayed.length === 0 && (
               <Tr>
-                <Td colSpan={6} className="py-20 text-center text-sub italic">
+                <Td colSpan={6} className="py-20 text-center text-sub">
                   No organizations found.
                 </Td>
               </Tr>

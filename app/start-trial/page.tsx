@@ -9,7 +9,7 @@ import { APP_VERSION, APP_COMMIT_ID } from '@/lib/utils'
 import { ChitVaultLogo } from '@/components/ui/ChitVaultLogo'
 import { 
   Building2, User, Mail, Lock, Phone, MapPin, 
-  ArrowRight, ShieldCheck, CheckCircle2, AlertCircle, Loader2, Sparkles
+  ArrowRight, ShieldCheck, CheckCircle2, AlertCircle, Loader2, Sparkles, Scale
 } from 'lucide-react'
 
 export default function StartTrialPage() {
@@ -46,10 +46,10 @@ export default function StartTrialPage() {
     e.preventDefault()
     setError('')
     if (!form.fullName.trim()) return setError('Please enter your full name.')
-    if (!form.email.trim()) return setError('Please enter a valid email.')
+    if (!form.email.trim()) return setError('Please enter a valid work email.')
     if (!form.password || form.password.length < 6) return setError('Password must be at least 6 characters.')
     if (form.password !== form.confirmPassword) return setError('Passwords do not match.')
-    if (!form.agreeTerms) return setError('Please review and agree to the Terms of Service and Privacy Policy.')
+    if (!form.agreeTerms) return setError('Please review and agree to the Terms of Service & Statutory Undertaking.')
 
     setLoading(true)
     try {
@@ -70,12 +70,11 @@ export default function StartTrialPage() {
       })
 
       if (signInErr) {
-        // Redirect to login if auto-login fails
         router.push('/login?trial_started=1')
         return
       }
 
-      // 3. Take them directly to Onboarding
+      // 3. Take them directly to the new Onboarding & Legal Undertaking wizard
       window.location.href = '/onboarding'
     } catch (err: any) {
       setError(err.message || 'Something went wrong. Please try again.')
@@ -84,17 +83,22 @@ export default function StartTrialPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-[#F8FBFA] text-slate-800 flex flex-col justify-between selection:bg-[#107B88] selection:text-white">
       {/* Top Navbar */}
-      <header className="border-b border-white/5 px-6 py-4 flex items-center justify-between max-w-6xl mx-auto w-full">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <ChitVaultLogo size={36} showText subtitle="Cloud Ledger" textClassName="text-lg text-white" />
-        </Link>
-        <div className="flex items-center gap-3 text-xs">
-          <span className="text-slate-400 hidden sm:inline">Already have a vault?</span>
-          <Link href="/login" className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 font-bold text-white border border-white/10 transition-colors">
-            Sign In
+      <header className="border-b border-[#107B88]/15 bg-white px-6 py-4">
+        <div className="max-w-6xl mx-auto flex items-center justify-between w-full">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <ChitVaultLogo size={36} showText subtitle="Cloud Ledger & Auction Engine" textClassName="text-lg text-slate-900" />
           </Link>
+          <div className="flex items-center gap-3 text-xs">
+            <span className="text-slate-500 hidden sm:inline">Already registered?</span>
+            <Link 
+              href="/login" 
+              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#107B88]/10 font-bold text-slate-700 hover:text-[#0C626D] border border-slate-200 transition-colors"
+            >
+              Sign In
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -103,30 +107,32 @@ export default function StartTrialPage() {
         <div className="w-full max-w-lg">
           {/* Header pill */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold mb-3">
-              <Sparkles size={12} /> 30-Day Free Trial • No Credit Card Required
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#107B88]/10 border border-[#107B88]/20 text-[#0C626D] text-xs font-semibold mb-3 shadow-sm">
+              <Sparkles size={13} className="text-[#107B88]" /> 30-Day Free Trial • Complete Capabilities Included
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Start your ChitVault
             </h1>
-            <p className="text-sm text-slate-400 mt-2">
-              Setup takes less than 60 seconds. Digitize your auctions and member passbooks today.
+            <p className="text-sm text-slate-500 mt-2 font-medium">
+              Setup takes less than 60 seconds. Digitize your reverse auctions, member passbooks, and WhatsApp receipts.
             </p>
           </div>
 
           {/* Stepper Card */}
-          <div className="bg-[#0e131f] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          <div className="bg-white border border-[#107B88]/20 rounded-2xl p-6 sm:p-9 shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[#107B88]" />
+
             {/* Progress Bar */}
-            <div className="flex items-center gap-2 mb-6 pb-6 border-b border-white/5">
-              <div className={`flex items-center gap-2 flex-1 ${step >= 1 ? 'text-emerald-400' : 'text-slate-500'}`}>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${step >= 1 ? 'bg-emerald-500 text-black' : 'bg-white/10'}`}>
+            <div className="flex items-center gap-2 mb-6 pb-6 border-b border-slate-100">
+              <div className={`flex items-center gap-2 flex-1 ${step >= 1 ? 'text-[#0C626D]' : 'text-slate-400'}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shadow-sm ${step >= 1 ? 'bg-[#107B88] hover:bg-[#0C626D] text-white' : 'bg-slate-100 text-slate-400'}`}>
                   1
                 </div>
                 <span className="text-xs font-bold">Chit Firm</span>
               </div>
-              <div className="w-6 h-0.5 bg-white/10" />
-              <div className={`flex items-center gap-2 flex-1 ${step >= 2 ? 'text-emerald-400' : 'text-slate-500'}`}>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${step >= 2 ? 'bg-emerald-500 text-black' : 'bg-white/10'}`}>
+              <div className="w-8 h-0.5 bg-slate-200" />
+              <div className={`flex items-center gap-2 flex-1 ${step >= 2 ? 'text-[#0C626D]' : 'text-slate-400'}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shadow-sm ${step >= 2 ? 'bg-[#107B88] hover:bg-[#0C626D] text-white' : 'bg-slate-100 text-slate-400'}`}>
                   2
                 </div>
                 <span className="text-xs font-bold">Administrator</span>
@@ -134,62 +140,62 @@ export default function StartTrialPage() {
             </div>
 
             {error && (
-              <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2.5 mb-5 animate-in fade-in">
-                <AlertCircle size={16} className="shrink-0" />
-                <span>{error}</span>
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2.5 mb-5 animate-in fade-in">
+                <AlertCircle size={16} className="shrink-0 text-rose-600" />
+                <span className="font-semibold">{error}</span>
               </div>
             )}
 
             {step === 1 ? (
               <form onSubmit={handleNextStep} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                     Chit Firm / Organization Name
                   </label>
                   <div className="relative">
-                    <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       required
                       placeholder="e.g. Sri Murugan Chits"
                       value={form.firmName}
                       onChange={e => setForm({ ...form, firmName: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                       City / Town
                     </label>
                     <div className="relative">
-                      <MapPin size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                      <MapPin size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="text"
                         required
                         placeholder="e.g. Salem"
                         value={form.city}
                         onChange={e => setForm({ ...form, city: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                       Mobile Number
                     </label>
                     <div className="relative">
-                      <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                      <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="tel"
                         maxLength={10}
                         placeholder="10-digit mobile"
                         value={form.phone}
                         onChange={e => setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -197,101 +203,107 @@ export default function StartTrialPage() {
 
                 <button
                   type="submit"
-                  className="w-full mt-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/20 transition-all cursor-pointer"
+                  className="w-full mt-4 py-3.5 rounded-2xl bg-[#107B88] hover:bg-[#0C626D] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer"
                 >
-                  Continue to Admin Setup <ArrowRight size={16} />
+                  <span>Continue to Admin Setup</span>
+                  <ArrowRight size={16} />
                 </button>
               </form>
             ) : (
               <form onSubmit={handleStartTrial} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                     Your Full Name
                   </label>
                   <div className="relative">
-                    <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       required
                       placeholder="e.g. Selvakumar S."
                       value={form.fullName}
                       onChange={e => setForm({ ...form, fullName: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                     Work Email (For Login)
                   </label>
                   <div className="relative">
-                    <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="email"
                       required
                       placeholder="you@chits.com"
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                       Password
                     </label>
                     <div className="relative">
-                      <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                      <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="password"
                         required
                         placeholder="••••••••"
                         value={form.password}
                         onChange={e => setForm({ ...form, password: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 tracking-normal mb-1.5">
                       Confirm
                     </label>
                     <div className="relative">
-                      <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                      <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="password"
                         required
                         placeholder="••••••••"
                         value={form.confirmPassword}
                         onChange={e => setForm({ ...form, confirmPassword: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#07090e] border border-white/10 text-sm font-medium text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107B88] focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2">
-                  <label className="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
+                {/* Statutory & Legal Undertaking Checkbox */}
+                <div className="p-3.5 rounded-2xl bg-[#F0FDF4] border border-[#107B88]/20 space-y-2">
+                  <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={form.agreeTerms}
                       onChange={e => setForm({ ...form, agreeTerms: e.target.checked })}
-                      className="mt-0.5 rounded border-white/20 bg-[#07090e] text-emerald-500 focus:ring-0 focus:outline-none w-4 h-4 cursor-pointer"
+                      className="mt-0.5 rounded border-slate-300 text-[#107B88] focus:ring-[#107B88] w-4 h-4 cursor-pointer"
                     />
-                    <span>
-                      I have read and agree to the{' '}
-                      <Link href="/legal/terms" target="_blank" className="text-emerald-400 font-bold hover:underline">
+                    <span className="leading-relaxed">
+                      I represent an authorized chit entity and agree to ChitVault&apos;s{' '}
+                      <Link href="/legal/terms" target="_blank" className="text-[#0C626D] font-bold underline">
                         Terms of Service
-                      </Link>{' '}
-                      and{' '}
-                      <Link href="/legal/privacy" target="_blank" className="text-emerald-400 font-bold hover:underline">
+                      </Link>
+                      ,{' '}
+                      <Link href="/legal/disclaimer" target="_blank" className="text-[#0C626D] font-bold underline">
+                        Regulatory Disclaimer
+                      </Link>
+                      , and{' '}
+                      <Link href="/legal/privacy" target="_blank" className="text-[#0C626D] font-bold underline">
                         Privacy Policy
                       </Link>
-                      .
+                      . I understand ChitVault provides strictly passive, non-custodial record-keeping software.
                     </span>
                   </label>
                 </div>
@@ -301,14 +313,14 @@ export default function StartTrialPage() {
                     type="button"
                     onClick={() => setStep(1)}
                     disabled={loading}
-                    className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-bold transition-colors cursor-pointer"
+                    className="px-5 py-3 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
                   >
                     Back
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/20 transition-all cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3.5 rounded-2xl bg-[#107B88] hover:bg-[#0C626D] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {loading ? (
                       <>
@@ -316,7 +328,8 @@ export default function StartTrialPage() {
                       </>
                     ) : (
                       <>
-                        Activate 30-Day Free Trial <CheckCircle2 size={16} />
+                        <span>Activate 30-Day Free Trial</span>
+                        <CheckCircle2 size={16} />
                       </>
                     )}
                   </button>
@@ -325,27 +338,32 @@ export default function StartTrialPage() {
             )}
           </div>
 
-          {/* Guarantee Footer */}
-          <div className="mt-8 flex items-center justify-center gap-6 text-xs text-slate-500">
+          {/* Guarantee Badges */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-semibold">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-emerald-500" /> Enterprise SSL
+              <ShieldCheck size={15} className="text-[#107B88]" /> Non-Custodial Safe Harbor
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-emerald-500" /> Full Features Included
+              <CheckCircle2 size={15} className="text-[#107B88]" /> Full Capabilities
             </span>
             <span className="flex items-center gap-1.5">
-              <Sparkles size={14} className="text-emerald-500" /> Instant Activation
+              <Scale size={15} className="text-[#107B88]" /> Chit Funds Act Compliant
             </span>
           </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 px-6 py-6 text-center text-xs text-slate-500">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">
-            &copy; {new Date().getFullYear()} <span translate="no">CHITVAULT</span>. Developed by <span translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 underline decoration-dotted text-slate-300 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
+      <footer className="border-t border-slate-200 bg-white px-6 py-6 text-center text-xs text-slate-500">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <p className="text-xs font-bold text-slate-500 tracking-normal leading-relaxed">
+            &copy; {new Date().getFullYear()} <span translate="no">CHITVAULT</span>. Developed by <span translate="no">SEYON NEXA LABS</span> (A subsidiary of <Link href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#107B88] underline decoration-dotted text-slate-700 transition-colors" translate="no">NVISION SYSTEMS</Link>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
           </p>
+          <div className="flex items-center gap-4 text-xs font-bold tracking-normal text-slate-400">
+            <Link href="/plans" className="hover:text-[#107B88] transition-colors">Pricing Plans</Link>
+            <Link href="/legal/terms" className="hover:text-[#107B88] transition-colors">Terms</Link>
+            <Link href="/legal/disclaimer" className="hover:text-[#107B88] transition-colors">Compliance</Link>
+          </div>
         </div>
       </footer>
     </div>

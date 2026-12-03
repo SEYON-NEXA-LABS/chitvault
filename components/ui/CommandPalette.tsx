@@ -69,11 +69,11 @@ export function CommandPalette() {
     { id: 'dash', title: t('nav_dashboard'), icon: LayoutDashboard, category: 'Pages', action: () => router.push('/dashboard') },
     { id: 'groups', title: t('nav_groups'), icon: UsersRound, category: 'Pages', action: () => router.push('/groups') },
     { id: 'members', title: t('nav_members'), icon: Users, category: 'Pages', action: () => router.push('/members') },
-    { id: 'payments', title: t('nav_payments'), icon: CreditCard, category: 'Pages', action: () => router.push('/payments') },
+    { id: 'payments', title: t('nav_payments'), icon: CreditCard, category: 'Pages', action: () => router.push('/collection') },
     { id: 'auctions', title: t('nav_auctions'), icon: Gavel, category: 'Pages', action: () => router.push('/auctions') },
     { id: 'trash', title: t('nav_trash'), icon: Archive, category: 'Pages', action: () => router.push('/trash') },
     
-    { id: 'new_payment', title: t('record_payment'), icon: PlusCircle, category: 'Actions', action: () => router.push('/payments?new=true') },
+    { id: 'new_payment', title: t('record_payment'), icon: PlusCircle, category: 'Actions', action: () => router.push('/collection') },
     { id: 'new_group', title: t('new_group'), icon: PlusCircle, category: 'Actions', action: () => router.push('/groups?new=true') },
   ], [router, t])
 
@@ -138,7 +138,7 @@ export function CommandPalette() {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] px-4 sm:px-6"
-      style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(8px)' }}
+      style={{ background: 'rgba(15, 23, 42, 0.4)' }}
       onClick={() => setIsOpen(false)}>
       
       <div 
@@ -155,7 +155,7 @@ export function CommandPalette() {
             value={query}
             onChange={e => { setQuery(e.target.value); setSelectedIndex(0) }}
           />
-          <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[var(--surface2)] border border-[var(--border)] text-[10px] font-bold opacity-50 uppercase tracking-widest leading-none">
+          <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[var(--surface2)] border border-[var(--border)] text-xs font-bold text-[var(--text3)] tracking-normal leading-none">
             ESC
           </div>
         </div>
@@ -174,7 +174,7 @@ export function CommandPalette() {
                 
                 return (
                   <div key={cat} className="space-y-1">
-                    <div className="px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] opacity-30">
+                    <div className="px-3 py-1 text-xs font-bold tracking-normal text-[var(--text3)]">
                       {cat}
                     </div>
                     {catItems.map((item) => {
@@ -188,7 +188,7 @@ export function CommandPalette() {
                           onClick={() => { item.action(); setIsOpen(false); setQuery('') }}
                           onMouseEnter={() => setSelectedIndex(overallIndex)}
                           className={cn(
-                            "flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-all border",
+                            "flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors border",
                             isSelected 
                               ? "bg-[var(--accent)] text-white border-[var(--accent)] shadow-lg scale-[1.02]" 
                               : "border-transparent hover:bg-[var(--surface2)]"
@@ -204,7 +204,7 @@ export function CommandPalette() {
                             <div>
                               <div className="text-sm font-bold leading-tight">{item.title}</div>
                               {item.subtitle && (
-                                <div className={cn("text-[10px] leading-tight mt-0.5", isSelected ? "text-white/70" : "opacity-40")}>
+                                <div className={cn("text-xs leading-tight mt-0.5", isSelected ? "text-white/80" : "text-[var(--text3)]")}>
                                   {item.subtitle}
                                 </div>
                               )}
@@ -221,7 +221,7 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="px-4 py-3 border-t flex items-center justify-between text-[10px] font-black uppercase tracking-widest opacity-40 select-none" style={{ borderColor: 'var(--border)' }}>
+        <div className="px-4 py-2.5 border-t flex items-center justify-between text-xs font-semibold text-[var(--text3)] select-none" style={{ borderColor: 'var(--border)' }}>
           <div className="flex items-center gap-4">
              <span className="flex items-center gap-1.5"><kbd className="px-1.5 py-0.5 rounded bg-[var(--surface2)] border">↑↓</kbd> Navigate</span>
              <span className="flex items-center gap-1.5"><kbd className="px-1.5 py-0.5 rounded bg-[var(--surface2)] border">↵</kbd> Select</span>

@@ -34,8 +34,8 @@ export function GroupBadge({
   const Icon = theme.icon
 
   const sizeClasses = {
-    xs: 'text-[10px] px-1.5 py-0.5 gap-1',
-    sm: 'text-[11px] px-2 py-0.5 gap-1.5',
+    xs: 'text-xs px-1.5 py-0.5 gap-1',
+    sm: 'text-xs px-2 py-0.5 gap-1.5',
     md: 'text-xs px-2.5 py-1 gap-2'
   }
 
@@ -48,7 +48,7 @@ export function GroupBadge({
   return (
     <span
       onClick={onClick}
-      className={`inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface2)] font-medium text-[var(--text)] transition-all ${sizeClasses[size]} ${
+      className={`inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface2)] font-medium text-[var(--text)] transition-colors ${sizeClasses[size]} ${
         onClick ? 'cursor-pointer hover:bg-[var(--surface3)]' : ''
       } ${className}`}
     >
@@ -59,7 +59,7 @@ export function GroupBadge({
       )}
       
       {showShortCode && (
-        <span className="font-mono text-[9px] font-black uppercase px-1 py-0.2 rounded bg-[var(--surface)] border border-[var(--border)] tracking-tight">
+        <span className="font-mono text-xs font-bold uppercase px-1 py-0.2 rounded bg-[var(--surface)] border border-[var(--border)] tracking-tight">
           {theme.shortCode}
         </span>
       )}
@@ -67,11 +67,11 @@ export function GroupBadge({
       <span className="font-bold truncate">{groupName}</span>
 
       {showTicket && ticketNo != null && (
-        <span className="text-[10px] opacity-75 font-mono">#{ticketNo}</span>
+        <span className="text-xs opacity-75 font-mono">#{ticketNo}</span>
       )}
 
       {amount && (
-        <span className="font-black font-mono text-[var(--text)] opacity-90">
+        <span className="font-bold font-mono text-[var(--text)] opacity-90">
           ({amount})
         </span>
       )}

@@ -22,7 +22,7 @@ export function ChitVaultLogo({
   return (
     <div className={cn('inline-flex items-center gap-3', className)}>
       <div 
-        className="relative shrink-0 overflow-hidden transition-transform hover:scale-105 duration-300 rounded-xl"
+        className="relative shrink-0 overflow-hidden transition-transform duration-300 rounded-xl"
         style={{ width: numericSize, height: numericSize }}
       >
         <Image
@@ -39,7 +39,7 @@ export function ChitVaultLogo({
         <div className="flex flex-col">
           <span
             className={cn(
-              'font-brand tracking-wider text-[#1e3360] leading-none select-none font-black',
+              'font-brand tracking-wider text-[#1e3360] leading-none select-none font-bold',
               textClassName || 'text-xl'
             )}
             translate="no"
@@ -47,7 +47,7 @@ export function ChitVaultLogo({
             ChitVault
           </span>
           {subtitle && (
-            <span className="text-[10px] font-bold text-[#1e3360]/60 uppercase tracking-widest leading-none mt-1 select-none">
+            <span className="text-xs font-bold text-[#1e3360]/60 tracking-normal leading-none mt-1 select-none">
               {subtitle}
             </span>
           )}

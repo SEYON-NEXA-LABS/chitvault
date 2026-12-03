@@ -231,23 +231,23 @@ function AdminDashboard() {
         {/* Revenue Analytics Header */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, marginBottom: 30 }}>
           <div style={{ ...sty.card, borderLeft: '4px solid var(--accent)', position: 'relative', overflow: 'hidden' }}>
-            <div style={{ fontSize: 11, color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>💰 Total Startup Revenue</div>
+            <div style={{ fontSize: 11, color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Total Startup Revenue</div>
             <div style={{ fontSize: 26, fontWeight: 900, color: 'var(--text)' }}>{fmtCurrency(revStats.setup)}</div>
             <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>Total One-time Setup Fees Collected</div>
             <div style={{ position: 'absolute', right: -10, bottom: -10, opacity: 0.05, transform: 'rotate(-15deg)' }}><Copy size={80} /></div>
           </div>
           <div style={{ ...sty.card, borderLeft: '4px solid var(--success)' }}>
-            <div style={{ fontSize: 11, color: 'var(--success)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>🔄 Projected Annual AMC</div>
+            <div style={{ fontSize: 11, color: 'var(--success)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Projected Annual AMC</div>
             <div style={{ fontSize: 26, fontWeight: 900, color: 'var(--text)' }}>{fmtCurrency(revStats.amc)}</div>
             <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>Recurring Revenue from all Firms</div>
           </div>
           <div style={{ ...sty.card, borderLeft: '4px solid var(--danger)' }}>
-            <div style={{ fontSize: 11, color: 'var(--danger)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>☁️ Hosting Overhead</div>
+            <div style={{ fontSize: 11, color: 'var(--danger)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>☁Hosting Overhead</div>
             <div style={{ fontSize: 26, fontWeight: 900, color: 'var(--text)' }}>{fmtCurrency(revStats.hosting)}</div>
             <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>Hostinger + Supabase (Yearly Cost)</div>
           </div>
           <div style={{ ...sty.card, borderLeft: `4px solid ${revStats.profit > 0 ? 'var(--accent)' : 'var(--text3)'}`, background: revStats.profit > 0 ? 'rgba(201,168,76,0.05)' : 'var(--surface)' }}>
-            <div style={{ fontSize: 11, color: 'var(--text2)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>📈 Net Yearly Profit</div>
+            <div style={{ fontSize: 11, color: 'var(--text2)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Net Yearly Profit</div>
             <div style={{ fontSize: 26, fontWeight: 900, color: revStats.profit > 0 ? 'var(--accent)' : 'var(--text)' }}>{fmtCurrency(revStats.profit)}</div>
             <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>Profit AFTER all expenses are paid</div>
           </div>
@@ -363,7 +363,7 @@ function AdminDashboard() {
 
             {/* Billing Guide Card */}
             <div style={sty.card}>
-              <div style={{ fontWeight: 700, marginBottom: 14, fontSize: 13, color: 'var(--info)', textTransform: 'uppercase', letterSpacing: 0.5 }}>📋 Manual Billing Guide</div>
+              <div style={{ fontWeight: 700, marginBottom: 14, fontSize: 13, color: 'var(--info)', textTransform: 'uppercase', letterSpacing: 0.5 }}>Manual Billing Guide</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
                 <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.8 }}>
                   <div className="flex items-start gap-2 mb-2">
@@ -402,7 +402,7 @@ function AdminDashboard() {
                 ) : activities.map((a, i) => (
                   <div key={a.id} style={{ padding: '14px 20px', borderBottom: i === activities.length - 1 ? 'none' : '1px solid var(--border)', display: 'flex', gap: 12 }}>
                     <div style={{ width: 32, height: 32, borderRadius: '50%', background: a.event_type === 'firm_created' ? 'var(--info-dim)' : 'var(--surface3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <span style={{ fontSize: 14 }}>{a.event_type === 'firm_created' ? '🏢' : '⚙️'}</span>
+                      <span style={{ fontSize: 14 }}>{a.event_type === 'firm_created' ? '' : '⚙'}</span>
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)' }}>
@@ -418,7 +418,7 @@ function AdminDashboard() {
 
             {/* Plan Reference Sidebar */}
             <div style={sty.card}>
-              <div style={{ fontWeight: 700, marginBottom: 14, fontSize: 12, color: 'var(--info)', textTransform: 'uppercase', letterSpacing: 0.5 }}>💎 Plan Pricing</div>
+              <div style={{ fontWeight: 700, marginBottom: 14, fontSize: 12, color: 'var(--info)', textTransform: 'uppercase', letterSpacing: 0.5 }}>Plan Pricing</div>
               <div className="space-y-3">
                 {(Object.keys(PLAN_LIMITS) as Array<keyof typeof PLAN_LIMITS>).map(p => {
                   const plan = PLAN_LIMITS[p]
@@ -448,7 +448,7 @@ function AdminDashboard() {
 
           {/* Section 1: Business Profile */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] opacity-40">Section 1: Business Profile</h3>
+            <h3 className="text-xs font-bold tracking-normal opacity-40">Section 1: Business Profile</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-5 rounded-2xl bg-[var(--surface2)] border border-[var(--border)]">
               <div className="md:col-span-2">
                 <Field label="Business Name *">
@@ -466,7 +466,7 @@ function AdminDashboard() {
 
           {/* Section 2: Owner Credentials */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] opacity-40">Section 2: Owner Credentials</h3>
+            <h3 className="text-xs font-bold tracking-normal opacity-40">Section 2: Owner Credentials</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-5 rounded-2xl bg-[var(--surface2)] border border-[var(--border)]">
               <div className="md:col-span-2">
                 <Field label="Owner Name">
@@ -484,7 +484,7 @@ function AdminDashboard() {
 
           {/* Section 3: Initial Config */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] opacity-40">Section 3: Plan & Branding</h3>
+            <h3 className="text-xs font-bold tracking-normal opacity-40">Section 3: Plan & Branding</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-5 rounded-2xl bg-[var(--surface2)] border border-[var(--border)]">
               <div>
                 <Field label="Initial Plan">
@@ -494,7 +494,7 @@ function AdminDashboard() {
                     <option value="pro">Enterprise (₹39,999)</option>
                   </select>
                 </Field>
-                <p className="text-[10px] mt-2 opacity-50 uppercase font-black">Controls feature limits and pricing</p>
+                <p className="text-xs mt-2 opacity-50 uppercase font-bold">Controls feature limits and pricing</p>
               </div>
               
               <div className="md:col-span-2">
@@ -502,7 +502,7 @@ function AdminDashboard() {
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                   {COLOR_PROFILES.map(p => (
                     <button key={p.id} onClick={() => setNewFirm(n => ({...n, color_profile: p.id}))} 
-                      className="group transition-all flex flex-col items-center gap-2"
+                      className="group transition-colors flex flex-col items-center gap-2"
                       style={{ padding: 10, borderRadius: 12, border: `2px solid ${newFirm.color_profile===p.id?'var(--accent)':'var(--border)'}`, background: newFirm.color_profile===p.id?'var(--accent-dim)':'var(--surface)', cursor: 'pointer', textAlign: 'center' }}>
                       <div style={{ width: 20, height: 20, borderRadius: 4, background: p.color, border: '1px solid rgba(0,0,0,0.1)' }} />
                       <div style={{ fontSize: 10, fontWeight: 700, color: newFirm.color_profile===p.id?'var(--accent)':'var(--text2)' }}>{p.name.split(' ')[0]}</div>
@@ -553,9 +553,9 @@ function AdminDashboard() {
               <div className="grid grid-cols-2 gap-3">
                 {(['staff','owner'] as const).map(r => (
                   <button key={r} onClick={() => setInviteRole(r)}
-                    className="p-4 rounded-xl border text-left transition-all"
+                    className="p-4 rounded-xl border text-left transition-colors"
                     style={{ borderColor: inviteRole===r?(r==='owner'?'var(--accent)':'var(--info)'):'var(--border)', background: inviteRole===r?(r==='owner'?'rgba(201,168,76,0.08)':'var(--info-dim)'):'var(--surface2)' }}>
-                    <div className="font-bold text-sm capitalize" style={{ color: inviteRole===r?(r==='owner'?'var(--accent)':'var(--info)'):'var(--text2)' }}>{r === 'owner' ? '👑 Owner' : '👤 Staff'}</div>
+                    <div className="font-bold text-sm capitalize" style={{ color: inviteRole===r?(r==='owner'?'var(--accent)':'var(--info)'):'var(--text2)' }}>{r === 'owner' ? 'Owner' : 'Staff'}</div>
                     <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>{r === 'owner' ? 'Full administrative control' : 'Limited operational data entry'}</div>
                   </button>
                 ))}
@@ -571,7 +571,7 @@ function AdminDashboard() {
             <div className="group relative">
               <input readOnly value={inviteLink} style={{ ...sty.input, paddingRight: 90, fontSize: 12, textAlign: 'center' }} />
               <button onClick={() => { navigator.clipboard.writeText(inviteLink); show('Link copied to clipboard') }}
-                className="absolute right-1 top-1 bottom-1 px-3 bg-[var(--info)] text-white text-[10px] font-bold rounded-md">COPY</button>
+                className="absolute right-1 top-1 bottom-1 px-3 bg-[var(--info)] text-white text-xs font-bold rounded-md">COPY</button>
             </div>
             <Btn variant="secondary" className="w-full mt-4" onClick={() => setInviteOpen(false)}>Close Modal</Btn>
           </div>

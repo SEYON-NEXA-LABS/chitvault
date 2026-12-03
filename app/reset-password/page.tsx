@@ -88,7 +88,7 @@ export default function ResetPasswordPage() {
     <div style={sty.page}>
       <div style={sty.card}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ fontSize: 40, marginBottom: 8 }}>🔒</div>
+          <div style={{ fontSize: 40, marginBottom: 8 }}></div>
           <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text)' }}>Reset Password</div>
           <div style={{ fontSize: 13, color: 'var(--text3)', marginTop: 4 }}>Enter your new secure password below</div>
         </div>

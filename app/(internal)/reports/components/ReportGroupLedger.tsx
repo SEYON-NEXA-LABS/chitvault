@@ -32,7 +32,7 @@ export function ReportGroupLedger({ groups, groupId, members, auctions, payments
                 <Td>
                   {w ? (
                     <Link href={`/members/${w.person_id}`} className="hover:text-[var(--accent)] hover:underline transition-colors">
-                      👑 {w.persons?.name || 'Member'}
+                      {w.persons?.name || 'Member'}
                     </Link>
                   ) : (
                     '—'

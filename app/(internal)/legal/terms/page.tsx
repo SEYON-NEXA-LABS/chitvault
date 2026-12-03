@@ -28,19 +28,19 @@ export default function TermsPage() {
         <div className="flex items-center gap-4">
           <button 
             onClick={handleBack}
-            className="p-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-900 hover:text-white transition-all shadow-sm group"
+            className="p-3 rounded-2xl bg-white border border-slate-200 hover:bg-[#107B88] hover:text-white transition-colors shadow-sm group"
             title="Go Back"
           >
             <ArrowLeft size={20} className="group-active:-translate-x-1 transition-transform" />
           </button>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Badge variant="accent" className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5">
+              <Badge variant="accent" className="text-xs font-bold tracking-normal px-2 py-0.5">
                 Master SaaS Agreement
               </Badge>
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest font-mono">Ver 2026.1</span>
+              <span className="text-xs text-slate-400 font-bold tracking-normal font-mono">Ver 2026.1</span>
             </div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
               Terms of Service & User Representation
             </h1>
           </div>
@@ -49,18 +49,18 @@ export default function TermsPage() {
         <Btn 
           variant="secondary" 
           onClick={() => window.print()} 
-          className="text-xs font-bold uppercase tracking-widest px-5 h-11 rounded-2xl border-slate-200 bg-white shadow-sm"
+          className="text-xs font-bold tracking-normal px-5 h-11 rounded-2xl border-slate-200 bg-white shadow-sm"
         >
           Print Terms
         </Btn>
       </div>
 
       {/* ── Document Body ── */}
-      <div className="space-y-8 bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm leading-relaxed text-sm text-slate-600">
+      <div className="space-y-8 bg-white p-5 p-6 rounded-2xl border border-slate-200 shadow-sm leading-relaxed text-sm text-slate-600">
         
         {/* Preamble */}
         <section className="space-y-3">
-          <h2 className="text-lg font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold tracking-normal text-slate-900 flex items-center gap-2">
             <Scale size={18} className="text-[#1e3360]" /> 1. Character of the Software (Accounting Utility Only)
           </h2>
           <p>
@@ -73,7 +73,7 @@ export default function TermsPage() {
 
         {/* Section 2: Safe Harbor under IT Act 2000 */}
         <section className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-slate-900 font-bold text-xs tracking-normal">
             <Shield size={16} className="text-[#1e3360]" /> 2. Intermediary Status & Safe Harbor (Section 79, IT Act 2000)
           </div>
           <p className="text-xs text-slate-600">
@@ -86,7 +86,7 @@ export default function TermsPage() {
 
         {/* Section 3: Mandatory User Legal Warranty */}
         <section className="space-y-3 p-6 rounded-2xl bg-blue-50/50 border border-blue-200">
-          <div className="flex items-center gap-2 text-[#1e3360] font-black text-xs uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#1e3360] font-bold text-xs tracking-normal">
             <UserCheck size={16} /> 3. Mandatory User Covenant, Regulatory Compliance & Licensing Warranty
           </div>
           <p className="text-xs text-slate-700 font-semibold leading-relaxed">
@@ -116,7 +116,7 @@ export default function TermsPage() {
 
         {/* Section 4: Absolute User Indemnification */}
         <section className="space-y-3 p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20">
-          <div className="flex items-center gap-2 text-amber-800 font-black text-xs uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-amber-800 font-bold text-xs tracking-normal">
             <AlertTriangle size={16} /> 4. Absolute User Indemnification & Defense
           </div>
           <p className="text-xs text-slate-700 leading-relaxed font-medium">
@@ -140,7 +140,7 @@ export default function TermsPage() {
 
         {/* Section 5: Data Fiduciary under DPDP Act 2023 */}
         <section className="space-y-3">
-          <h2 className="text-lg font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold tracking-normal text-slate-900 flex items-center gap-2">
             <Lock size={18} className="text-[#1e3360]" /> 5. Data Privacy & DPDP Act, 2023 Allocation
           </h2>
           <p>
@@ -164,7 +164,7 @@ export default function TermsPage() {
 
         {/* Section 6: Non-Custodial Architecture */}
         <section className="space-y-3">
-          <h2 className="text-lg font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold tracking-normal text-slate-900 flex items-center gap-2">
             <FileText size={18} className="text-[#1e3360]" /> 6. Non-Custodial Architecture & Primary Evidence
           </h2>
           <p>
@@ -177,7 +177,7 @@ export default function TermsPage() {
 
         {/* Section 7: Audit Logs & Law Enforcement Assistance */}
         <section className="space-y-3">
-          <h2 className="text-lg font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold tracking-normal text-slate-900 flex items-center gap-2">
             <Globe size={18} className="text-[#1e3360]" /> 7. Law Enforcement & Statutory Requests
           </h2>
           <p>
@@ -188,12 +188,12 @@ export default function TermsPage() {
         {/* Document Footer */}
         <div className="pt-8 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            <p className="font-mono text-[10px] font-bold">Document Ref: CV-SaaS-TOS-2026</p>
-            <p className="text-[11px] mt-0.5">
+            <p className="font-mono text-xs font-bold">Document Ref: CV-SaaS-TOS-2026</p>
+            <p className="text-xs mt-0.5">
               &copy; {new Date().getFullYear()} <span translate="no">CHITVAULT</span>. Developed by <span translate="no">SEYON NEXA LABS</span> (A subsidiary of <a href="https://nvisionsystems.in" target="_blank" rel="noopener noreferrer" className="hover:underline text-slate-700" translate="no">NVISION SYSTEMS</a>) &bull; v{APP_VERSION} ({APP_COMMIT_ID})
             </p>
           </div>
-          <div className="flex gap-4 font-bold uppercase text-[10px] tracking-wider text-slate-500">
+          <div className="flex gap-4 font-bold uppercase text-xs tracking-wider text-slate-500">
             <Link href="/legal/privacy" className="hover:text-slate-900">Privacy Policy</Link>
             <Link href="/legal/disclaimer" className="hover:text-slate-900">Regulatory Disclaimer</Link>
             <Link href="/plans" className="hover:text-slate-900">SaaS Plans</Link>

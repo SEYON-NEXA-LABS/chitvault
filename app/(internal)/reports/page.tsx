@@ -17,33 +17,33 @@ export default function ReportsHubPage() {
   const categories = Array.from(new Set(reports.map(r => r.category)))
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center mb-6 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
-        <h1>{t('reports_hub')}</h1>
+    <div className="space-y-4 pb-4">
+      <div className="flex justify-between items-center border-b pb-3" style={{ borderColor: 'var(--border)' }}>
+        <h1 className="text-2xl font-bold tracking-tight">{t('reports_hub')}</h1>
       </div>
 
-      <div className="space-y-10">
+      <div className="space-y-5">
         {categories.map(category => (
           <div key={category}>
-            <h2 className="font-bold tracking-wider mb-4 px-1 text-[var(--text3)]">
+            <h2 className="text-xs font-bold tracking-normal mb-2.5 px-1 text-[var(--text3)]">
               {category}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {reports.filter(r => r.category === category).map(report => {
                 const Icon = report.icon
                 return (
                   <div 
                     key={report.id} 
                     onClick={() => router.push(`/reports/${report.id}`)}
-                    className="p-6 rounded-[24px] border cursor-pointer hover:shadow-xl transition-all group active:scale-[0.98] border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface2)]"
+                    className="p-4 rounded-xl border cursor-pointer hover:shadow-md hover:border-[var(--accent)]/40 transition-colors group border-[var(--border)] bg-[var(--surface)]"
                   >
-                    <div className="flex items-center gap-4 mb-3">
-                      <div className="p-3 rounded-xl bg-[var(--accent-dim)] text-[var(--accent)] group-hover:scale-110 transition-transform">
-                        <Icon size={20} />
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-lg bg-[var(--accent-dim)] text-[var(--accent)] shrink-0">
+                        <Icon size={18} />
                       </div>
-                      <h3 className="font-bold text-lg leading-tight">{report.title}</h3>
+                      <h3 className="font-bold text-base leading-tight text-[var(--text)]">{report.title}</h3>
                     </div>
-                    <p className="text-sm opacity-60 leading-relaxed">{report.desc}</p>
+                    <p className="text-xs text-[var(--text3)] leading-relaxed">{report.desc}</p>
                   </div>
                 )
               })}

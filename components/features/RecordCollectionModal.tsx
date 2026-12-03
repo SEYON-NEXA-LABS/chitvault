@@ -31,7 +31,7 @@ interface RecordCollectionModalProps {
   initialData?: CollectionItem;
 }
 
-const inputClass = "w-full bg-[var(--surface2)] text-[var(--text)] px-4 py-2.5 rounded-xl border border-[var(--border)] focus:border-[var(--accent)] outline-none transition-all placeholder:opacity-30"
+const inputClass = "w-full bg-[var(--surface2)] text-[var(--text)] px-4 py-2.5 rounded-xl border border-[var(--border)] focus:border-[var(--accent)] outline-none transition-colors placeholder:opacity-30"
 
 export function RecordCollectionModal({ personId, onClose, onSuccess, initialData }: RecordCollectionModalProps) {
   const supabase = createClient()
@@ -202,17 +202,17 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
     return (
       <Modal open={true} onClose={onClose} title="Collection Successful" size="sm">
         <div className="py-10 text-center space-y-6">
-          <div className="w-20 h-20 bg-emerald-500 text-white rounded-[2rem] flex items-center justify-center mx-auto shadow-xl shadow-emerald-500/20 scale-up-center">
+          <div className="w-20 h-20 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mx-auto shadow-xl scale-up-center">
             <CheckCircle2 size={40} />
           </div>
           <div>
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight">Payment Recorded!</h3>
-            <p className="text-slate-400 text-sm font-bold uppercase tracking-widest mt-2">₹{Number(payForm.amount).toLocaleString('en-IN')} Received</p>
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Payment Recorded!</h3>
+            <p className="text-slate-400 text-sm font-bold tracking-normal mt-2">₹{Number(payForm.amount).toLocaleString('en-IN')} Received</p>
           </div>
           <div className="flex flex-col gap-3 pt-4">
             <button
               type="button"
-              className="py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/20 transition-all cursor-pointer"
+              className="py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-2 shadow-xl transition-colors cursor-pointer"
               onClick={() => {
                 const targetDues = allDues.filter(d => selectedDues.includes(d.key))
                 const duesSummary = targetDues.map(d => `${d.groupName} M${d.month}`).join(', ')
@@ -231,7 +231,7 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
             </button>
             <Btn 
               variant="primary" 
-              className="py-4 rounded-2xl bg-slate-900 shadow-xl shadow-slate-900/20" 
+              className="py-4 rounded-2xl bg-[#107B88] shadow-xl" 
               icon={Printer}
               onClick={() => {
                 const targetDues = allDues.filter(d => selectedDues.includes(d.key));
@@ -263,8 +263,8 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
           {/* Left Side: Installment Tree */}
           <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
             <div className="flex items-center justify-between sticky top-0 bg-[var(--surface)] py-2 z-10">
-              <h4 className="text-xs font-black uppercase tracking-widest opacity-40">Pending Installments</h4>
-              <button onClick={toggleAll} className="text-[10px] font-bold text-[var(--accent)] uppercase hover:underline">
+              <h4 className="text-xs font-bold tracking-normal opacity-40">Pending Installments</h4>
+              <button onClick={toggleAll} className="text-xs font-bold text-[var(--accent)] uppercase hover:underline">
                 {selectedDues.length === allDues.length ? 'Deselect All' : 'Select All'}
               </button>
             </div>
@@ -275,7 +275,7 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
                   key={due.key}
                   onClick={() => toggleOne(due.key)}
                   className={cn(
-                    "p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between group",
+                    "p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center justify-between group",
                     selectedDues.includes(due.key) 
                     ? "border-[var(--accent)] bg-[var(--accent-dim)]" 
                     : "border-[var(--border)] bg-[var(--surface2)] hover:border-[var(--accent-border)]"
@@ -283,14 +283,14 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
                 >
                   <div className="flex items-center gap-3">
                     <div className={cn(
-                      "w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all",
+                      "w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-colors",
                       selectedDues.includes(due.key) ? "bg-[var(--accent)] border-[var(--accent)]" : "border-[var(--border)] group-hover:border-[var(--accent-border)]"
                     )}>
                       {selectedDues.includes(due.key) && <CheckCircle2 size={14} className="text-white" />}
                     </div>
                     <div>
-                      <div className="text-xs font-black uppercase tracking-tighter">{due.groupName}</div>
-                      <div className="text-[10px] font-bold opacity-40 uppercase tracking-widest mt-0.5">Month {due.month}</div>
+                      <div className="text-xs font-bold uppercase tracking-tighter">{due.groupName}</div>
+                      <div className="text-xs font-bold opacity-40 tracking-normal mt-0.5">Month {due.month}</div>
                     </div>
                   </div>
                   <div className="text-right" onClick={e => e.stopPropagation()}>
@@ -300,22 +300,22 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
                           type="number"
                           value={amounts[due.key] || ''}
                           onChange={e => setAmounts(prev => ({ ...prev, [due.key]: e.target.value }))}
-                          className="w-24 bg-[var(--surface)] text-right font-black text-sm px-2 py-1 rounded-lg border border-[var(--accent)] outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                          className="w-24 bg-[var(--surface)] text-right font-bold text-sm px-2 py-1 rounded-lg border border-[var(--accent)] outline-none focus:ring-1 focus:ring-[var(--accent)]"
                         />
-                        <div className="text-[8px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                        <div className="text-xs font-bold tracking-normal flex items-center gap-1.5">
                            {(() => {
                              const bal = due.amount_due - due.amount_paid;
                              const amt = Number(amounts[due.key]) || 0;
-                             if (amt > bal + 0.01) return <span className="text-rose-500 animate-bounce">⚠️ Excess Amount</span>;
-                             if (amt < bal - 0.01) return <span className="text-amber-500 animate-pulse">Partial Payment</span>;
+                             if (amt > bal + 0.01) return <span className="text-rose-500">Excess Amount</span>;
+                             if (amt < bal - 0.01) return <span className="text-amber-500">Partial Payment</span>;
                              return <span className="opacity-30">Full Payment</span>;
                            })()}
                         </div>
                       </div>
                     ) : (
                       <>
-                        <div className="font-black text-sm tracking-tight">{fmt(due.amount_due - due.amount_paid)}</div>
-                        {due.amount_paid > 0 && <div className="text-[9px] text-emerald-500 font-bold uppercase mt-1">Partial Paid</div>}
+                        <div className="font-bold text-sm font-mono tabular-nums tracking-tight">{fmt(due.amount_due - due.amount_paid)}</div>
+                        {due.amount_paid > 0 && <div className="text-xs text-emerald-500 font-bold uppercase mt-1">Partial Paid</div>}
                       </>
                     )}
                   </div>
@@ -327,23 +327,23 @@ export function RecordCollectionModal({ personId, onClose, onSuccess, initialDat
 
           {/* Right Side: Payment Details */}
           <div className="space-y-6">
-            <div className="p-7 rounded-[2rem] bg-[var(--surface2)] border border-[var(--border)] relative overflow-hidden shadow-inner">
+            <div className="p-7 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] relative overflow-hidden shadow-inner">
               <div className="absolute top-0 right-0 p-4 opacity-5">
                 <CreditCard size={100} />
               </div>
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--text3)] mb-1">Collecting Total</div>
-              <div className={cn("text-5xl font-black tracking-tighter", selectedDues.length > 0 ? "text-[var(--accent)]" : "text-[var(--text3)]")}>
+              <div className="text-xs font-bold tracking-normal text-[var(--text3)] mb-1">Collecting Total</div>
+              <div className={cn("text-2xl font-bold font-mono tabular-nums tracking-tight", selectedDues.length > 0 ? "text-[var(--accent)]" : "text-[var(--text3)]")}>
                 {fmt(Number(payForm.amount))}
               </div>
               <div className="mt-6 flex items-center gap-2">
-                 <Badge variant={selectedDues.length > 0 ? 'accent' : 'gray'} className="px-3 py-1 text-[10px] uppercase font-black">
+                 <Badge variant={selectedDues.length > 0 ? 'accent' : 'gray'} className="px-3 py-1 text-xs uppercase font-bold">
                     {selectedDues.length} Items Selected
                  </Badge>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-5">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field label="Collection Date">
                   <input className={inputClass} type="date" value={payForm.date} onChange={e => setPayForm(f => ({ ...f, date: e.target.value }))} />
                 </Field>

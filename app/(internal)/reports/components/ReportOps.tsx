@@ -68,24 +68,24 @@ export function ReportUpcomingPay({ groups, members, auctions, payments }: any) 
             <Tr key={pData.person.id}>
               <Td>
                 <div className="font-bold text-[var(--accent)]">{pData.person.name}</div>
-                <div className="text-[10px] opacity-50">{pData.person.phone}</div>
+                <div className="text-xs opacity-50">{pData.person.phone}</div>
               </Td>
               <Td>
                 {pData.items.map((it: any) => (
-                  <div key={it.member.id} className="text-[10px] flex items-center justify-between bg-[var(--surface2)] p-1.5 rounded mb-1 border" style={{ borderColor: 'var(--border)' }}>
+                  <div key={it.member.id} className="text-xs flex items-center justify-between bg-[var(--surface2)] p-1.5 rounded mb-1 border" style={{ borderColor: 'var(--border)' }}>
                     <div className="flex items-center gap-1.5">
                       <GroupBadge groupId={it.group.id} groupName={it.group.name} size="xs" />
-                      <span className="font-mono text-[10px] text-[var(--text3)] font-bold">[{it.mPending.map((p:any)=>`M${p.month}`).join(', ')}]</span>
+                      <span className="font-mono text-xs text-[var(--text3)] font-bold">[{it.mPending.map((p:any)=>`M${p.month}`).join(', ')}]</span>
                     </div>
                     <span className="font-bold text-[var(--danger)]">{fmt(it.mOutstanding)}</span>
                   </div>
                 ))}
               </Td>
-              <Td right className="text-lg font-black text-[var(--danger)]">{fmt(pData.total)}</Td>
+              <Td right className="text-lg font-bold text-[var(--danger)]">{fmt(pData.total)}</Td>
             </Tr>
           ))}
           {report.length === 0 && (
-            <Tr><Td colSpan={3} className="text-center py-10 opacity-40 font-bold italic">No pending payments! All accounts clear.</Td></Tr>
+            <Tr><Td colSpan={3} className="text-center py-10 opacity-40 font-bold">No pending payments! All accounts clear.</Td></Tr>
           )}
         </tbody>
       </Table>
@@ -161,7 +161,7 @@ export function ReportEnrollment({ groups, members, auctions, targetGroupId }: a
             <Tr key={idx}>
               <Td>
                 <div className="font-semibold">{item.person?.name}</div>
-                {item.hasWinner && <Badge variant="accent" className="text-[9px] px-1 py-0">Winner</Badge>}
+                {item.hasWinner && <Badge variant="accent" className="text-xs px-1 py-0">Winner</Badge>}
               </Td>
               <Td className="font-mono text-xs opacity-50">{item.person?.phone || '—'}</Td>
               <Td className="text-xs font-mono">

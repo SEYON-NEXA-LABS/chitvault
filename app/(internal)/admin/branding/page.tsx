@@ -174,13 +174,13 @@ export default function AdminBrandingPage() {
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                 {COLOR_PROFILES.map(p => (
                   <button key={p.id} onClick={() => handleProfileChange(p.id)}
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl border transition-all group"
+                    className="flex flex-col items-center gap-2 p-3 rounded-xl border transition-colors group"
                     style={{
                       borderColor: colorProfile === p.id ? 'var(--accent)' : 'var(--border)',
                       background: colorProfile === p.id ? 'var(--accent-dim)' : 'var(--surface2)',
                     }}>
                     <div style={{ width: 24, height: 24, borderRadius: 6, background: p.color, border: '1px solid rgba(0,0,0,0.1)' }} />
-                    <span className="text-[10px] font-bold uppercase tracking-tight text-center" 
+                    <span className="text-xs font-bold uppercase tracking-tight text-center" 
                       style={{ color: colorProfile === p.id ? 'var(--accent)' : 'var(--text2)' }}>
                       {p.name.split(' ')[0]}
                     </span>

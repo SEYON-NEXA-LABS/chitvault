@@ -41,10 +41,10 @@ export default function AuditCompliancePage() {
       </div>
 
       <Card className="overflow-hidden">
-        <div className="p-8 md:p-12 space-y-12">
+        <div className="p-5 md:p-6 space-y-12">
           
           <section className="space-y-6">
-            <h2 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
+            <h2 className="text-xl font-bold uppercase tracking-tight flex items-center gap-3">
               <RefreshCw size={20} className="text-info-500" />
               The Reconciliation Cycle
             </h2>
@@ -54,7 +54,7 @@ export default function AuditCompliancePage() {
             
             <div className="grid grid-cols-1 gap-4">
               {steps.map((step, i) => (
-                <div key={i} className="group p-6 rounded-3xl border border-[var(--border)] hover:border-info-500 transition-colors flex gap-5">
+                <div key={i} className="group p-6 rounded-2xl border border-[var(--border)] hover:border-info-500 transition-colors flex gap-5">
                   <div className="w-12 h-12 rounded-2xl bg-info-500/10 text-info-500 flex items-center justify-center shrink-0">
                     {(() => {
                       const SIcon = step.icon
@@ -71,9 +71,9 @@ export default function AuditCompliancePage() {
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-xl font-black uppercase tracking-tight">Addressing Errors</h2>
-            <div className="bg-[var(--surface2)] p-6 rounded-3xl border border-dashed border-[var(--border)]">
-              <p className="text-sm opacity-80 leading-relaxed italic">
+            <h2 className="text-xl font-bold uppercase tracking-tight">Addressing Errors</h2>
+            <div className="bg-[var(--surface2)] p-6 rounded-2xl border border-dashed border-[var(--border)]">
+              <p className="text-sm opacity-80 leading-relaxed">
                 &quot;The ledger is only as accurate as its data source.&quot;
               </p>
               <div className="mt-6 space-y-3">
@@ -85,8 +85,8 @@ export default function AuditCompliancePage() {
 
           <div className="footer-doc pt-12 border-t border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-6 opacity-40">
             <div className="space-y-1">
-              <p className="text-[10px] font-black uppercase tracking-widest">Document Ref: CV-POL-AUDIT</p>
-              <p className="text-[10px]">
+              <p className="text-xs font-bold tracking-normal">Document Ref: CV-POL-AUDIT</p>
+              <p className="text-xs">
                 © 2026 <a href={DEVELOPER_URL} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-[var(--accent)] transition-colors">{APP_DEVELOPER}</a>. All Rights Reserved.
               </p>
             </div>

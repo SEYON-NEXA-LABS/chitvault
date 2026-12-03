@@ -10,6 +10,7 @@ export async function onboardFirmAction(formData: {
   ownerEmail: string
   ownerName: string
   initialPassword?: string
+  plan?: 'trial' | 'basic' | 'pro' | 'perpetual'
   font?: string
   color_profile?: string
 }) {
@@ -59,6 +60,9 @@ export async function onboardFirmAction(formData: {
     console.log('2. Auth User Created:', authUser.user.id);
 
     // 3. Create Firm record
+    const trialEnds = new Date()
+    trialEnds.setDate(trialEnds.getDate() + 30)
+
     const { data: firm, error: firmError } = await adminClient
       .from('firms')
       .insert({
@@ -66,8 +70,9 @@ export async function onboardFirmAction(formData: {
         slug: formData.slug.toLowerCase(),
         city: formData.city,
         owner_id: authUser.user.id,
-        plan: 'trial',
+        plan: formData.plan || 'trial',
         plan_status: 'active',
+        trial_ends: formData.plan === 'trial' ? trialEnds.toISOString() : null,
         font: formData.font || 'Noto Sans',
         color_profile: formData.color_profile || 'indigo'
       })

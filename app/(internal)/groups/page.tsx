@@ -244,16 +244,16 @@ export default function GroupsPage() {
     <Table responsive>
       <thead>
         <Tr className="bg-[var(--surface2)]/30">
-          {isSuper && <Th className="text-[11px] font-bold py-2 px-3">{t('firm')}</Th>}
-          <Th className="text-[11px] font-bold py-2">{t('group')}</Th>
-          <Th right className="text-[11px] font-bold">{t('value')}</Th>
-          <Th className="hidden sm:table-cell text-[11px] font-bold">{t('members')}</Th>
-          <Th right className="hidden md:table-cell text-[11px] font-bold">{t('monthly')}</Th>
-          <Th className="text-[11px] font-bold">{t('progress')}</Th>
-          <Th className="hidden lg:table-cell text-[11px] font-bold">{t('status')}</Th>
-          <Th className="hidden xl:table-cell text-[11px] font-bold">{t('ends')}</Th>
-          <Th className="hidden md:table-cell text-[11px] font-bold">{t('pending')}</Th>
-          <Th right className="text-[11px] font-bold px-3">{t('action')}</Th>
+          {isSuper && <Th className="text-xs font-bold py-2 px-3">{t('firm')}</Th>}
+          <Th className="text-xs font-bold py-2">{t('group')}</Th>
+          <Th right className="text-xs font-bold">{t('value')}</Th>
+          <Th className="hidden sm:table-cell text-xs font-bold">{t('members')}</Th>
+          <Th right className="hidden md:table-cell text-xs font-bold">{t('monthly')}</Th>
+          <Th className="text-xs font-bold">{t('progress')}</Th>
+          <Th className="hidden lg:table-cell text-xs font-bold">{t('status')}</Th>
+          <Th className="hidden xl:table-cell text-xs font-bold">{t('ends')}</Th>
+          <Th className="hidden md:table-cell text-xs font-bold">{t('pending')}</Th>
+          <Th right className="text-xs font-bold px-3">{t('action')}</Th>
         </Tr>
       </thead>
       <tbody className="divide-y divide-slate-50">
@@ -261,7 +261,7 @@ export default function GroupsPage() {
           const s = groupStats(g)
           return (
             <Tr key={g.id} className="hover:bg-[var(--surface2)]/50 group/row transition-colors">
-              {isSuper && <Td label="Firm" className="px-3"><Badge variant="gray" className="text-[10px] font-bold">{g.firms?.name}</Badge></Td>}
+              {isSuper && <Td label="Firm" className="px-3"><Badge variant="gray" className="text-xs font-bold">{g.firms?.name}</Badge></Td>}
               <Td label="Group">
                 <div className="flex items-center gap-2.5">
                   <GroupAvatar groupId={g.id} groupName={g.name} size={30} iconSize={15} />
@@ -269,7 +269,7 @@ export default function GroupsPage() {
                     <Link href={`/groups/${g.id}`} className="font-bold text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors truncate" id={idx === 0 ? "tour-group-card" : undefined}>
                       {getGroupDisplayName(g, t)}
                     </Link>
-                    <span className="text-[10px] font-medium text-[var(--text3)] opacity-60">{g.auction_scheme?.replace('_', ' ')}</span>
+                    <span className="text-xs font-medium text-[var(--text3)] text-[var(--text3)]">{g.auction_scheme?.replace('_', ' ')}</span>
                   </div>
                 </div>
               </Td>
@@ -283,28 +283,28 @@ export default function GroupsPage() {
                 </div>
               </Td>
               <Td label="Monthly" right className="hidden md:table-cell">
-                <div className="font-bold text-xs text-[var(--text3)]">{fmt(g.monthly_contribution)}</div>
+                <div className="font-bold font-mono tabular-nums text-xs text-[var(--text3)]">{fmt(g.monthly_contribution)}</div>
               </Td>
               <Td label="Progress">
                 <div className="flex items-center gap-3">
                   <div className="hidden md:block w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-[var(--accent)] transition-all duration-500" style={{ width: `${s.pct}%` }} />
+                    <div className="h-full bg-[var(--accent)] transition-colors duration-500" style={{ width: `${s.pct}%` }} />
                   </div>
-                  <span className="text-[10px] font-black tracking-tighter" style={{ color: 'var(--text2)' }}>{s.done}/{g.duration}</span>
+                  <span className="text-xs font-bold tracking-tighter" style={{ color: 'var(--text2)' }}>{s.done}/{g.duration}</span>
                 </div>
               </Td>
               <Td label="Status" className="hidden lg:table-cell">
                 {s.pct >= 100
-                  ? <Badge variant="success" className="text-[10px] font-bold">{t('completed')}</Badge>
+                  ? <Badge variant="success" className="text-xs font-bold">{t('completed')}</Badge>
                   : s.done > 0
-                    ? <Badge variant="info" className="text-[10px] font-bold">{g.duration - s.done} {t('mo_left')}</Badge>
-                    : <Badge variant="gray" className="text-[10px] font-bold">{t('not_started')}</Badge>}
+                    ? <Badge variant="info" className="text-xs font-bold">{g.duration - s.done} {t('mo_left')}</Badge>
+                    : <Badge variant="gray" className="text-xs font-bold">{t('not_started')}</Badge>}
               </Td>
-              <Td label="Ends" className="hidden xl:table-cell text-xs font-medium text-[var(--text3)] opacity-60">{s.endDate}</Td>
+              <Td label="Ends" className="hidden xl:table-cell text-xs font-medium text-[var(--text3)] text-[var(--text3)]">{s.endDate}</Td>
               <Td label="Pending" className="hidden md:table-cell">
                 {s.pending > 0
-                  ? <Badge variant="danger" className="text-[10px] font-bold">{s.pending} {t('pending')}</Badge>
-                  : <Badge variant="success" className="text-[10px] font-bold">{t('all_paid')}</Badge>}
+                  ? <Badge variant="danger" className="text-xs font-bold">{s.pending} {t('pending')}</Badge>
+                  : <Badge variant="success" className="text-xs font-bold">{t('all_paid')}</Badge>}
               </Td>
               <Td label="Action" right className="px-3">
                 <div className="flex items-center justify-end gap-1.5 opacity-0 group-hover/row:opacity-100 transition-opacity">
@@ -333,26 +333,26 @@ export default function GroupsPage() {
   if (loading) return <Loading />
 
   return (
-    <div className="space-y-6 pb-20">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
+    <div className="space-y-3.5 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-1">
         <div>
-          <h1 className="text-3xl font-black text-[var(--text)] tracking-tighter leading-none">{t('active_groups')}</h1>
-          <div className="flex items-center gap-2 mt-2">
-            <Badge variant="accent" className="py-0.5 px-2 text-[10px] font-bold">
+          <h1 className="text-2xl font-bold text-[var(--text)] tracking-tight leading-none">{t('active_groups')}</h1>
+          <div className="flex items-center gap-2 mt-1.5">
+            <Badge variant="accent" className="py-0.5 px-2 text-xs font-bold">
               {active.length} {t('active_groups')}
             </Badge>
-            <span className="text-[11px] font-medium text-[var(--text3)]">
+            <span className="text-xs font-medium text-[var(--text3)]">
               {totalGroupCount} Total Registered
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isOwner && <Btn variant="secondary" size="sm" className="text-xs font-bold" onClick={handleExport} icon={FileSpreadsheet}>Export CSV</Btn>}
           {can('createGroup') && <Btn variant="primary" size="sm" className="text-xs font-bold px-4" onClick={() => setAddOpen(true)} icon={Plus} id="tour-group-add">{t('new_group')}</Btn>}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard label="Active Portfolio" value={active.length} icon={Activity} sub="Ongoing Auctions" color="accent" compact />
         <StatCard label="Total Value" value={fmt(active.reduce((s, g) => s + g.chit_value, 0))} icon={TrendingUp} sub="Cumulative Chit Value" color="success" compact />
         <StatCard label="Registry Capacity" value={active.reduce((s, g) => s + g.num_members, 0)} icon={Users} sub="Total Member Slots" color="info" compact />
@@ -361,14 +361,14 @@ export default function GroupsPage() {
 
       {/* Active */}
       <TableCard title={
-        <div className="flex items-center justify-between">
-          <div className="text-[11px] font-bold text-[var(--text2)] opacity-40">{t('active_groups')}</div>
-          <div className="text-[11px] font-bold text-[var(--text2)] opacity-40">Live Registry</div>
+        <div className="flex items-center justify-between w-full">
+          <div className="text-xs font-bold text-[var(--text2)]">{t('active_groups')}</div>
+          <div className="text-xs font-semibold text-[var(--text3)]">Live Registry</div>
         </div>
       }>
         <div id="tour-group-list">
           {active.length === 0
-            ? <Empty icon="🏦" text={t('no_active_groups')} action={
+            ? <Empty text={t('no_active_groups')} action={
               <Btn variant="primary" onClick={() => setAddOpen(true)}>+ {t('new_group')}</Btn>
             } />
             : <GroupTable list={active} showArchBtn={false} />}
@@ -381,12 +381,12 @@ export default function GroupsPage() {
           title={
             <div className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-[var(--success)]" />
-              <div className="text-[10px] font-black tracking-wider">{t('groups_ready_arch')}</div>
+              <div className="text-xs font-bold tracking-wider">{t('groups_ready_arch')}</div>
             </div>
           }
           subtitle={t('groups_ready_arch_desc')}
           actions={
-            <Btn size="sm" variant="secondary" className="text-[9px] font-black tracking-wider bg-[var(--accent-dim)] text-[var(--accent)] border-none hover:bg-[var(--accent)] hover:text-white" onClick={archiveAll}>
+            <Btn size="sm" variant="secondary" className="text-xs font-bold tracking-wider bg-[var(--accent-dim)] text-[var(--accent)] border-none hover:bg-[var(--accent)] hover:text-white" onClick={archiveAll}>
               <Archive size={12} className="mr-1.5" /> {t('archive_all')}
             </Btn>
           }
@@ -407,8 +407,8 @@ export default function GroupsPage() {
               <Archive size={20} />
             </div>
             <div>
-              <div className="text-[10px] font-black tracking-wider text-[var(--text)]">{t('archived_groups_label')}</div>
-              <div className="text-[10px] font-bold mt-0.5 text-[var(--text3)] tracking-wider opacity-60">{t('archived_click_load')}</div>
+              <div className="text-xs font-bold tracking-wider text-[var(--text)]">{t('archived_groups_label')}</div>
+              <div className="text-xs font-bold mt-0.5 text-[var(--text3)]">{t('archived_click_load')}</div>
             </div>
           </div>
           <div className="text-[var(--text3)]">
@@ -419,7 +419,7 @@ export default function GroupsPage() {
           <div className="border-t border-[var(--border)]">
             {archLoading ? <Loading text={t('arch_loading')} /> :
               archived.length === 0
-                ? <Empty icon="📦" text={t('archived_no_groups')} />
+                ? <Empty text={t('archived_no_groups')} />
                 : <div className="p-0"><GroupTable list={archived} showArchBtn={false} /></div>}
           </div>
         )}
@@ -473,7 +473,7 @@ export default function GroupsPage() {
                   <option value="percent_of_discount">Percent of Auction Discount</option>
                   <option value="fixed_amount">Fixed Amount</option>
                 </select>
-                <div className="text-[10px] mt-1.5 opacity-60 font-medium leading-tight">
+                <div className="text-xs mt-1.5 text-[var(--text3)] font-medium leading-tight">
                   {form.commission_type === 'percent_of_chit' && t('comm_chit_desc')}
                   {form.commission_type === 'percent_of_discount' && t('comm_auction_desc')}
                   {form.commission_type === 'fixed_amount' && t('comm_fixed_desc')}
@@ -481,7 +481,7 @@ export default function GroupsPage() {
               </Field>
               <Field label={t('commission_val')}>
                 <input className={inputClass} style={inputStyle} type="number" value={form.commission_value} onChange={e => setForm(f => ({ ...f, commission_value: e.target.value }))} placeholder="5" />
-                <div className="text-[10px] mt-1.5 font-bold text-[var(--accent)] flex items-center gap-1">
+                <div className="text-xs mt-1.5 font-bold text-[var(--accent)] flex items-center gap-1">
                   <Info size={10} />
                   {form.commission_type === 'percent_of_chit' && `Example: ${fmt((+form.chit_value || 0) * (+form.commission_value || 0) / 100)} / month`}
                   {form.commission_type === 'percent_of_discount' && `Example: ₹500 at ₹50,000 bid`}
@@ -499,22 +499,22 @@ export default function GroupsPage() {
               <Field label="Dividend Strategy" className="col-span-2">
                 <div className="grid grid-cols-3 gap-2">
                   <button type="button" onClick={() => setForm(f => ({ ...f, dividend_strategy: 'standard' }))}
-                    className={cn("text-left px-2 py-2 rounded-lg border transition-all", 
-                      form.dividend_strategy === 'standard' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
-                    <div className="font-bold text-[10px]">Standard (N)</div>
-                    <div className="text-[8px] opacity-60 leading-tight">Comm from Pool<br/>Split by All</div>
+                    className={cn("text-left px-2 py-2 rounded-lg border transition-colors", 
+                      form.dividend_strategy === 'standard' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
+                    <div className="font-bold text-xs">Standard (N)</div>
+                    <div className="text-xs text-[var(--text3)] leading-tight">Comm from Pool<br/>Split by All</div>
                   </button>
                   <button type="button" onClick={() => setForm(f => ({ ...f, dividend_strategy: 'pro_n1' }))}
-                    className={cn("text-left px-2 py-2 rounded-lg border transition-all", 
-                      form.dividend_strategy === 'pro_n1' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
-                    <div className="font-bold text-[10px]">Professional (N-1)</div>
-                    <div className="text-[8px] opacity-60 leading-tight">Comm from Winner<br/>Split by Non-Winners</div>
+                    className={cn("text-left px-2 py-2 rounded-lg border transition-colors", 
+                      form.dividend_strategy === 'pro_n1' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
+                    <div className="font-bold text-xs">Professional (N-1)</div>
+                    <div className="text-xs text-[var(--text3)] leading-tight">Comm from Winner<br/>Split by Non-Winners</div>
                   </button>
                   <button type="button" onClick={() => setForm(f => ({ ...f, dividend_strategy: 'pro_n' }))}
-                    className={cn("text-left px-2 py-2 rounded-lg border transition-all", 
-                      form.dividend_strategy === 'pro_n' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
-                    <div className="font-bold text-[10px]">Winner Pays (N)</div>
-                    <div className="text-[8px] opacity-60 leading-tight">Comm from Winner<br/>Split by All</div>
+                    className={cn("text-left px-2 py-2 rounded-lg border transition-colors", 
+                      form.dividend_strategy === 'pro_n' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
+                    <div className="font-bold text-xs">Winner Pays (N)</div>
+                    <div className="text-xs text-[var(--text3)] leading-tight">Comm from Winner<br/>Split by All</div>
                   </button>
                 </div>
               </Field>
@@ -540,7 +540,7 @@ export default function GroupsPage() {
                 </Field>
               )}
             </div>
-            <p className="text-[10px] opacity-40 mt-4 italic">
+            <p className="text-xs text-[var(--text3)] mt-4">
               * The &quot;Min Discount&quot; is usually your commission rate (e.g., 5%).
               The winner must sacrifice at least this amount to the group.
             </p>

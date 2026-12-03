@@ -258,9 +258,9 @@ function SettlementPage() {
   if (loading) return <Loading />
   if (!can('viewSettlement')) return (
     <div className="flex items-center justify-center py-20 text-center">
-      <div className="bg-[var(--surface2)] p-10 rounded-[3rem] border border-[var(--border)]">
-        <div className="text-6xl mb-6">🔒</div>
-        <div className="text-sm font-black tracking-wider opacity-40">{t('access_denied_settle')}</div>
+      <div className="bg-[var(--surface2)] p-5 rounded-[3rem] border border-[var(--border)]">
+        <div className="text-2xl mb-6"></div>
+        <div className="text-sm font-bold tracking-wider opacity-40">{t('access_denied_settle')}</div>
       </div>
     </div>
   )
@@ -269,45 +269,45 @@ function SettlementPage() {
     <div className="space-y-6 max-w-5xl pb-20 mx-auto">
       
       {/* Concept Guide - Unified */}
-      <div className="bg-amber-500/5 border border-amber-500/20 p-5 rounded-[2rem] flex flex-col md:flex-row gap-5 no-print">
+      <div className="bg-amber-500/5 border border-amber-500/20 p-5 rounded-xl flex flex-col md:flex-row gap-5 no-print">
          <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20 mx-auto md:mx-0">
             <AlertCircle size={24} />
          </div>
          <div className="space-y-3 flex-1 text-center md:text-left">
-            <h3 className="text-xs font-black tracking-wider text-amber-700">{t('settle_guide_title')}</h3>
+            <h3 className="text-xs font-bold tracking-wider text-amber-700">{t('settle_guide_title')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                <div className="space-y-1">
-                  <p className="text-[10px] font-black text-blue-600 flex items-center justify-center md:justify-start gap-1">
+                  <p className="text-xs font-bold text-blue-600 flex items-center justify-center md:justify-start gap-1">
                      <Sparkles size={10} /> {t('settle_guide_winners_title')}
                   </p>
-                  <p className="text-[11px] leading-relaxed opacity-60">{t('settle_guide_winners_desc')}</p>
+                  <p className="text-xs leading-relaxed opacity-60">{t('settle_guide_winners_desc')}</p>
                </div>
                <div className="space-y-1">
-                  <p className="text-[10px] font-black text-emerald-600 flex items-center justify-center md:justify-start gap-1">
+                  <p className="text-xs font-bold text-emerald-600 flex items-center justify-center md:justify-start gap-1">
                      <TrendingUp size={10} /> {t('settle_guide_non_winners_title')}
                   </p>
-                  <p className="text-[11px] leading-relaxed opacity-60">{t('settle_guide_non_winners_desc')}</p>
+                  <p className="text-xs leading-relaxed opacity-60">{t('settle_guide_non_winners_desc')}</p>
                </div>
             </div>
          </div>
          <div className="shrink-0 border-l border-amber-500/10 pl-5 hidden md:block max-w-[200px]">
-            <p className="text-[9px] font-black text-amber-600/40 mb-1">{t('settle_audit_ready')}</p>
-            <p className="text-[10px] leading-tight opacity-40">{t('settle_audit_desc')}</p>
+            <p className="text-xs font-bold text-amber-600/40 mb-1">{t('settle_audit_ready')}</p>
+            <p className="text-xs leading-tight opacity-40">{t('settle_audit_desc')}</p>
          </div>
       </div>
 
       {/* Unified Top Navigation & Filter Bar */}
-      <div className="no-print bg-[var(--surface2)] p-6 rounded-[2.5rem] border border-[var(--border)] flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+      <div className="no-print bg-[var(--surface2)] p-6 rounded-xl border border-[var(--border)] flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-4 w-full md:w-auto">
            <div className="w-12 h-12 rounded-2xl bg-[var(--accent)] text-white flex items-center justify-center shadow-lg shrink-0">
               <Calculator size={24} />
            </div>
            <div className="flex flex-col">
-              <h1 className="text-xl font-black tracking-tight uppercase">{term.settlementLabel}</h1>
+              <h1 className="text-xl font-bold tracking-tight uppercase">{term.settlementLabel}</h1>
               <div className="flex gap-2">
-                 <button onClick={() => setViewMode('calc')} className={cn("text-[10px] font-black uppercase tracking-widest transition-all", viewMode === 'calc' ? "text-[var(--accent)]" : "opacity-30")}>{t('settle_calculator')}</button>
+                 <button onClick={() => setViewMode('calc')} className={cn("text-xs font-bold tracking-normal transition-colors", viewMode === 'calc' ? "text-[var(--accent)]" : "opacity-30")}>{t('settle_calculator')}</button>
                  <span className="opacity-10">|</span>
-                 <button onClick={() => setViewMode('history')} className={cn("text-[10px] font-black uppercase tracking-widest transition-all", viewMode === 'history' ? "text-[var(--accent)]" : "opacity-30")}>{t('settle_records')}</button>
+                 <button onClick={() => setViewMode('history')} className={cn("text-xs font-bold tracking-normal transition-colors", viewMode === 'history' ? "text-[var(--accent)]" : "opacity-30")}>{t('settle_records')}</button>
               </div>
            </div>
         </div>
@@ -347,20 +347,20 @@ function SettlementPage() {
                  {history.length === 0 && <Tr><Td colSpan={5}><Empty text={t('settle_no_history')} /></Td></Tr>}
                  {history.map(s => (
                     <Tr key={s.id} className="group hover:bg-[var(--surface2)] transition-colors">
-                       <Td><div className="text-[10px] font-bold opacity-40">{fmtDate(s.created_at)}</div></Td>
+                       <Td><div className="text-xs font-bold opacity-40">{fmtDate(s.created_at)}</div></Td>
                        <Td>
                           <div className="flex items-center gap-3">
-                             <div className="w-8 h-8 rounded-xl bg-[var(--surface2)] flex items-center justify-center group-hover:bg-[var(--accent-dim)] group-hover:text-[var(--accent)] transition-all">
+                             <div className="w-8 h-8 rounded-xl bg-[var(--surface2)] flex items-center justify-center group-hover:bg-[var(--accent-dim)] group-hover:text-[var(--accent)] transition-colors">
                                <User size={14} />
                              </div>
                              <div>
-                                <div className="font-black text-xs uppercase tracking-tight">{s.members?.persons?.name || t('settle_general_calc')}</div>
-                                <div className="text-[10px] font-bold opacity-30 uppercase tracking-widest">{s.members?.groups?.name || t('settle_manual')}</div>
+                                <div className="font-bold text-xs uppercase tracking-tight">{s.members?.persons?.name || t('settle_general_calc')}</div>
+                                <div className="text-xs font-bold opacity-30 tracking-normal">{s.members?.groups?.name || t('settle_manual')}</div>
                              </div>
                           </div>
                        </Td>
                        <Td right className="font-bold text-sm">{fmt(s.total_amount)}</Td>
-                       <Td right><Badge variant="accent" className="font-black tracking-wider">{fmt(s.final_payout_amount)}</Badge></Td>
+                       <Td right><Badge variant="accent" className="font-bold tracking-wider">{fmt(s.final_payout_amount)}</Badge></Td>
                        <Td className="text-center">
                           <div className="flex items-center justify-center gap-2">
                              <button 
@@ -388,13 +388,13 @@ function SettlementPage() {
                                     )
                                   }, 100)
                                 }}
-                                className="p-2 opacity-0 group-hover:opacity-100 hover:text-[var(--accent)] transition-all"
+                                className="p-2 opacity-0 group-hover:opacity-100 hover:text-[var(--accent)] transition-colors"
                               >
                                 <Printer size={14} />
                               </button>
                              {can('deleteSettlement') && (
                                <button onClick={() => { if(confirm(t('delete_confirm')) && firm) supabase.from('settlements').delete().eq('id', s.id).eq('firm_id', firm.id).then(() => load()) }} 
-                                 className="p-2 opacity-0 group-hover:opacity-100 hover:text-rose-500 transition-all">
+                                 className="p-2 opacity-0 group-hover:opacity-100 hover:text-rose-500 transition-colors">
                                  <Trash2 size={14} />
                                </button>
                              )}
@@ -411,11 +411,11 @@ function SettlementPage() {
            {/* Simple Status Indicator */}
            {selectedMemberId && (
               <div className="flex flex-col items-start gap-2 mb-4">
-                <div className={cn("px-6 py-2 rounded-full inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-widest border", isWinner ? "bg-blue-500/10 text-blue-600 border-blue-500/20" : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20")}>
+                <div className={cn("px-6 py-2 rounded-full inline-flex items-center gap-2 text-xs font-bold tracking-normal border", isWinner ? "bg-blue-500/10 text-blue-600 border-blue-500/20" : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20")}>
                    {isWinner ? <Sparkles size={12} /> : <TrendingUp size={12} />}
                    {isWinner ? t('settle_auction_payout') : t('settle_group_settlement')}
                 </div>
-                <p className="text-[10px] font-medium opacity-40 max-w-lg leading-tight">
+                <p className="text-xs font-medium opacity-40 max-w-lg leading-tight">
                    {isWinner ? t('settle_winner_note') : t('settle_non_winner_note')}
                 </p>
               </div>
@@ -430,7 +430,7 @@ function SettlementPage() {
                    headerAction={
                      !isWinner && (
                        <div className="flex gap-2">
-                         <Btn size="sm" variant="secondary" icon={RefreshCcw} onClick={autoFillGroupAuctions} className="text-[9px]">{t('settle_sync_history')}</Btn>
+                         <Btn size="sm" variant="secondary" icon={RefreshCcw} onClick={autoFillGroupAuctions} className="text-xs">{t('settle_sync_history')}</Btn>
                          <Btn size="sm" variant="ghost" icon={Plus} onClick={() => setEntries([...entries, { date: getToday(), amount: 0, label: `Month ${entries.length + 1}` }])}>{t('settle_add')}</Btn>
                        </div>
                      )
@@ -448,7 +448,7 @@ function SettlementPage() {
                      <tbody className="divide-y divide-[var(--border)]">
                        {entries.map((entry, index) => (
                          <Tr key={index} className="hover:bg-[var(--surface2)]/50">
-                           <Td className="text-center"><span className="text-[10px] font-black opacity-20">{index + 1}</span></Td>
+                           <Td className="text-center"><span className="text-xs font-bold opacity-20">{index + 1}</span></Td>
                            <Td>
                              <input
                                type="text"
@@ -464,7 +464,7 @@ function SettlementPage() {
                              <input
                                type="number"
                                disabled={isWinner}
-                               className="bg-transparent border-none outline-none text-right font-black text-sm w-full p-0"
+                               className="bg-transparent border-none outline-none text-right font-bold text-sm w-full p-0"
                                style={{ color: isWinner ? 'var(--text)' : 'var(--accent)' }}
                                value={entry.amount || ''}
                                placeholder="0"
@@ -474,7 +474,7 @@ function SettlementPage() {
                            {!isWinner && (
                              <Td className="text-center">
                                 <button onClick={() => setEntries(entries.filter((_, i) => i !== index))} 
-                                   className="p-1.5 opacity-20 hover:opacity-100 hover:text-rose-500 transition-all">
+                                   className="p-1.5 opacity-20 hover:opacity-100 hover:text-rose-500 transition-colors">
                                    <Trash2 size={14} />
                                 </button>
                              </Td>
@@ -484,14 +484,14 @@ function SettlementPage() {
                      </tbody>
                    </Table>
                    <div className="mt-6 flex justify-between items-center px-4 border-t pt-4">
-                      <div className="text-[10px] font-black uppercase tracking-widest opacity-30">
+                      <div className="text-xs font-bold tracking-normal opacity-30">
                          {isWinner ? t('settle_direct_record') : t('settle_formula_average')}
                       </div>
                       {!isWinner && (
                          <div className="flex items-center gap-4">
                             <div className="flex items-center gap-2">
-                               <span className="text-[10px] font-bold opacity-40 uppercase">{t('settle_total_duration')}:</span>
-                               <input type="number" className="w-16 bg-transparent border-b border-[var(--border)] text-xs font-black text-center outline-none" 
+                               <span className="text-xs font-bold opacity-40 uppercase">{t('settle_total_duration')}:</span>
+                               <input type="number" className="w-16 bg-transparent border-b border-[var(--border)] text-xs font-bold text-center outline-none" 
                                  value={targetMonths} onChange={e => setTargetMonths(parseInt(e.target.value) || 1)} />
                             </div>
                          </div>
@@ -502,41 +502,41 @@ function SettlementPage() {
 
               {/* Right: Summary Statement */}
               <div className="space-y-6">
-                 <div className={cn("p-8 rounded-[2.5rem] border-2 shadow-xl relative overflow-hidden", isWinner ? "bg-blue-600 text-white border-blue-400" : "bg-[var(--surface)] border-[var(--border)]")}>
+                 <div className={cn("p-5 rounded-xl border-2 shadow-xl relative overflow-hidden", isWinner ? "bg-blue-600 text-white border-blue-400" : "bg-[var(--surface)] border-[var(--border)]")}>
                     <div className="relative z-10 space-y-8">
                        <div className="flex justify-between items-start">
                           <div>
-                             <p className={cn("text-[10px] font-black uppercase tracking-[0.2em] mb-2", isWinner ? "text-blue-200" : "opacity-30")}>{t('settle_final_statement')}</p>
-                             <h2 className="text-3xl font-black tracking-tighter">{fmt(isWinner ? actualPrize : settlementTotal)}</h2>
+                             <p className={cn("text-xs font-bold tracking-normal mb-2", isWinner ? "text-blue-200" : "opacity-30")}>{t('settle_final_statement')}</p>
+                             <h2 className="text-3xl font-bold tracking-tighter">{fmt(isWinner ? actualPrize : settlementTotal)}</h2>
                           </div>
-                          <Badge variant={isWinner ? 'info' : 'accent'} className="font-black uppercase">{term.payoutLabel}</Badge>
+                          <Badge variant={isWinner ? 'info' : 'accent'} className="font-bold uppercase">{term.payoutLabel}</Badge>
                        </div>
 
                        <div className="space-y-4 pt-6 border-t border-dashed border-current/20">
                           {!isWinner && (
                             <>
                               <div className="flex justify-between items-center">
-                                 <span className="text-[10px] font-bold uppercase opacity-60">{t('total_amount_sum')}</span>
-                                 <span className="text-xs font-black">{fmt(totalAmount)}</span>
+                                 <span className="text-xs font-bold uppercase opacity-60">{t('total_amount_sum')}</span>
+                                 <span className="text-xs font-bold">{fmt(totalAmount)}</span>
                               </div>
                               <div className="flex justify-between items-center">
-                                 <span className="text-[10px] font-bold uppercase opacity-60">{t('avg_per_month')}</span>
-                                 <span className="text-xs font-black">{fmt(averagePerMonth)}</span>
+                                 <span className="text-xs font-bold uppercase opacity-60">{t('avg_per_month')}</span>
+                                 <span className="text-xs font-bold">{fmt(averagePerMonth)}</span>
                               </div>
                               <div className="flex justify-between items-center">
-                                 <span className="text-[10px] font-bold uppercase opacity-60">{t('settlement_factor')}</span>
-                                 <span className="text-xs font-black">× {targetMonths - 1} {t('duration')}</span>
+                                 <span className="text-xs font-bold uppercase opacity-60">{t('settlement_factor')}</span>
+                                 <span className="text-xs font-bold">× {targetMonths - 1} {t('duration')}</span>
                               </div>
 
                               {/* Visual Math Breakdown */}
                               <div className="mt-4 p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-current/10 space-y-1">
-                                 <div className="text-[9px] font-black uppercase opacity-40 tracking-widest">{t('settle_formula_breakdown')}</div>
-                                 <div className="flex items-center flex-wrap gap-x-2 gap-y-1 font-mono text-[11px]">
+                                 <div className="text-xs font-bold uppercase opacity-40 tracking-widest">{t('settle_formula_breakdown')}</div>
+                                 <div className="flex items-center flex-wrap gap-x-2 gap-y-1 font-mono text-xs">
                                     <span className={isWinner ? "text-white" : "text-[var(--accent)]"}>{fmt(totalAmount)}</span>
                                     <span className="opacity-30">÷</span>
-                                    <span className="font-black">{targetMonths}m</span>
+                                    <span className="font-bold">{targetMonths}m</span>
                                     <span className="opacity-30">×</span>
-                                    <span className="font-black">{targetMonths - 1}m</span>
+                                    <span className="font-bold">{targetMonths - 1}m</span>
                                     <span className="opacity-30">=</span>
                                     <span className={isWinner ? "text-white" : "text-[var(--success)]"}>{fmt(settlementTotal)}</span>
                                  </div>
@@ -545,8 +545,8 @@ function SettlementPage() {
                           )}
                           {isWinner && (
                             <div className="flex justify-between items-center">
-                               <span className="text-[10px] font-bold uppercase text-blue-100">{t('settle_winner_month')}</span>
-                               <span className="text-xs font-black">{t('month_no')} {auctions[0]?.month}</span>
+                               <span className="text-xs font-bold uppercase text-blue-100">{t('settle_winner_month')}</span>
+                               <span className="text-xs font-bold">{t('month_no')} {auctions[0]?.month}</span>
                             </div>
                           )}
                        </div>
@@ -573,10 +573,10 @@ function SettlementPage() {
                     </div>
                  </div>
 
-                 <div className="p-6 rounded-[2rem] bg-[var(--surface2)] border border-[var(--border)]">
+                 <div className="p-6 rounded-xl bg-[var(--surface2)] border border-[var(--border)]">
                     <div className="flex gap-3 items-start">
                        <AlertCircle size={16} className="shrink-0 mt-0.5 opacity-40" />
-                       <p className="text-[10px] font-medium leading-relaxed opacity-50">
+                       <p className="text-xs font-medium leading-relaxed opacity-50">
                           {t('settle_verify_general')} {isWinner ? t('settle_verify_note_winner') : t('settle_verify_note_non_winner')}
                        </p>
                     </div>

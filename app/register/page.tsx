@@ -97,22 +97,22 @@ function RegisterForm() {
   const inputSty = { background: 'var(--surface2)', borderColor: 'var(--border)', color: 'var(--text)' } as React.CSSProperties
   const inputCls = 'w-full px-4 py-2.5 rounded-lg border text-sm outline-none transition-colors focus:border-[var(--accent)]'
 
-  if (tokenValid === null) return <div className="min-h-screen flex items-center justify-center bg-[#0d0f14] text-gray-500">Loading...</div>
+  if (tokenValid === null) return <div className="min-h-screen flex items-center justify-center bg-[#F8FBFA] text-gray-500">Loading...</div>
 
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0d0f14] p-6 text-center">
-        <div className="max-w-md">
-          <div className="text-5xl mb-6">🔒</div>
-          <h1 className="text-2xl font-bold text-white mb-4">Registration is Invite-Only</h1>
-          <p className="text-white/40 text-sm leading-relaxed max-w-sm mx-auto">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FBFA] p-5 text-center">
+        <div className="max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div className="text-2xl mb-4"></div>
+          <h1 className="text-2xl font-bold text-slate-900 mb-3">Registration is Invite-Only</h1>
+          <p className="text-slate-600 text-sm leading-relaxed max-w-sm mx-auto">
             New firms must be registered through the {APP_NAME || 'platform'} administration.
             Contact support to onboard your organization.
           </p>
-          <p className="text-gray-400 mb-8 mt-4">
+          <p className="text-slate-500 text-xs mb-6 mt-3">
             If you already have an account, please sign in.
           </p>
-          <Link href="/login" className="px-8 py-3 bg-[var(--accent)] text-black font-bold rounded-xl hover:scale-105 transition-transform inline-block">
+          <Link href="/login" className="px-6 py-3 bg-[#107B88] hover:bg-[#0C626D] text-white font-bold rounded-xl transition-colors inline-block text-sm">
             Go to Login
           </Link>
         </div>
@@ -121,63 +121,63 @@ function RegisterForm() {
   }
 
   if (tokenValid === false) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0d0f14] p-6">
-      <div className="text-center max-w-sm p-10 bg-[#161921] border border-[#2a3045] rounded-2xl shadow-2xl">
-        <div className="text-5xl mb-6">❌</div>
-        <h2 className="text-[#f66d7a] text-xl font-bold mb-3">Invalid Link</h2>
-        <p className="text-gray-400 text-sm leading-relaxed">This invitation has expired or is no longer valid.</p>
-        <Link href="/login" className="inline-block mt-8 font-bold text-[var(--accent)] hover:underline">Back to Login</Link>
+    <div className="min-h-screen flex items-center justify-center bg-[#F8FBFA] p-5">
+      <div className="text-center max-w-sm p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div className="text-2xl mb-4"></div>
+        <h2 className="text-rose-600 text-xl font-bold mb-2">Invalid Link</h2>
+        <p className="text-slate-600 text-sm leading-relaxed">This invitation has expired or is no longer valid.</p>
+        <Link href="/login" className="inline-block mt-6 font-bold text-[#107B88] hover:underline text-sm">Back to Login</Link>
       </div>
     </div>
   )
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#0d0f14]">
-      <div className="w-full max-w-[480px]">
-        <div className="text-center mb-10">
-          <div className="flex items-center justify-center mb-10">
-            <Image src="/icons/icon-512.png" alt="Logo" width={160} height={160} className="object-contain transition-transform hover:scale-105 duration-700" />
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#F8FBFA]">
+      <div className="w-full max-w-[460px]">
+        <div className="text-center mb-6">
+          <div className="flex items-center justify-center mb-4">
+            <Image src="/icons/icon-512.png" alt="Logo" width={56} height={56} className="object-contain" />
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tight font-brand">
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight font-brand">
             Join {tokenFirm?.name}
           </h1>
-          <p className="text-gray-500 mt-2 text-sm">
+          <p className="text-slate-500 mt-1 text-sm">
             Setup your access to the firm dashboard
           </p>
         </div>
 
-        <div className="bg-[#161921] border border-[#2a3045] rounded-3xl shadow-2xl p-8 lg:p-10">
-          {error && <div className="mb-6 bg-danger-900/40 text-danger-400 p-4 rounded-xl text-sm border border-danger-800/50">✗ {error}</div>}
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6">
+          {error && <div className="mb-4 bg-rose-50 text-rose-700 p-3 rounded-xl text-xs font-semibold border border-rose-200">✗ {error}</div>}
 
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-2">Full Name</label>
+              <label className="text-xs font-bold tracking-normal text-slate-600 block mb-1.5">Full Name</label>
               <input className={inputCls} style={inputSty} value={form.full_name} onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))} placeholder="Your Name" />
             </div>
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-2">Corporate Email</label>
+              <label className="text-xs font-bold tracking-normal text-slate-600 block mb-1.5">Corporate Email</label>
               <input className={inputCls} style={inputSty} type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="name@firm.com" />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-2">Password</label>
+                <label className="text-xs font-bold tracking-normal text-slate-600 block mb-1.5">Password</label>
                 <input className={inputCls} style={inputSty} type="password" value={form.password} onChange={e => setForm(f => ({ ...f, password: e.target.value }))} placeholder="••••••" />
               </div>
               <div>
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 block mb-2">Confirm</label>
+                <label className="text-xs font-bold tracking-normal text-slate-600 block mb-1.5">Confirm</label>
                 <input className={inputCls} style={inputSty} type="password" value={form.confirm} onChange={e => setForm(f => ({ ...f, confirm: e.target.value }))} placeholder="••••••" />
               </div>
             </div>
-            <div className="flex gap-3 pt-4">
-              <button onClick={handleRegister} disabled={loading} className="flex-1 py-4 bg-[var(--accent)] text-black font-black rounded-xl hover:scale-[1.02] active:scale-100 transition-all shadow-lg shadow-yellow-600/10 disabled:opacity-50">
+            <div className="flex gap-3 pt-2">
+              <button onClick={handleRegister} disabled={loading} className="flex-1 py-3 bg-[#107B88] hover:bg-[#0C626D] text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50 text-sm">
                 {loading ? 'Creating...' : 'Join Firm'}
               </button>
             </div>
           </div>
         </div>
 
-        <p className="text-center mt-8 text-sm text-gray-600">
-          Already have an account? <Link href="/login" className="text-[var(--accent)] font-bold hover:underline">Sign in</Link>
+        <p className="text-center mt-6 text-xs text-slate-500">
+          Already have an account? <Link href="/login" className="text-[#107B88] font-bold hover:underline">Sign in</Link>
         </p>
       </div>
     </div>
@@ -186,7 +186,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#0d0f14] text-gray-500">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F8FBFA] text-gray-500">Loading...</div>}>
       <RegisterForm />
     </Suspense>
   )

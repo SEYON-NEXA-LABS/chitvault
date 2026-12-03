@@ -136,10 +136,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   if (status === 'locked' && role !== 'superadmin') {
     return (
       <div className="min-h-screen flex items-center justify-center p-5 bg-[var(--bg)]">
-        <div className="max-w-md w-full bg-white border border-red-100 rounded-[2.5rem] p-12 text-center space-y-6 shadow-2xl shadow-red-500/5">
-          <div className="w-20 h-20 bg-red-50 text-red-600 rounded-3xl flex items-center justify-center mx-auto text-4xl">
-            🔒
-          </div>
+        <div className="max-w-md w-full bg-white border border-red-100 rounded-xl p-5 text-center space-y-6 shadow-2xl">
+          <div className="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center mx-auto text-2xl">
+            </div>
           <div className="space-y-1">
             <h2 className="text-xl font-bold text-[var(--text)] tracking-tight">Access Locked</h2>
             <p className="text-xs text-[var(--text2)] leading-relaxed">
@@ -149,11 +148,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </p>
           </div>
           <div className="pt-4 flex flex-col gap-3">
-             <a href={`https://wa.me/917397503761?text=Renew%20ChitVault%20for%20${firm?.name}`} target="_blank" className="w-full py-4 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all">
+             <a href={`https://wa.me/917397503761?text=Renew%20ChitVault%20for%20${firm?.name}`} target="_blank" className="w-full py-3 rounded-xl bg-[#107B88] text-white font-bold hover:bg-[#0C626D] transition-colors">
                 Renew via WhatsApp
              </a>
              <button onClick={async () => { await supabase.auth.signOut(); router.push('/login') }}
-               className="text-xs font-bold text-[var(--text3)] uppercase tracking-widest hover:text-[var(--text)] transition-colors">
+               className="text-xs font-bold text-[var(--text3)] tracking-normal hover:text-[var(--text)] transition-colors">
                Sign Out
              </button>
           </div>
@@ -169,7 +168,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   // Public access check: If not logged in and on a public-allowed page, render without sidebar
   const isPublicRoute = pathname.startsWith('/legal') || pathname.startsWith('/schemes')
   if (!loading && !profile && isPublicRoute) {
-    return <main className="flex-1 p-8 sm:p-20 bg-white min-h-screen text-sm">{children}</main>
+    return <main className="flex-1 p-5 sm:p-20 bg-white min-h-screen text-sm">{children}</main>
   }
 
   return (
@@ -185,8 +184,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         )} style={{ background: 'var(--bg)', borderColor: 'var(--border)' }}>
           <div className="p-4 border-b flex items-center justify-between" style={{ borderColor: '#E4E4E7' }}>
             <Link href="/dashboard" className="flex items-center gap-2.5 group">
-              <Image src="/icons/icon-512.png" alt={APP_NAME} width={28} height={28} className="w-7 h-7 object-contain transition-transform group-hover:scale-105 duration-300" />
-              <span className="font-brand font-black text-lg tracking-wider text-[#09090B]">{APP_NAME}</span>
+              <Image src="/icons/icon-512.png" alt={APP_NAME} width={28} height={28} className="w-7 h-7 object-contain transition-transform duration-300" />
+              <span className="font-brand font-bold text-lg tracking-wider text-[#09090B]">{APP_NAME}</span>
             </Link>
           </div>
 
@@ -202,7 +201,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <div key={i} className="space-y-1">
                   <button
                     onClick={() => setExpanded(e => ({ ...e, [group.label]: !e[group.label] }))}
-                    className="w-full flex items-center justify-between px-3 py-1 text-[11px] font-bold text-[var(--text2)] hover:text-[var(--text)] transition-colors"
+                    className="w-full flex items-center justify-between px-3 py-1 text-xs font-bold text-[var(--text2)] hover:text-[var(--text)] transition-colors"
                   >
                     <div className="flex items-center gap-2">
                       {Icon && <Icon size={13} className="opacity-60" />}
@@ -211,7 +210,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     <ChevronDown size={12} className={cn("transition-transform duration-300 opacity-60", !isExp && "-rotate-90")} />
                   </button>
 
-                  <div className={cn("space-y-1 overflow-hidden transition-all duration-300", isExp ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0")}>
+                  <div className={cn("space-y-1 overflow-hidden transition-colors duration-300", isExp ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0")}>
                     {group.items?.map((item, j) => {
                       if (item.ownerOnly && !isOwner) return null
                       const SIcon = item.icon
@@ -223,9 +222,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                           key={j}
                           href={effectiveHref}
                           className={cn(
-                            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm transition-all',
+                            'flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm transition-colors',
                             active
-                              ? 'bg-[var(--accent)] text-white font-bold shadow-md shadow-blue-500/10'
+                              ? 'bg-[var(--accent)] text-white font-bold shadow-md'
                               : 'text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface2)]'
                           )}
                           onClick={() => setSidebarOpen(false)}
@@ -245,18 +244,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="flex items-center justify-between px-2">
               <div className="flex items-center gap-1">
                 <button
-                  onClick={toggleTheme}
-                  className="p-2 rounded-xl hover:bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--text)] transition-colors"
-                  title="Toggle Theme"
-                >
-                  {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-                </button>
-
-                <div className="h-4 w-[1px] bg-[var(--border)] mx-1" />
-
-                <button
                   onClick={() => adjustFont(-1)}
-                  className="w-8 h-8 rounded-lg hover:bg-[var(--surface2)] text-[10px] font-bold text-[var(--text3)] hover:text-[var(--text)] transition-colors border border-transparent hover:border-[var(--border)]"
+                  className="w-8 h-8 rounded-lg hover:bg-[var(--surface2)] text-xs font-bold text-[var(--text3)] hover:text-[var(--text)] transition-colors border border-transparent hover:border-[var(--border)]"
                   title="Decrease Font"
                 >
                   A-
@@ -272,7 +261,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               
               <button
                 onClick={() => setLang(lang === 'en' ? 'ta' : 'en')}
-                className="px-3 py-1 rounded-xl border border-slate-200 bg-[var(--surface2)] text-xs font-bold uppercase tracking-widest text-slate-600"
+                className="px-3 py-1 rounded-xl border border-slate-200 bg-[var(--surface2)] text-xs font-bold tracking-normal text-slate-600"
               >
                 {lang === 'en' ? 'EN' : 'தமிழ்'}
               </button>
@@ -286,15 +275,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <div className="flex-1 min-w-0">
                   {loading ? (
                     <div className="space-y-2">
-                      <div className="h-3 w-20 bg-slate-200 rounded animate-pulse" />
-                      <div className="h-2 w-24 bg-slate-100 rounded animate-pulse" />
+                      <div className="h-3 w-20 bg-slate-200 rounded" />
+                      <div className="h-2 w-24 bg-slate-100 rounded" />
                     </div>
                   ) : (
                     <>
                       <p className="text-sm font-bold text-[var(--text)] truncate">
                         {profile?.full_name || userEmail.split('@')[0] || 'Account'}
                       </p>
-                      <p className="text-xs text-[var(--text3)] truncate uppercase tracking-widest">
+                      <p className="text-xs text-[var(--text3)] truncate tracking-normal">
                         {firm?.name || (role === 'superadmin' ? 'Control Plane' : 'Global')}
                       </p>
                     </>
@@ -303,20 +292,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
               <button
                 onClick={async () => { await supabase.auth.signOut(); router.push('/login') }}
-                className="w-full py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-red-600 text-xs font-bold uppercase tracking-widest hover:bg-red-50 transition-colors"
+                className="w-full py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-red-600 text-xs font-bold tracking-normal hover:bg-red-50 transition-colors"
               >
                 {t('sign_out')}
               </button>
-              <div className="text-center text-[10px] font-mono text-[var(--text3)] opacity-50 tracking-wider">
+              <div className="text-center text-xs font-mono text-[var(--text3)] tracking-wider">
                 v{APP_VERSION} ({APP_COMMIT_ID})
               </div>
             </div>
           </div>
         </aside>
 
-        <div className="flex-1 flex flex-col lg:ml-64 bg-[var(--bg)] transition-all h-screen overflow-hidden">
-          <main className="flex-1 m-1.5 lg:m-2 bg-[var(--surface)] rounded-xl border border-[var(--border)] overflow-auto flex flex-col transition-all">
-            <header className="sticky top-0 z-30 flex items-center justify-between px-3 py-1.5 border-b no-print bg-[var(--surface)]/80 backdrop-blur-md"
+        <div className="flex-1 flex flex-col lg:ml-64 bg-[var(--bg)] transition-colors h-screen overflow-hidden">
+          <main className="flex-1 m-1.5 lg:m-2 bg-[var(--surface)] rounded-xl border border-[var(--border)] overflow-auto flex flex-col transition-colors">
+            <header className="sticky top-0 z-30 flex items-center justify-between px-3 py-2 border-b no-print bg-[var(--surface)]"
               style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center gap-3">
                 <button className="lg:hidden p-1.5 -ml-1 text-slate-400 hover:text-slate-900" onClick={() => setSidebarOpen(true)}>
@@ -328,11 +317,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
               <div className="flex items-center gap-2">
                 {hasPin ? (
-                  <button onClick={lock} className="px-3 py-1 rounded-lg bg-[var(--text)] text-[var(--bg)] text-[11px] font-bold flex items-center gap-1.5 hover:opacity-90 transition-colors">
+                  <button onClick={lock} className="px-3 py-1 rounded-lg bg-[#107B88] text-white text-xs font-bold flex items-center gap-1.5 hover:bg-[#0C626D] transition-colors">
                     <Lock size={12} /> Lock
                   </button>
                 ) : (
-                  <Link href="/settings#lock-config" className="px-3 py-1 rounded-lg bg-orange-50 text-orange-600 border border-orange-200 text-[11px] font-bold flex items-center gap-1.5 hover:bg-orange-100 transition-colors">
+                  <Link href="/settings#lock-config" className="px-3 py-1 rounded-lg bg-orange-50 text-orange-600 border border-orange-200 text-xs font-bold flex items-center gap-1.5 hover:bg-orange-100 transition-colors">
                     <Lock size={12} /> Security
                   </Link>
                 )}
@@ -343,18 +332,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <div className="bg-red-50 border-b border-red-100 px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
                  <div className="flex items-center gap-3 text-red-600">
                     <AlertTriangle size={18} className="shrink-0" />
-                    <div className="text-xs font-bold uppercase tracking-widest leading-tight">
+                    <div className="text-xs font-bold tracking-normal leading-tight">
                       <div>View-Only Mode Active</div>
-                      <div className="opacity-60 text-[9px] mt-0.5">Please renew your AMC to enable data entry</div>
+                      <div className="opacity-80 text-xs mt-0.5">Please renew your AMC to enable data entry</div>
                     </div>
                  </div>
-                 <a href={`https://wa.me/917397503761?text=Renew%20ChitVault%20for%20${firm?.name}`} target="_blank" className="px-4 py-2 bg-red-600 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-red-500/20 hover:scale-105 active:scale-95 transition-all">
+                 <a href={`https://wa.me/917397503761?text=Renew%20ChitVault%20for%20${firm?.name}`} target="_blank" className="px-4 py-2 bg-red-600 text-white text-xs font-bold tracking-normal rounded-lg shadow-sm hover:bg-red-700 transition-colors">
                     Renew via WhatsApp
                  </a>
               </div>
             )}
 
-            <div className="flex-1 p-3 pb-20 lg:pb-3 text-sm">
+            <div className="flex-1 p-3 pb-28 lg:pb-3 text-sm">
               {children}
             </div>
           </main>

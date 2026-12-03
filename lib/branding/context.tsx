@@ -14,7 +14,7 @@ interface BrandingContext {
 
 const Ctx = createContext<BrandingContext>({
   name: 'ChitVault Manager',
-  font: 'Inter', colorProfile: 'eslinks',
+  font: 'Outfit', colorProfile: 'eslinks',
   setTheme: () => {}
 })
 
@@ -23,7 +23,7 @@ export function BrandingProvider({ children }: {
 }) {
   const { firm } = useFirm()
   const name = firm?.name || APP_NAME
-  const font = firm?.font || 'Inter'
+  const font = 'Outfit'
   
   const [colorProfile, setColorProfile] = useState<string>('eslinks')
   const [isBrandingReady, setIsBrandingReady] = useState(false)
@@ -71,7 +71,7 @@ export function BrandingProvider({ children }: {
 export function useBranding() { return useContext(Ctx) }
 
 export const AVAILABLE_FONTS = [
-  { label: 'Inter (System Standard)', value: 'Inter' },
+  { label: 'Outfit (Standard)', value: 'Outfit' },
 ]
 
 export const COLOR_PROFILES = [
@@ -103,9 +103,7 @@ export function applyBranding(font: string, colorProfile: string = 'cobalt') {
   // Set Profile Attribute (Source of truth for CSS variables in globals.css)
   root.setAttribute('data-color-profile', normalizedProfile)
 
-  // Apply font stack
-  const fontStack = `'${font}', sans-serif`
-  
-  root.style.setProperty('--font-body', fontStack)
-  document.body.style.fontFamily = fontStack
+  // Use CSS --font-base (Outfit by default, Baloo Thambi 2 when html[lang="ta"])
+  root.style.setProperty('--font-body', 'var(--font-base)')
+  document.body.style.fontFamily = ''
 }

@@ -44,14 +44,14 @@ export function CookieConsent() {
         </div>
         
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] text-[var(--text2)] leading-relaxed font-medium">
+          <p className="text-xs text-[var(--text2)] leading-relaxed font-medium">
             We use essential cookies for authentication and performance. By continuing, you agree to our use of these tools.
           </p>
         </div>
 
         <button 
           onClick={handleAccept}
-          className="text-[10px] font-bold uppercase tracking-widest text-[var(--accent)] hover:opacity-70 px-4 py-2 bg-[var(--accent-dim)] rounded-xl transition-all"
+          className="text-xs font-bold tracking-normal text-[var(--accent)] hover:opacity-70 px-4 py-2 bg-[var(--accent-dim)] rounded-xl transition-colors"
         >
           Got it
         </button>

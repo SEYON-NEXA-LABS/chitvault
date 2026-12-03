@@ -132,13 +132,13 @@ export function CSVImportModal({ open, onClose, onImport, title, requiredFields 
                            const actualKey = Object.keys(row).find(k => k.toLowerCase() === f.toLowerCase())
                            const val = actualKey ? row[actualKey] : null
                            return (
-                             <Td key={f}>{val || <span className="text-danger-500 font-bold italic">Missing</span>}</Td>
+                             <Td key={f}>{val || <span className="text-danger-500 font-bold">Missing</span>}</Td>
                            )
                          })}
                       </Tr>
                    ))}
                    {data.length > 5 && (
-                      <Tr><Td colSpan={requiredFields.length} className="text-center opacity-30 italic py-4">Showing first 5 of {data.length} rows...</Td></Tr>
+                      <Tr><Td colSpan={requiredFields.length} className="text-center opacity-30 py-4">Showing first 5 of {data.length} rows...</Td></Tr>
                    )}
                 </tbody>
              </Table>
@@ -152,7 +152,7 @@ export function CSVImportModal({ open, onClose, onImport, title, requiredFields 
           </div>
 
           <div className="mt-8 pt-6 border-t border-dashed text-center" style={{ borderColor: 'var(--border)' }}>
-             <p className="text-[10px] uppercase tracking-widest font-black opacity-30 mb-2">Technical Assistance</p>
+             <p className="text-xs tracking-normal font-bold opacity-30 mb-2">Technical Assistance</p>
              <p className="text-xs" style={{ color: 'var(--text2)' }}>
                 Import not working as expected? <br/>
                 <a href="mailto:seyonnexalabs@gmail.com" className="text-[var(--accent)] font-bold hover:underline">Contact Superadmin for Support</a>

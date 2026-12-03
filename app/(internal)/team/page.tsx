@@ -36,7 +36,7 @@ const roleIcon = (role: string) => ({
 }[role] || <User size={13} />)
 
 const roleBadge = (role: string) => {
-  if (role === 'owner') return <Badge variant="accent">👑 Owner</Badge>
+  if (role === 'owner') return <Badge variant="accent">Owner</Badge>
   if (role === 'staff') return <Badge variant="info">Staff</Badge>
   return <Badge variant="gray">{role}</Badge>
 }
@@ -183,7 +183,7 @@ export default function TeamPage() {
   if (!can('viewTeam') && !isSuper) return (
     <div className="flex items-center justify-center py-20 text-center">
       <div>
-        <div className="text-4xl mb-3">🔒</div>
+        <div className="text-2xl mb-3"></div>
         <div className="text-sm" style={{ color: 'var(--text2)' }}>Only the firm owner can manage team members.</div>
       </div>
     </div>
@@ -198,7 +198,7 @@ export default function TeamPage() {
 
       {/* Header card with Firm Filter */}
       <div className="flex items-center justify-between mb-2">
-        <h1 className="text-2xl font-black text-[var(--text)]">Team Management</h1>
+        <h1 className="text-2xl font-bold text-[var(--text)]">Team Management</h1>
       </div>
 
       <Card className="p-5">
@@ -226,8 +226,8 @@ export default function TeamPage() {
         </div>
         <div className="grid grid-cols-2 gap-0">
           {[
-            { role: 'Owner', icon: '👑', color: 'var(--accent)', perms: ['Create & delete groups', 'Add & remove members', 'Record auctions', 'Record payments', 'All reports', 'Manage team & settings'] },
-            { role: 'Staff', icon: '👤', color: 'var(--info)', perms: ['View all groups', 'View all members', 'Record auctions', 'Record payments', 'Collection report', 'View reports', '— Cannot modify structure'] },
+            { role: 'Owner', icon: '', color: 'var(--accent)', perms: ['Create & delete groups', 'Add & remove members', 'Record auctions', 'Record payments', 'All reports', 'Manage team & settings'] },
+            { role: 'Staff', icon: '', color: 'var(--info)', perms: ['View all groups', 'View all members', 'Record auctions', 'Record payments', 'Collection report', 'View reports', '— Cannot modify structure'] },
           ].map(r => (
             <div key={r.role} className="p-5 border-r last:border-0" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center gap-2 mb-3">
@@ -357,12 +357,12 @@ export default function TeamPage() {
             <div className="grid grid-cols-2 gap-3">
               {(['staff','owner'] as const).map(r => (
                 <button key={r} onClick={() => setInviteRole(r)}
-                  className="p-4 rounded-xl border text-left transition-all"
+                  className="p-4 rounded-xl border text-left transition-colors"
                   style={{
                     borderColor: inviteRole === r ? (r === 'owner' ? 'var(--accent)' : 'var(--info)') : 'var(--border)',
                     background: inviteRole === r ? (r === 'owner' ? 'rgba(201,168,76,0.08)' : 'var(--info-dim)') : 'var(--surface2)',
                   }}>
-                  <div className="text-base mb-1">{r === 'owner' ? '👑' : '👤'}</div>
+                  <div className="text-base mb-1">{r === 'owner' ? '' : ''}</div>
                   <div className="font-semibold text-sm capitalize" style={{ color: r === 'owner' ? 'var(--accent)' : 'var(--info)' }}>{r}</div>
                   <div className="text-xs mt-1" style={{ color: 'var(--text3)' }}>
                     {r === 'owner' ? 'Full access including settings' : 'View & record payments only'}
@@ -372,7 +372,7 @@ export default function TeamPage() {
             </div>
           </Field>
           <div className="p-3 rounded-lg text-xs" style={{ background: 'var(--surface2)', color: 'var(--text2)' }}>
-            💡 An invite link will be generated. Share it with your staff via WhatsApp or email. The link expires in 7 days.
+            An invite link will be generated. Share it with your staff via WhatsApp or email. The link expires in 7 days.
           </div>
         </div>
         <div className="flex justify-end gap-3 mt-6 pt-5 border-t" style={{ borderColor: 'var(--border)' }}>

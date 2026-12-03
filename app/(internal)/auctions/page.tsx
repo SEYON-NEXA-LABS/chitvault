@@ -141,12 +141,12 @@ export default function AuctionsPage() {
       <div className="no-print space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
           <div>
-            <h1 className="text-3xl font-black text-[var(--text)] tracking-tighter leading-none">{t('auction_ledger')}</h1>
+            <h1 className="text-3xl font-bold text-[var(--text)] tracking-tighter leading-none">{t('auction_ledger')}</h1>
             <div className="flex items-center gap-2 mt-2">
-              <Badge variant="accent" className="py-0.5 px-2 text-[10px] font-bold">
+              <Badge variant="accent" className="py-0.5 px-2 text-xs font-bold">
                 {totalCount} {t('auctions_history_log')}
               </Badge>
-              <span className="text-[11px] font-medium text-[var(--text3)]">
+              <span className="text-xs font-medium text-[var(--text3)]">
                 Firm Global Archive
               </span>
             </div>
@@ -192,7 +192,7 @@ export default function AuctionsPage() {
                    }
                  }
 
-                 return <Btn variant="secondary" size="sm" className="text-[10px] font-black tracking-wider" onClick={handleExportFull} icon={FileSpreadsheet}>Export CSV</Btn>
+                 return <Btn variant="secondary" size="sm" className="text-xs font-bold tracking-wider" onClick={handleExportFull} icon={FileSpreadsheet}>Export CSV</Btn>
                })()}
           </div>
         </div>
@@ -207,16 +207,16 @@ export default function AuctionsPage() {
 
     <TableCard title={
       <div className="flex items-center justify-between">
-        <div className="text-[11px] font-bold text-[var(--text2)] opacity-40">{t('auction_ledger')} &nbsp;•&nbsp; {t('page')} {page} / {totalPages || 1}</div>
+        <div className="text-xs font-bold text-[var(--text2)] opacity-40">{t('auction_ledger')} &nbsp;•&nbsp; {t('page')} {page} / {totalPages || 1}</div>
       </div>
     }>
         <div className="p-4 space-y-4">
           <div className="flex justify-end gap-1.5 mb-1 no-print">
-            <Btn size="sm" variant="secondary" className="text-[11px] font-bold" onClick={expandAll}>Expand All</Btn>
-            <Btn size="sm" variant="secondary" className="text-[11px] font-bold" onClick={collapseAll}>Collapse All</Btn>
+            <Btn size="sm" variant="secondary" className="text-xs font-bold" onClick={expandAll}>Expand All</Btn>
+            <Btn size="sm" variant="secondary" className="text-xs font-bold" onClick={collapseAll}>Collapse All</Btn>
           </div>
           {Object.keys(groupedAuctions).length === 0 ? (
-            <Empty icon="📭" title="No Auctions Found" subtitle="Try adjusting your page or filters" />
+            <Empty title="No Auctions Found" subtitle="Try adjusting your page or filters" />
           ) : (
             Object.keys(groupedAuctions).map(idStr => {
               const gid = Number(idStr)
@@ -226,7 +226,7 @@ export default function AuctionsPage() {
 
               return (
                 <div key={gid} className={cn(
-                  "bg-[var(--surface)] border rounded-2xl overflow-hidden transition-all shadow-sm",
+                  "bg-[var(--surface)] border rounded-2xl overflow-hidden transition-colors shadow-sm",
                   isExpanded ? "border-[var(--accent)]" : "border-[var(--border)]"
                 )}>
                   <div 
@@ -234,26 +234,26 @@ export default function AuctionsPage() {
                     tabIndex={0}
                     onClick={() => toggleGroup(gid)}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleGroup(gid); } }}
-                    className="w-full flex items-center justify-between px-6 py-4 hover:bg-[var(--surface2)]/50 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between px-3.5 py-3 sm:px-6 sm:py-4 hover:bg-[var(--surface2)]/50 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-4">
-                      <div className={cn("w-10 h-10 rounded-2xl flex items-center justify-center transition-all", isExpanded ? "bg-[var(--text)] text-white" : "bg-[var(--surface2)] opacity-40")}>
+                      <div className={cn("w-10 h-10 rounded-2xl flex items-center justify-center transition-colors", isExpanded ? "bg-[var(--text)] text-white" : "bg-[var(--surface2)] opacity-40")}>
                         <ChevronDown size={18} className={cn("transition-transform duration-300", isExpanded && "rotate-180")} />
                       </div>
                       <GroupAvatar groupId={gid} groupName={g?.name} size={36} iconSize={18} />
                       <div className="text-left">
                         <div className="font-bold text-sm text-[var(--text)] tracking-tight">{g ? getGroupDisplayName(g, t) : `Group #${gid}`}</div>
-                        <div className="text-[11px] font-medium opacity-50">{gAucs.length} {t('auctions_history_log')}</div>
+                        <div className="text-xs font-medium opacity-50">{gAucs.length} {t('auctions_history_log')}</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-4 sm:gap-8">
                        <div className="hidden sm:block text-right">
-                          <div className="text-[9px] font-black text-[var(--text3)] tracking-wider mb-0.5">Total Yield</div>
-                          <div className="font-black text-xs text-[var(--accent)] font-mono">{fmt(gAucs.reduce((s, a) => s + Number(a.auction_discount || 0), 0))}</div>
+                          <div className="text-xs font-bold text-[var(--text3)] tracking-wider mb-0.5">Total Yield</div>
+                          <div className="font-bold text-xs text-[var(--accent)] font-mono">{fmt(gAucs.reduce((s, a) => s + Number(a.auction_discount || 0), 0))}</div>
                        </div>
                        <div className="hidden md:block text-right">
-                          <div className="text-[9px] font-black text-[var(--text3)] tracking-wider mb-0.5">{term.benefitLabel}</div>
-                          <div className="font-black text-xs text-emerald-600 font-mono">
+                          <div className="text-xs font-bold text-[var(--text3)] tracking-wider mb-0.5">{term.benefitLabel}</div>
+                          <div className="font-bold text-xs text-emerald-600 font-mono">
                             {(() => {
                               const totalPool = gAucs.reduce((s, a) => {
                                 const c = commissions.find(x => x.auction_id === a.id);
@@ -268,8 +268,8 @@ export default function AuctionsPage() {
                           </div>
                        </div>
                        <div className="hidden lg:block text-right">
-                          <div className="text-[9px] font-black text-[var(--text3)] tracking-wider mb-0.5">Total Payouts</div>
-                          <div className="font-black text-xs text-[var(--text)] font-mono">{fmt(gAucs.reduce((s, a) => s + Number(a.net_payout || 0), 0))}</div>
+                          <div className="text-xs font-bold text-[var(--text3)] tracking-wider mb-0.5">Total Payouts</div>
+                          <div className="font-bold text-xs text-[var(--text)] font-mono">{fmt(gAucs.reduce((s, a) => s + Number(a.net_payout || 0), 0))}</div>
                        </div>
                        <Btn size="sm" variant="secondary" className="h-9 w-9 p-0 rounded-xl bg-white border-slate-200 shrink-0" onClick={(e) => { e.stopPropagation(); router.push(`/groups/${gid}`) }}>
                          <ArrowRight size={16} />
@@ -282,12 +282,12 @@ export default function AuctionsPage() {
                       <Table responsive>
                         <thead>
                           <Tr className="bg-[var(--surface2)]/30">
-                            <Th className="text-[11px] font-bold py-2 px-4">Auction Month</Th>
-                            <Th className="text-[11px] font-bold">Winner</Th>
-                            <Th right className="text-[11px] font-bold">Bid Amount</Th>
-                            <Th right className="text-[11px] font-bold">{term.benefitLabel}</Th>
-                            <Th right className="text-[11px] font-bold">Net Payout</Th>
-                            <Th right className="text-[11px] font-bold px-4">Actions</Th>
+                            <Th className="text-xs font-bold py-2 px-4">Auction Month</Th>
+                            <Th className="text-xs font-bold">Winner</Th>
+                            <Th right className="text-xs font-bold">Bid Amount</Th>
+                            <Th right className="text-xs font-bold">{term.benefitLabel}</Th>
+                            <Th right className="text-xs font-bold">Net Payout</Th>
+                            <Th right className="text-xs font-bold px-4">Actions</Th>
                           </Tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
@@ -300,24 +300,24 @@ export default function AuctionsPage() {
                                 <Td label="Month" className="px-4">
                                   <div className="flex flex-col">
                                     <span className="font-bold text-sm text-[var(--text)]">{fmtMonth(a.month, g?.start_date, '—', a.auction_date)}</span>
-                                    <span className="text-[11px] font-medium text-[var(--text3)] opacity-60">{a.auction_date ? fmtDate(a.auction_date) : t('no_date_set')}</span>
+                                    <span className="text-xs font-medium text-[var(--text3)] opacity-60">{a.auction_date ? fmtDate(a.auction_date) : t('no_date_set')}</span>
                                   </div>
                                 </Td>
                                 <Td label="Winner">
                                   <div className="flex items-center gap-3">
                                     <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
-                                      <span className="text-xs font-black">W</span>
+                                      <span className="text-xs font-bold">W</span>
                                     </div>
                                     <div className="flex flex-col">
                                       <span className="font-bold text-sm text-[var(--text)] tracking-tight">{w?.persons?.name || '—'}</span>
-                                      <span className="text-[10px] font-medium text-[var(--text3)] opacity-60">{w ? `Ticket #${String(w.ticket_no).padStart(2, '0')}` : 'N/A'}</span>
+                                      <span className="text-xs font-medium text-[var(--text3)] opacity-60">{w ? `Ticket #${String(w.ticket_no).padStart(2, '0')}` : 'N/A'}</span>
                                     </div>
                                   </div>
                                 </Td>
                                 <Td label="Bid" right>
                                   <div className="flex flex-col items-end">
-                                    <span className="font-bold text-sm text-[var(--danger)] font-mono italic">{fmt(a.auction_discount)}</span>
-                                    <span className="text-[9px] font-bold text-[var(--text3)] opacity-40">{t('winning_bid_label')}</span>
+                                    <span className="font-bold text-sm text-[var(--danger)] font-mono">{fmt(a.auction_discount)}</span>
+                                    <span className="text-xs font-bold text-[var(--text3)] opacity-40">{t('winning_bid_label')}</span>
                                   </div>
                                 </Td>
                                 <Td label={term.benefitLabel} right>
@@ -332,13 +332,13 @@ export default function AuctionsPage() {
                                         return fmt(divisor && divisor > 0 ? pool / divisor : 0);
                                       })()}
                                     </span>
-                                    <span className="text-[9px] font-bold text-[var(--text3)] opacity-40">{term.benefitLabel}</span>
+                                    <span className="text-xs font-bold text-[var(--text3)] opacity-40">{term.benefitLabel}</span>
                                   </div>
                                 </Td>
                                 <Td label="Payout" right>
                                   <div className="flex flex-col items-end">
-                                    <span className="font-black text-sm text-[var(--success)] font-mono">{fmt(a.net_payout)}</span>
-                                    <span className="text-[9px] font-black text-[var(--text3)] tracking-wider opacity-40">
+                                    <span className="font-bold text-sm text-[var(--success)] font-mono">{fmt(a.net_payout)}</span>
+                                    <span className="text-xs font-bold text-[var(--text3)] tracking-wider opacity-40">
                                       {a.is_payout_settled ? `${t('payout_amt')}: ${fmtDate(a.payout_date || '')}` : t('unsettled')}
                                     </span>
                                   </div>
@@ -347,7 +347,7 @@ export default function AuctionsPage() {
                                   <div className="flex items-center justify-end gap-2 opacity-0 group-hover/row:opacity-100 transition-opacity">
                                       <button 
                                         onClick={() => setSelectedAuctionForBreakdown(a.id)}
-                                        className="h-8 w-8 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-400 flex items-center justify-center transition-all shadow-sm"
+                                        className="h-8 w-8 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-400 flex items-center justify-center transition-colors shadow-sm"
                                         title={t('view_breakdown')}
                                       >
                                         <Info size={14} />
@@ -358,7 +358,7 @@ export default function AuctionsPage() {
                                             printPayoutVoucher(g, a, w, c, firm, t)
                                           }
                                         }}
-                                        className="h-8 w-8 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-400 flex items-center justify-center transition-all shadow-sm"
+                                        className="h-8 w-8 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-400 flex items-center justify-center transition-colors shadow-sm"
                                         title={t('settle_print_doc')}
                                       >
                                         <Printer size={14} />
@@ -366,7 +366,7 @@ export default function AuctionsPage() {
                                       {!a.is_payout_settled && (
                                         <button 
                                           onClick={() => setSettlingAuctionId(a.id)}
-                                          className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all shadow-sm border border-emerald-100"
+                                          className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-colors shadow-sm border border-emerald-100"
                                           title={t('mark_as_settled') || 'Mark as Paid'}
                                         >
                                           <CheckCircle2 size={14} />
@@ -381,14 +381,14 @@ export default function AuctionsPage() {
                                              winner_id: String(a.winner_id || '')
                                            })
                                          }}
-                                         className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white flex items-center justify-center transition-all shadow-sm border border-blue-100"
+                                         className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white flex items-center justify-center transition-colors shadow-sm border border-blue-100"
                                          title={t('edit') || 'Edit Auction'}
                                        >
                                          <Pencil size={14} />
                                        </button>
                                        <button 
                                          onClick={() => setDeletingAuctionId(a.id)}
-                                         className="h-8 w-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white flex items-center justify-center transition-all shadow-sm border border-red-100"
+                                         className="h-8 w-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors shadow-sm border border-red-100"
                                          title={t('delete') || 'Delete Auction'}
                                        >
                                          <Trash2 size={14} />
@@ -432,18 +432,18 @@ export default function AuctionsPage() {
                 <div className="w-16 h-16 bg-[var(--success-dim)] text-[var(--success)] rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 size={32} />
                 </div>
-                <h3 className="text-xl font-black tracking-tight">{t('confirm_payout_q') || 'Proceed with Payout?'}</h3>
+                <h3 className="text-xl font-bold tracking-tight">{t('confirm_payout_q') || 'Proceed with Payout?'}</h3>
                 <p className="text-sm text-slate-500">{t('confirm_payout_desc') || 'This will mark the auction as paid and record today as the payout date.'}</p>
               </div>
 
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-400">{t('winner')}</span>
-                  <span className="text-sm font-black">{w?.persons?.name || '—'}</span>
+                  <span className="text-xs font-bold text-slate-400">{t('winner')}</span>
+                  <span className="text-sm font-bold">{w?.persons?.name || '—'}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-400">{t('payout_amt')}</span>
-                  <span className="text-lg font-black text-[var(--success)]">
+                  <span className="text-xs font-bold text-slate-400">{t('payout_amt')}</span>
+                  <span className="text-lg font-bold text-[var(--success)]">
                     {(() => {
                       const g = groups.find(x => x.id === a.group_id);
                       const chitVal = (g?.monthly_contribution || 0) * (g?.duration || 0);
@@ -480,7 +480,7 @@ export default function AuctionsPage() {
                  <div className="w-16 h-16 bg-[var(--danger-dim)] text-[var(--danger)] rounded-full flex items-center justify-center mx-auto mb-4">
                    <Trash2 size={32} />
                  </div>
-                 <h3 className="text-xl font-black tracking-tight">{t('confirm_delete_q') || 'Delete this auction?'}</h3>
+                 <h3 className="text-xl font-bold tracking-tight">{t('confirm_delete_q') || 'Delete this auction?'}</h3>
                  <p className="text-sm text-slate-500">{t('confirm_delete_desc') || 'This will soft‑delete the auction. It can be restored from the Trash page.'}</p>
                </div>
                <div className="grid grid-cols-2 gap-4">
@@ -510,7 +510,7 @@ export default function AuctionsPage() {
           if (!editingAuction) return null
           const g = groups.find(x => x.id === editingAuction.group_id)
           const groupMembers = members.filter(m => m.group_id === editingAuction.group_id || m.id === editingAuction.winner_id)
-          const inputClass = "w-full bg-[var(--surface2)] border-2 border-transparent focus:border-[var(--accent)] rounded-xl px-4 py-2.5 text-sm font-bold transition-all outline-none"
+          const inputClass = "w-full bg-[var(--surface2)] border-2 border-transparent focus:border-[var(--accent)] rounded-xl px-4 py-2.5 text-sm font-bold transition-colors outline-none"
           const inputStyle = { borderColor: 'var(--border)' }
 
           return (
@@ -519,7 +519,7 @@ export default function AuctionsPage() {
                 <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Pencil size={32} />
                 </div>
-                <h3 className="text-xl font-black tracking-tight">{t('edit_auction') || 'Edit Auction'}</h3>
+                <h3 className="text-xl font-bold tracking-tight">{t('edit_auction') || 'Edit Auction'}</h3>
                 <p className="text-sm text-slate-500">
                   {g ? getGroupDisplayName(g, t) : `Group #${editingAuction.group_id}`} — Month {editingAuction.month}
                 </p>

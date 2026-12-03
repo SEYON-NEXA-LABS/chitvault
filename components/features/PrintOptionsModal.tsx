@@ -84,9 +84,9 @@ export const PrintOptionsModal: React.FC<PrintOptionsModalProps> = (props) => {
       <div className="space-y-6">
         <div className="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
           <div className="grid grid-cols-12 bg-slate-100/80 backdrop-blur-sm sticky top-0 z-10 border-b border-slate-200 p-3 px-5">
-             <div className="col-span-6 text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">Field Name</div>
-             <div className="col-span-3 text-center text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">Include</div>
-             <div className="col-span-3 text-center text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">Populate</div>
+             <div className="col-span-6 text-xs font-bold tracking-normal text-slate-500">Field Name</div>
+             <div className="col-span-3 text-center text-xs font-bold tracking-normal text-slate-500">Include</div>
+             <div className="col-span-3 text-center text-xs font-bold tracking-normal text-slate-500">Populate</div>
           </div>
           <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-100">
             {['identity', 'auction', 'financial'].map(cat => {
@@ -96,7 +96,7 @@ export const PrintOptionsModal: React.FC<PrintOptionsModalProps> = (props) => {
               return (
                 <div key={cat} className="contents">
                   <div className="col-span-12 bg-slate-50/50 px-5 py-1.5 border-y border-slate-100">
-                    <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">{cat}</p>
+                    <p className="text-xs font-bold tracking-normal text-slate-400">{cat}</p>
                   </div>
                   {catCols.map(col => {
                     const s = settings[col.id] || { include: false, populate: false }
@@ -106,32 +106,36 @@ export const PrintOptionsModal: React.FC<PrintOptionsModalProps> = (props) => {
                     return (
                       <div key={col.id} className={`grid grid-cols-12 px-5 py-2.5 items-center transition-colors ${s.include ? 'bg-white' : 'bg-slate-50/30'}`}>
                         <div className="col-span-6">
-                          <p className={`text-[11px] font-bold ${s.include ? 'text-slate-900' : 'text-slate-400'}`}>{col.label}</p>
+                          <p className={`text-xs font-bold ${s.include ? 'text-slate-900' : 'text-slate-400'}`}>{col.label}</p>
                         </div>
                         <div className="col-span-3 flex justify-center">
                           <button 
                             onClick={() => toggleInclude(col.id)}
                             disabled={isRequired}
-                            className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
+                            className="w-10 h-10 flex items-center justify-center rounded-lg"
+                          >
+                            <span className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
                               s.include 
                                 ? 'bg-blue-600 border-blue-600 text-white shadow-sm' 
                                 : 'bg-white border-slate-200'
-                            } ${isRequired ? 'cursor-not-allowed ring-1 ring-blue-100' : 'hover:border-blue-400'}`}
-                          >
-                            {s.include && <CheckCircle2 size={12} />}
+                            } ${isRequired ? 'cursor-not-allowed ring-1 ring-blue-100' : 'hover:border-blue-400'}`}>
+                              {s.include && <CheckCircle2 size={12} />}
+                            </span>
                           </button>
                         </div>
                         <div className="col-span-3 flex justify-center">
                           <button 
                             onClick={() => togglePopulate(col.id)}
                             disabled={!s.include || isPopLocked}
-                            className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
+                            className="w-10 h-10 flex items-center justify-center rounded-lg"
+                          >
+                            <span className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
                               s.populate 
                                 ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' 
                                 : 'bg-white border-slate-200'
-                            } ${!s.include ? 'opacity-20 cursor-not-allowed' : (isPopLocked ? 'cursor-not-allowed ring-1 ring-emerald-100' : 'hover:border-emerald-400')}`}
-                          >
-                            {s.populate && <CheckCircle2 size={12} />}
+                            } ${!s.include ? 'opacity-20 cursor-not-allowed' : (isPopLocked ? 'cursor-not-allowed ring-1 ring-emerald-100' : 'hover:border-emerald-400')}`}>
+                              {s.populate && <CheckCircle2 size={12} />}
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -148,8 +152,8 @@ export const PrintOptionsModal: React.FC<PrintOptionsModalProps> = (props) => {
             <ListFilter size={14} />
           </div>
           <div>
-            <h4 className="text-[11px] font-black uppercase text-amber-800">Print Tip</h4>
-            <p className="text-[10px] text-amber-700 font-medium leading-relaxed">
+            <h4 className="text-xs font-bold uppercase text-amber-800">Print Tip</h4>
+            <p className="text-xs text-amber-700 font-medium leading-relaxed">
               To print a <strong>Blank Auction Sheet</strong>, deselect "Won Month", "Won Amount", and "Won Date". This gives you clean space to fill details manually during the auction.
             </p>
           </div>

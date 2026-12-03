@@ -49,16 +49,16 @@ export function ReportWinners({ auctions, groups, members, filter, onFilterChang
                   <Td>
                     <div className="flex flex-col">
                       <span className="font-bold text-sm text-[var(--text)]">{fmtMonth(a.month, g?.start_date, '—', a.auction_date)}</span>
-                      <span className="text-[10px] text-[var(--text3)] opacity-70">{fmtDate(a.created_at)}</span>
+                      <span className="text-xs text-[var(--text3)] opacity-70">{fmtDate(a.created_at)}</span>
                     </div>
                   </Td>
                   <Td>
                     {personId ? (
                       <Link href={`/members/${personId}`} className="font-bold text-sm hover:text-[var(--accent)] hover:underline transition-colors">
-                        👑 {winnerName}
+                        {winnerName}
                       </Link>
                     ) : (
-                      <span className="font-bold text-sm text-[var(--text)]">👑 {winnerName}</span>
+                      <span className="font-bold text-sm text-[var(--text)]">{winnerName}</span>
                     )}
                   </Td>
                   <Td>
@@ -130,7 +130,7 @@ export function ReportWinnerIntelligence({ auctions, groups, members, payments }
                   </Link>
                 </Td>
                 <Td className="text-center">{pData.earlyBirdCount > 0 ? <Badge variant="danger">{pData.earlyBirdCount}</Badge> : '—'}</Td>
-                <Td right className="font-mono font-black">{fmt(pData.totalDiscount)}</Td>
+                <Td right className="font-mono font-bold">{fmt(pData.totalDiscount)}</Td>
                 <Td right><Badge variant={pData.health === 'success' ? 'success' : 'danger'}>{pData.health === 'success' ? 'Healthy' : 'Arrears'}</Badge></Td>
               </Tr>
             ))}

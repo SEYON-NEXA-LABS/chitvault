@@ -74,109 +74,93 @@ export function PinOverlay({ onUnlock }: PinOverlayProps) {
   }, [handleKey, handleBackspace])
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/40 backdrop-blur-3xl overflow-hidden selection:bg-[var(--accent)] selection:text-white transition-all duration-700 animate-in fade-in">
-      
-      {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)]/10 rounded-full blur-[120px] pointer-events-none" />
-
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#F8FBFA] text-slate-900 overflow-hidden selection:bg-[#107B88] selection:text-white animate-in fade-in">
       {/* Visual Context */}
-      <div className="absolute top-10 left-10 hidden lg:flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center overflow-hidden">
-          <Image src="/icons/icon-512.png" alt="Logo" width={32} height={32} className="object-cover opacity-80" />
+      <div className="absolute top-6 left-6 hidden lg:flex items-center gap-2.5">
+        <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-sm">
+          <Image src="/icons/icon-512.png" alt="Logo" width={28} height={28} className="object-cover" />
         </div>
-        <span className="text-xl font-black tracking-widest text-white/90 uppercase font-brand">ChitVault</span>
+        <span className="text-lg font-bold tracking-wider text-slate-900 uppercase font-brand">ChitVault</span>
       </div>
 
       <div id="pin-card" className={cn(
-        "w-full max-w-[380px] p-12 rounded-[3.5rem] bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] flex flex-col items-center relative transition-all duration-500 animate-in zoom-in-95 slide-in-from-bottom-8",
-        error ? "border-red-500/40 shadow-[0_0_80px_rgba(239,68,68,0.15)]" : ""
+        "w-full max-w-[340px] p-6 rounded-2xl bg-white border border-slate-200 shadow-lg flex flex-col items-center relative transition-colors animate-in zoom-in-95",
+        error ? "border-rose-300" : ""
       )}>
-        
-        {/* Shimmering Lock Icon */}
-        <div className="relative group mb-10">
-          <div className="absolute inset-0 bg-[var(--accent)]/20 rounded-full blur-2xl group-hover:bg-[var(--accent)]/30 transition-all duration-500" />
-          <div className="relative w-20 h-20 rounded-[2rem] bg-white/[0.05] border border-white/10 flex items-center justify-center shadow-xl">
-            <Lock className={cn("transition-all duration-500", error ? "text-red-400 scale-110" : "text-[var(--accent)]")} size={36} strokeWidth={2.5} />
-          </div>
+        {/* Lock Icon */}
+        <div className="w-12 h-12 rounded-xl bg-[#107B88]/10 border border-[#107B88]/20 flex items-center justify-center mb-4">
+          <Lock className={cn("transition-colors", error ? "text-rose-600 scale-110" : "text-[#107B88]")} size={24} strokeWidth={2.2} />
         </div>
 
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-black text-white mb-2 tracking-tight">Security Access</h2>
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30">Verify Vault PIN</p>
-            <div className="px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-bold text-white/60">
-              {maskedEmail}
-            </div>
+        <div className="text-center mb-5">
+          <h2 className="text-xl font-bold text-slate-900 mb-1 tracking-tight">Security Access</h2>
+          <p className="text-xs font-semibold text-slate-500 mb-2">Verify Vault PIN</p>
+          <div className="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600">
+            {maskedEmail}
           </div>
         </div>
 
         {/* Dynamic 4-Digit Indicators */}
-        <div className="flex gap-6 mb-14">
+        <div className="flex gap-4 mb-6">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} 
               className={cn(
-                "w-3.5 h-3.5 rounded-full border-2 transition-all duration-500",
+                "w-3.5 h-3.5 rounded-full border-2 transition-colors duration-200",
                 pin.length >= i 
-                  ? "bg-[var(--accent)] border-[var(--accent)] scale-125 shadow-[0_0_25px_var(--accent)]" 
-                  : "bg-white/5 border-white/10"
+                  ? "bg-[#107B88] border-[#107B88] scale-110" 
+                  : "bg-slate-100 border-slate-300"
               )}
             />
           ))}
         </div>
 
-        {/* Premium Tactile Keypad */}
-        <div className="grid grid-cols-3 gap-6 w-full mb-10">
+        {/* Crisp Tactile Keypad */}
+        <div className="grid grid-cols-3 gap-3 w-full mb-5">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
             <button
               key={num}
-              className="w-full aspect-square text-3xl font-black rounded-3xl bg-white/[0.03] text-white/90 hover:bg-white/[0.08] hover:scale-105 active:scale-90 transition-all border border-white/5 shadow-lg flex items-center justify-center"
+              className="w-full py-3.5 text-xl font-bold rounded-xl bg-slate-50 text-slate-900 hover:bg-[#107B88]/10 hover:text-[#0C626D] transition-colors border border-slate-200 flex items-center justify-center"
               onClick={() => handleKey(num.toString())}
             >
               {num}
             </button>
           ))}
           <button
-            className="w-full aspect-square text-white/40 hover:text-red-400 hover:bg-red-400/10 active:scale-90 transition-all flex items-center justify-center rounded-3xl"
+            className="w-full py-3.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
             onClick={handleBackspace}
           >
-            <Delete size={32} />
+            <Delete size={22} />
           </button>
           <button
-            className="w-full aspect-square text-3xl font-black rounded-3xl bg-white/[0.03] text-white/90 hover:bg-white/[0.08] hover:scale-105 active:scale-90 transition-all border border-white/5 shadow-lg flex items-center justify-center"
+            className="w-full py-3.5 text-xl font-bold rounded-xl bg-slate-50 text-slate-900 hover:bg-[#107B88]/10 hover:text-[#0C626D] transition-colors border border-slate-200 flex items-center justify-center"
             onClick={() => handleKey('0')}
           >
             0
           </button>
-          <div className="w-full aspect-square flex items-center justify-center opacity-20">
-             <ShieldCheck size={36} className="text-white" />
+          <div className="w-full py-3.5 flex items-center justify-center text-[#107B88]/40">
+            <ShieldCheck size={24} />
           </div>
         </div>
 
-        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/20">
-          ChitVault Cryptography
-        </p>
-
         {error && (
-          <div className="absolute -bottom-16 left-0 right-0 text-center text-red-400 text-[11px] font-black uppercase tracking-[0.2em] animate-bounce">
+          <div className="mb-3 text-center text-rose-600 text-xs font-bold">
             Incorrect PIN. Access Denied.
           </div>
         )}
 
-        <div className="absolute -bottom-14 left-0 right-0 text-center">
-            <button 
-              onClick={async () => {
-                if (confirm('For security, this will sign you out and clear local device settings. You will need to log in again to set a new PIN. Continue?')) {
-                  setResetting(true)
-                  await clearLock()
-                }
-              }}
-              disabled={resetting}
-              className="group flex items-center justify-center gap-2 mx-auto text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-[var(--accent)] transition-all"
-            >
-              <AlertCircle size={14} className="opacity-40 group-hover:opacity-100" />
-              {resetting ? 'Resetting...' : 'Forgot PIN? Reset Vault'}
-            </button>
-        </div>
+        <button 
+          onClick={async () => {
+            if (confirm('For security, this will sign you out and clear local device settings. You will need to log in again to set a new PIN. Continue?')) {
+              setResetting(true)
+              await clearLock()
+            }
+          }}
+          disabled={resetting}
+          className="group flex items-center justify-center gap-1.5 mx-auto text-xs font-semibold text-slate-500 hover:text-[#107B88] transition-colors"
+        >
+          <AlertCircle size={14} />
+          {resetting ? 'Resetting...' : 'Forgot PIN? Reset Vault'}
+        </button>
 
         {/* ── Hidden Shadow Form for Password Manager Integration ── */}
         <form 

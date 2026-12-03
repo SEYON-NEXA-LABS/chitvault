@@ -41,7 +41,7 @@ export const MemberDetailsModal: React.FC<MemberDetailsModalProps> = ({
             <div className="font-bold">{fmtDate(member.created_at)}</div>
           </div>
         </div>
-        <p className="text-[10px] opacity-40 px-1 italic">Address: {member.persons?.address || 'Not provided'}</p>
+        <p className="text-xs opacity-40 px-1">Address: {member.persons?.address || 'Not provided'}</p>
         
         <div className="pt-4 border-t mt-4" style={{ borderColor: 'var(--border)' }}>
           <MemberLedger personId={Number(member.person_id)} firmId={firmId || ''} />

@@ -20,7 +20,7 @@ export function Badge({ variant = 'gray', children, className }: {
     warning: { background: 'var(--warning-dim)', color: 'var(--warning)' },
   }
   return (
-    <span className={cn('inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold border border-transparent', className)}
+    <span className={cn('inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border border-transparent', className)}
       style={{ ...styles[variant], borderColor: (styles[variant].color as string) + '20' }}>
       {children}
     </span>
@@ -34,7 +34,7 @@ export function Btn({ variant = 'secondary', size = 'md', loading, icon: Icon, c
   variant?: BtnVariant; size?: 'sm' | 'md' | 'lg'
   icon?: any; loading?: boolean; children?: React.ReactNode; className?: string; style?: React.CSSProperties
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const base = 'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]'
+  const base = 'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
   const sizes = { 
     sm: 'px-2 py-1 text-xs', 
     md: 'px-3 py-1.5 text-sm', 
@@ -70,9 +70,8 @@ export function Btn({ variant = 'secondary', size = 'md', loading, icon: Icon, c
         </>
       )}
       {props.title && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap bg-slate-900 text-white text-xs font-medium px-2.5 py-1.5 rounded-md z-50 shadow-xl">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap bg-white text-slate-800 border border-slate-200 text-xs font-medium px-2.5 py-1 rounded-md z-50 shadow-md">
           {props.title}
-          <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
         </div>
       )}
     </button>
@@ -84,19 +83,19 @@ export function Card({ title, subtitle, headerAction, children, className, style
   children: React.ReactNode; className?: string; style?: React.CSSProperties; glass?: boolean; onClick?: () => void; padding?: boolean
 }) {
   return (
-    <div className={cn('rounded-[14px] border transition-all duration-300 bg-[var(--surface)]', glass ? 'glass-card' : 'border-[var(--border)] shadow-sm', className)}
+    <div className={cn('rounded-xl border transition-colors bg-[var(--surface)]', glass ? 'glass-card' : 'border-[var(--border)] shadow-sm', className)}
       onClick={onClick}
       style={{ cursor: onClick ? 'pointer' : 'default', ...style }}>
       {(title || subtitle || headerAction) && (
-        <div className="px-3 py-2 border-b flex items-center justify-between gap-4 border-[var(--border)]">
+        <div className="px-3.5 py-2.5 border-b flex items-center justify-between gap-3 border-[var(--border)]">
           <div>
-            {title && <h3 className="font-bold text-base leading-tight tracking-tight text-[var(--text)]">{title}</h3>}
-            {subtitle && <p className="text-xs font-medium text-[var(--text3)] mt-1.5">{subtitle}</p>}
+            {title && <h3 className="font-bold text-sm leading-tight tracking-tight text-[var(--text)]">{title}</h3>}
+            {subtitle && <p className="text-xs font-medium text-[var(--text3)] mt-0.5">{subtitle}</p>}
           </div>
           {headerAction && <div className="flex shrink-0 items-center gap-2">{headerAction}</div>}
         </div>
       )}
-      <div className={cn(padding ? "px-3 py-3" : "p-0")}>{children}</div>
+      <div className={cn(padding ? "px-3.5 py-3" : "p-0")}>{children}</div>
     </div>
   )
 }
@@ -121,20 +120,20 @@ export function StatCard({ label, value, sub, color = 'accent', icon: Icon, onCl
       compact ? "p-2.5" : "p-3",
       onClick && "cursor-pointer hover:shadow-md transition-shadow")} onClick={onClick}>
       <div className="flex items-start justify-between relative z-10">
-        <div className="flex-1">
-          <div className={cn("font-bold text-[11px] text-[var(--text2)] leading-none", compact ? "mb-1.5" : "mb-3")}>{label}</div>
-          <div className={cn("font-extrabold tracking-tight truncate", compact ? "text-base" : "text-xl")} style={{ color: colors[color] }}>{value}</div>
-          {sub && <div className="text-[10px] font-medium mt-1.5 opacity-50 leading-none">{sub}</div>}
+        <div className="flex-1 min-w-0">
+          <div className={cn("font-semibold text-xs text-[var(--text2)] leading-tight", compact ? "mb-1" : "mb-1.5")}>{label}</div>
+          <h1 className={cn("font-bold font-mono tabular-nums tracking-tight leading-tight truncate", compact ? "text-xl" : "text-2xl")} style={{ color: colors[color] }}>{value}</h1>
+          {sub && <h2 className="text-xs font-medium mt-1 text-[var(--text3)] leading-tight tracking-normal">{sub}</h2>}
         </div>
         {Icon && (
-          <div className={cn("rounded-xl flex items-center justify-center transition-all shadow-sm border ml-4 shrink-0", 
-            compact ? "w-8 h-8" : "w-10 h-10")} 
+          <div className={cn("rounded-lg flex items-center justify-center border ml-3 shrink-0", 
+            compact ? "w-8 h-8" : "w-9 h-9")} 
             style={{ 
               background: bgColors[color], 
               color: colors[color],
               borderColor: colors[color] + '20'
             }}>
-            <Icon size={compact ? 20 : 24} strokeWidth={2} />
+            <Icon size={compact ? 18 : 20} strokeWidth={2} />
           </div>
         )}
       </div>
@@ -169,7 +168,7 @@ export function Table({ children, className, responsive, ...props }: {
 
   return (
     <div ref={containerRef} className={cn(
-      'scroll-shadow-container overflow-x-auto transition-all',
+      'scroll-shadow-container overflow-x-auto transition-colors',
       responsive && 'table-responsive-cards',
       className
     )}>
@@ -180,7 +179,7 @@ export function Table({ children, className, responsive, ...props }: {
 
 export function Th({ children, right, className, ...props }: { children?: React.ReactNode; right?: boolean } & React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <th className={cn('px-3 py-1.5 text-[11px] font-bold tracking-tight text-left whitespace-nowrap bg-[var(--surface2)] text-[var(--text2)] border-r-0 leading-tight',
+    <th className={cn('px-3 py-2 text-xs font-semibold tracking-tight text-left whitespace-nowrap bg-[var(--surface2)] text-[var(--text2)] border-r-0 leading-tight',
       right && 'text-right', className)}
       style={{ borderBottom: '1px solid var(--border)' }}
       {...props}>
@@ -258,17 +257,17 @@ export function Modal({ open, onClose, title, children, size = 'md', persist = f
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 no-print"
-      style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}
+      style={{ background: 'rgba(15, 23, 42, 0.45)' }}
       onClick={e => { if (e.target === e.currentTarget && !persist) onClose() }}>
-      <div className={cn('w-full rounded-t-[2rem] sm:rounded-[1.5rem] border border-[var(--border)] shadow-2xl max-h-[90vh] overflow-y-auto bg-[var(--surface)]', sizes[size])}
+      <div className={cn('w-full rounded-t-2xl sm:rounded-xl border border-[var(--border)] shadow-xl max-h-[90vh] overflow-y-auto bg-[var(--surface)] pb-[env(safe-area-inset-bottom)]', sizes[size])}
         style={{}}>
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]">
           <h2 className="text-base font-bold text-[var(--text)] tracking-tight">{title}</h2>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-[var(--surface2)] transition-colors text-[var(--text3)]">
-            <X size={20} />
+          <button onClick={onClose} className="p-2 rounded-lg hover:bg-[var(--surface2)] transition-colors text-[var(--text3)] min-h-[40px] min-w-[40px] flex items-center justify-center">
+            <X size={18} />
           </button>
         </div>
-        <div className="px-4 py-4">{children}</div>
+        <div className="px-4 py-3.5">{children}</div>
       </div>
     </div>
   )
@@ -289,7 +288,7 @@ export function Field({ label, error, children, className }: {
   )
 }
 
-export const inputClass = 'w-full px-3 py-2 rounded-md border text-sm outline-none transition-all focus:ring-1 focus:ring-[var(--accent)] font-medium bg-white border-[var(--border)] text-[var(--text)]'
+export const inputClass = 'w-full px-3 py-2 rounded-md border text-sm outline-none transition-colors focus:ring-1 focus:ring-[var(--accent)] font-medium bg-white border-[var(--border)] text-[var(--text)]'
 export const inputStyle = { }
 
 // ── Progress Bar ──────────────────────────────────────────────────────────────
@@ -313,19 +312,21 @@ export function Loading({ text = 'Loading...' }: { text?: string }) {
 }
 
 // ── Empty State ───────────────────────────────────────────────────────────────
-export function Empty({ icon: Icon = '📭', title, text, subtitle, action }: {
+export function Empty({ icon: Icon, title, text, subtitle, action }: {
   icon?: any; title?: string; text?: string; subtitle?: string; action?: React.ReactNode
 }) {
   const mainTitle = title || text;
   return (
-    <div className="flex flex-col items-center justify-center text-center gap-2 py-16 px-6 select-none">
-      <div className="w-20 h-20 rounded-2xl bg-[var(--surface2)] flex items-center justify-center text-[var(--text)] mb-4 border border-[var(--border)]">
-        {typeof Icon === 'string' ? (
-           <span className="text-4xl">{Icon}</span>
-        ) : (
-           <Icon size={32} strokeWidth={1} />
-        )}
-      </div>
+    <div className="flex flex-col items-center justify-center text-center gap-2 py-12 px-6 select-none">
+      {Icon && (
+        <div className="w-12 h-12 rounded-xl bg-[var(--surface2)] flex items-center justify-center text-[var(--text3)] mb-2 border border-[var(--border)]">
+          {typeof Icon === 'string' ? (
+             <span className="text-xl">{Icon}</span>
+          ) : (
+             <Icon size={24} strokeWidth={1.5} />
+          )}
+        </div>
+      )}
       <div className="max-w-xs space-y-1">
         <h3 className="tracking-tight">
            {mainTitle || 'No Records'}
@@ -352,7 +353,7 @@ export function Toast({ msg, type, onClose }: {
   }, [onClose])
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-6 py-3.5 rounded-lg border shadow-2xl text-sm font-bold bg-white"
+    <div className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-xl border shadow-xl text-sm font-bold bg-white"
       style={{
         borderColor: type === 'success' ? 'var(--accent)' : 'var(--danger)',
         color: type === 'success' ? 'var(--accent)' : 'var(--danger)',
@@ -369,7 +370,7 @@ export function Chip({ active, onClick, children }: {
   return (
     <button onClick={onClick}
       className={cn(
-        "px-4 py-1 rounded-full text-[13px] font-medium transition-all",
+        "px-4 py-1 rounded-full text-[13px] font-medium transition-colors",
         active ? "bg-[#00BC7D] text-white" : "text-slate-600 hover:text-slate-900"
       )}>
       {children}
@@ -382,7 +383,7 @@ export function Tabs<T extends string>({ tabs, active, onChange }: {
   tabs: { id: T, label: string, icon?: any }[]; active: T; onChange: (id: T) => void
 }) {
   return (
-    <div className="flex p-1 bg-slate-100/50 rounded-full border border-slate-200 w-fit">
+    <div className="flex p-1 bg-slate-100/50 rounded-full border border-slate-200 w-fit max-w-full overflow-x-auto">
       {tabs.map(opt => {
         const Icon = opt.icon
         return (
@@ -390,7 +391,7 @@ export function Tabs<T extends string>({ tabs, active, onChange }: {
             key={opt.id}
             onClick={() => onChange(opt.id)}
             className={cn(
-              "flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-all whitespace-nowrap",
+              "flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap",
               active === opt.id 
                 ? "bg-[#00BC7D] text-white shadow-sm" 
                 : "text-slate-600 hover:text-slate-900"
@@ -480,7 +481,7 @@ export function Pagination({
           <button
           disabled={current <= 1}
           onClick={() => onPageChange(current - 1)}
-          className="w-8 h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-[var(--text2)] hover:bg-white hover:text-[var(--text)] disabled:opacity-20 transition-all"
+          className="w-9 h-9 sm:w-8 sm:h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-[var(--text2)] hover:bg-white hover:text-[var(--text)] disabled:opacity-20 transition-colors"
         >
           <ChevronLeft size={16} />
         </button>
@@ -494,7 +495,7 @@ export function Pagination({
                 key={p}
                 onClick={() => onPageChange(Number(p))}
                 className={cn(
-                  "w-8 h-8 rounded-md text-[10px] font-bold transition-all border",
+                  "w-9 h-9 sm:w-8 sm:h-8 rounded-md text-xs font-bold transition-colors border",
                   current === p 
                     ? "bg-[var(--text)] border-[var(--text)] text-[var(--surface)] shadow-sm" 
                     : "bg-[var(--surface)] border-[var(--border)] text-[var(--text2)] hover:border-[var(--text)] hover:text-[var(--text)]"
@@ -509,7 +510,7 @@ export function Pagination({
         <button
           disabled={current >= totalPages}
           onClick={() => onPageChange(current + 1)}
-          className="w-8 h-8 rounded-md border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-white hover:text-slate-900 disabled:opacity-20 transition-all"
+          className="w-9 h-9 sm:w-8 sm:h-8 rounded-md border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-white hover:text-slate-900 disabled:opacity-20 transition-colors"
         >
           <ChevronRight size={16} />
         </button>

@@ -532,28 +532,28 @@ export default function MembersPage() {
   if (loading) return <Loading />
 
   return (
-    <div className="space-y-6 pb-24">
-      {/* Redesigned Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
+    <div className="space-y-3.5 pb-4">
+      {/* Compact Header Section */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-1">
         <div>
-          <h1 className="text-3xl font-black text-[var(--text)] tracking-tighter leading-none">{t('member_directory')}</h1>
-          <div className="flex items-center gap-2 mt-2">
-            <Badge variant="accent" className="py-0.5 px-2 text-[10px] font-bold">
+          <h1 className="text-2xl font-bold text-[var(--text)] tracking-tight leading-none">{t('member_directory')}</h1>
+          <div className="flex items-center gap-2 mt-1.5">
+            <Badge variant="accent" className="py-0.5 px-2 text-xs font-bold">
               {summaryStats.activePeople} {t('registry_label')}
             </Badge>
-            <span className="text-[11px] font-medium text-[var(--text3)]">
+            <span className="text-xs font-medium text-[var(--text3)]">
               {summaryStats.totalPeople} Total Registered
             </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex p-0.5 bg-[var(--surface2)] rounded-lg border border-[var(--border)]">
             <button 
               onClick={() => { setView('people'); setSelectedIds(new Set()) }}
               className={cn(
-                "px-3 py-1 rounded-md text-[11px] font-bold transition-all",
-                view === 'people' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "opacity-40 hover:opacity-100"
+                "px-3 py-1 rounded-md text-xs font-bold transition-colors",
+                view === 'people' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]"
               )}
             >
               {t('all_people')}
@@ -561,8 +561,8 @@ export default function MembersPage() {
             <button 
               onClick={() => { setView('groups'); setSelectedIds(new Set()) }}
               className={cn(
-                "px-3 py-1 rounded-md text-[11px] font-bold transition-all",
-                view === 'groups' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "opacity-40 hover:opacity-100"
+                "px-3 py-1 rounded-md text-xs font-bold transition-colors",
+                view === 'groups' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]"
               )}
             >
               {t('by_groups')}
@@ -583,33 +583,33 @@ export default function MembersPage() {
       </div>
 
       {/* Stats Summary Bar */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard label="Active Registry" value={summaryStats.activePeople} icon={Users} sub={`${summaryStats.totalPeople} Registered`} color="accent" compact />
         <StatCard label="Active Subscriptions" value={summaryStats.activeTickets} icon={Activity} sub={`${summaryStats.totalTickets} Total Tickets`} color="info" compact />
         <StatCard label="Total Exposure" value={fmt(summaryStats.totalChitValue)} icon={TrendingUp} sub="Sum of Chit Values" color="success" compact />
         <StatCard label="Total Payouts" value={fmt(summaryStats.totalPayouts)} icon={Wallet} sub="Owed to Winners" color="warning" compact />
       </div>
 
-      <div className="flex flex-col md:flex-row gap-4 items-center">
-        <div className="relative flex-1 group">
+      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+        <div className="relative w-full md:flex-1 group">
            <input 
-              className="w-full bg-[var(--surface)] border rounded-md p-2.5 pl-10 font-medium text-sm focus:border-[var(--accent)] transition-all outline-none"
+              className="w-full bg-[var(--surface)] border rounded-md p-2.5 pl-10 font-medium text-sm focus:border-[var(--accent)] transition-colors outline-none"
               style={{ borderColor: 'var(--border)' }}
-              placeholder="Search by name, phone, or address..."
+              placeholder="Search name, phone, or address"
               value={search}
               onChange={e => setSearch(e.target.value)}
            />
            <Plus className="absolute left-3 top-1/2 -translate-y-1/2 rotate-45 text-[var(--text3)]" size={18} />
         </div>
         
-        <label className="flex items-center gap-2 cursor-pointer bg-[var(--surface2)] px-2 py-1.5 rounded-lg border hover:border-[var(--accent)] transition-all shrink-0" style={{ borderColor: 'var(--border)' }}>
+        <label className="flex items-center gap-2 cursor-pointer bg-[var(--surface2)] px-2 py-1.5 rounded-lg border hover:border-[var(--accent)] transition-colors shrink-0" style={{ borderColor: 'var(--border)' }}>
           <input 
             type="checkbox" 
             className="w-4 h-4 rounded-md bg-[var(--surface)] text-[var(--accent)] border-none ring-offset-0 focus:ring-0" 
             checked={showInactive} 
             onChange={e => setShowInactive(e.target.checked)} 
           />
-          <span className="text-[11px] font-bold opacity-60">{t('past_members_label')}</span>
+          <span className="text-xs font-bold text-[var(--text3)]">{t('past_members_label')}</span>
         </label>
       </div>
 
@@ -617,8 +617,8 @@ export default function MembersPage() {
       {view === 'people' ? (
         <TableCard title={
           <div className="flex items-center justify-between">
-            <div className="text-[11px] font-bold text-[var(--text2)] opacity-40">{t('total_registry_label')}</div>
-            <div className="text-[11px] font-bold text-[var(--text2)] opacity-40">{summaryStats.activePeople} {t('registry_label')}</div>
+            <div className="text-xs font-bold text-[var(--text2)] text-[var(--text3)]">{t('total_registry_label')}</div>
+            <div className="text-xs font-bold text-[var(--text2)] text-[var(--text3)]">{summaryStats.activePeople} {t('registry_label')}</div>
           </div>
         }>
           <Table responsive>
@@ -627,12 +627,12 @@ export default function MembersPage() {
                 <Th className="w-10 px-3">
                   <input type="checkbox" className="rounded border-slate-300" checked={selectedIds.size === filteredPeople.length && filteredPeople.length > 0} onChange={() => toggleAll(filteredPeople.map(p => p.id))} />
                 </Th>
-                {isSuper && <Th className="text-[11px] font-bold py-2">{t('firm')}</Th>}
-                <Th className="text-[11px] font-bold py-2">{t('register_person')}</Th>
-                <Th className="hidden md:table-cell text-[11px] font-bold">{t('phone')}</Th>
-                <Th className="hidden sm:table-cell text-[11px] font-bold">{t('active_tickets')}</Th>
-                <Th className="text-[11px] font-bold">{t('total_outstanding')}</Th>
-                <Th right className="text-[11px] font-bold px-3">{t('action')}</Th>
+                {isSuper && <Th className="text-xs font-bold py-2">{t('firm')}</Th>}
+                <Th className="text-xs font-bold py-2">{t('register_person')}</Th>
+                <Th className="hidden md:table-cell text-xs font-bold">{t('phone')}</Th>
+                <Th className="hidden sm:table-cell text-xs font-bold">{t('active_tickets')}</Th>
+                <Th className="text-xs font-bold">{t('total_outstanding')}</Th>
+                <Th right className="text-xs font-bold px-3">{t('action')}</Th>
               </Tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
@@ -641,7 +641,7 @@ export default function MembersPage() {
                 return (
                   <Tr key={c.id} className={cn(isSelected ? "bg-[var(--accent-dim)]" : "hover:bg-[var(--surface2)]/50 group/row transition-colors cursor-pointer")} onClick={() => toggleSelect(c.id)}>
                     <Td label="Select" className="px-3"><input type="checkbox" className="rounded border-slate-300" checked={isSelected} readOnly /></Td>
-                    {isSuper && <Td label="Firm"><Badge variant="gray" className="text-[10px] font-bold">{c.firms?.name || '—'}</Badge></Td>}
+                    {isSuper && <Td label="Firm"><Badge variant="gray" className="text-xs font-bold">{c.firms?.name || '—'}</Badge></Td>}
                     <Td label="Person">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-[var(--surface2)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] font-bold text-xs transition-colors">
@@ -649,27 +649,27 @@ export default function MembersPage() {
                         </div>
                         <div>
                           <div className="font-bold text-sm text-[var(--text)] tracking-tight">
-                            {c.name} {c.nickname && <span className="text-[var(--accent)] font-bold text-[10px] ml-1 opacity-60">({c.nickname})</span>}
+                            {c.name} {c.nickname && <span className="text-[var(--accent)] font-bold text-xs ml-1 text-[var(--text3)]">({c.nickname})</span>}
                           </div>
-                          <div className="text-[11px] font-medium text-[var(--text3)] flex items-center gap-1 mt-0.5 opacity-60">
-                            <MapPin size={10} className="opacity-40" /> {c.address || t('no_address')}
+                          <div className="text-xs font-medium text-[var(--text3)] flex items-center gap-1 mt-0.5 text-[var(--text3)]">
+                            <MapPin size={10} className="text-[var(--text3)]" /> {c.address || t('no_address')}
                           </div>
                         </div>
                       </div>
                     </Td>
-                    <Td label="Phone" className="hidden md:table-cell font-mono text-xs font-medium text-[var(--text3)] opacity-60">{c.phone || '—'}</Td>
+                    <Td label="Phone" className="hidden md:table-cell font-mono text-xs font-medium text-[var(--text3)] text-[var(--text3)]">{c.phone || '—'}</Td>
                     <Td label="Tickets" className="hidden sm:table-cell">
                       {c.activeCount > 0 ? (
                         <div className="flex items-center gap-2">
-                          <Badge variant="info" className="text-[10px] font-bold">{c.activeCount} {t('status_active')}</Badge>
+                          <Badge variant="info" className="text-xs font-bold">{c.activeCount} {t('status_active')}</Badge>
                         </div>
-                      ) : <span className="text-[10px] font-medium opacity-20 tracking-wider">No active enrollment</span>}
+                      ) : <span className="text-xs font-medium text-[var(--text3)] tracking-wider">No active enrollment</span>}
                     </Td>
                     <Td label="Outstanding">
                        <div className={cn("font-bold font-mono text-sm tracking-tighter", c.totalBalance > 0.01 ? "text-[var(--danger)]" : "text-[var(--success)]")}>
                           {fmt(c.totalBalance)}
                        </div>
-                       {c.totalPaid > 0 && <div className="text-[10px] font-medium opacity-40 mt-0.5">Paid: {fmt(c.totalPaid)}</div>}
+                       {c.totalPaid > 0 && <div className="text-xs font-medium text-[var(--text3)] mt-0.5">Paid: {fmt(c.totalPaid)}</div>}
                     </Td>
                     <Td label="Action" right className="px-3">
                       <div className="flex gap-1.5 justify-end opacity-0 group-hover/row:opacity-100 transition-opacity">
@@ -703,8 +703,8 @@ export default function MembersPage() {
       ) : (
         <div className="space-y-4">
           <div className="flex justify-end gap-1.5 mb-1 no-print">
-            <Btn size="sm" variant="secondary" className="text-[11px] font-bold" onClick={() => setExpandedGroups(new Set(allGroups.map(g => g.id)))}>Expand All</Btn>
-            <Btn size="sm" variant="secondary" className="text-[11px] font-bold" onClick={() => setExpandedGroups(new Set())}>Collapse All</Btn>
+            <Btn size="sm" variant="secondary" className="text-xs font-bold" onClick={() => setExpandedGroups(new Set(allGroups.map(g => g.id)))}>Expand All</Btn>
+            <Btn size="sm" variant="secondary" className="text-xs font-bold" onClick={() => setExpandedGroups(new Set())}>Collapse All</Btn>
           </div>
           
           {allGroups.filter(g => g.status !== 'archived').map(g => {
@@ -714,7 +714,7 @@ export default function MembersPage() {
             
             return (
               <div key={g.id} className={cn(
-                "bg-[var(--surface)] border rounded-2xl overflow-hidden transition-all shadow-sm",
+                "bg-[var(--surface)] border rounded-2xl overflow-hidden transition-colors shadow-sm",
                 isOpen ? "border-[var(--accent)]" : "border-[var(--border)]"
               )}>
                 <div 
@@ -727,16 +727,16 @@ export default function MembersPage() {
                   }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center transition-all", isOpen ? "bg-[var(--text)] text-white" : "bg-[var(--surface2)] opacity-40")}>
+                    <div className={cn("w-8 h-8 rounded-xl flex items-center justify-center transition-colors", isOpen ? "bg-[var(--text)] text-white" : "bg-[var(--surface2)] text-[var(--text3)]")}>
                       <ChevronDown size={16} className={cn("transition-transform duration-300", isOpen && "rotate-180")} />
                     </div>
                     <div>
                        <div className="font-bold text-sm text-[var(--text)] tracking-tight">{g.name}</div>
-                      <div className="text-[11px] font-medium opacity-50">{fmt(g.chit_value)} · {gMembers.length} {t('members')}</div>
+                      <div className="text-xs font-medium text-[var(--text3)]">{fmt(g.chit_value)} · {gMembers.length} {t('members')}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    {isSuper && <Badge variant="gray" className="hidden sm:flex text-[10px] font-bold">{g.firms?.name}</Badge>}
+                    {isSuper && <Badge variant="gray" className="hidden sm:flex text-xs font-bold">{g.firms?.name}</Badge>}
                     <Btn variant="secondary" size="sm" className="h-8 px-3 text-xs font-bold bg-white" icon={FileSpreadsheet} onClick={(e: any) => { e.stopPropagation(); handleExportGroup(g) }}>{t('export')}</Btn>
                   </div>
                 </div>
@@ -749,11 +749,11 @@ export default function MembersPage() {
                             <Th className="w-10 px-3">
                                <input type="checkbox" className="rounded border-slate-300" checked={gSelectedCount === gMembers.length && gMembers.length > 0} onChange={() => toggleAll(gMembers.map(m => m.id))} />
                             </Th>
-                            <Th className="text-[11px] font-bold py-2">Ticket</Th>
-                            <Th className="text-[11px] font-bold py-2">{t('register_person')}</Th>
-                            <Th className="hidden md:table-cell text-[11px] font-bold">{t('phone')}</Th>
-                            <Th className="hidden sm:table-cell text-[11px] font-bold">{t('group_status')}</Th>
-                            <Th right className="text-[11px] font-bold px-3">{t('action')}</Th>
+                            <Th className="text-xs font-bold py-2">Ticket</Th>
+                            <Th className="text-xs font-bold py-2">{t('register_person')}</Th>
+                            <Th className="hidden md:table-cell text-xs font-bold">{t('phone')}</Th>
+                            <Th className="hidden sm:table-cell text-xs font-bold">{t('group_status')}</Th>
+                            <Th right className="text-xs font-bold px-3">{t('action')}</Th>
                           </Tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
@@ -767,22 +767,22 @@ export default function MembersPage() {
                                 <Td label="Person">
                                    <div className="flex items-center gap-2">
                                      <span className="font-bold text-sm text-[var(--text)] tracking-tight">{m.persons?.name}</span>
-                                     {m.persons?.nickname && <span className="text-[var(--accent)] font-bold text-[10px] opacity-60">({m.persons.nickname})</span>}
-                                     {isWinner && <Badge variant="accent" className="text-[10px] font-bold">Winner</Badge>}
+                                     {m.persons?.nickname && <span className="text-[var(--accent)] font-bold text-xs text-[var(--text3)]">({m.persons.nickname})</span>}
+                                     {isWinner && <Badge variant="accent" className="text-xs font-bold">Winner</Badge>}
                                    </div>
                                 </Td>
-                                <Td label="Phone" className="hidden md:table-cell text-xs font-medium text-[var(--text3)] font-mono opacity-60">{m.persons?.phone || '—'}</Td>
+                                <Td label="Phone" className="hidden md:table-cell text-xs font-medium text-[var(--text3)] font-mono text-[var(--text3)]">{m.persons?.phone || '—'}</Td>
                                 <Td label="Status" className="hidden sm:table-cell">
                                    {m.status === 'foreman' 
-                                    ? <Badge variant="info" className="text-[10px] font-bold">Foreman</Badge> 
-                                    : <Badge variant="success" className="text-[10px] font-bold">Active</Badge>}
+                                    ? <Badge variant="info" className="text-xs font-bold">Foreman</Badge> 
+                                    : <Badge variant="success" className="text-xs font-bold">Active</Badge>}
                                 </Td>
                                 <Td label="Action" right className="px-3">
                                    <div className="flex gap-1.5 justify-end opacity-0 group-hover/row:opacity-100 transition-opacity">
-                                      <button onClick={(e: any) => { e.stopPropagation(); setPayMember(m) }} className="h-7 w-7 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--accent)] transition-all">
+                                      <button onClick={(e: any) => { e.stopPropagation(); setPayMember(m) }} className="h-7 w-7 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--accent)] transition-colors">
                                         <Wallet size={14} />
                                       </button>
-                                      <button onClick={(e: any) => { e.stopPropagation(); router.push(`/members/${m.person_id}`) }} className="h-7 w-7 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--accent)] transition-all">
+                                      <button onClick={(e: any) => { e.stopPropagation(); router.push(`/members/${m.person_id}`) }} className="h-7 w-7 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--accent)] transition-colors">
                                         <ChevronRight size={14} />
                                       </button>
                                    </div>
@@ -893,12 +893,12 @@ export default function MembersPage() {
       {/* Floating ActionBar */}
       {selectedIds.size > 0 && (
          <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-5 duration-300">
-            <div className="bg-[var(--surface)] border-2 border-[var(--accent)] shadow-2xl rounded-2xl p-2 px-4 flex items-center gap-6 backdrop-blur-md">
+            <div className="bg-[var(--surface)] border-2 border-[var(--accent)] shadow-sm rounded-2xl p-2 px-4 flex items-center gap-6 backdrop-blur-md">
                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-black text-sm">
+                  <div className="w-8 h-8 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-sm">
                      {selectedIds.size}
                   </div>
-                  <div className="text-sm font-bold opacity-60 uppercase tracking-widest">{view === 'people' ? 'People' : 'Members'}</div>
+                  <div className="text-sm font-bold text-[var(--text3)] tracking-normal">{view === 'people' ? 'People' : 'Members'}</div>
                </div>
                <div className="h-8 w-px bg-[var(--border)]" />
                <div className="flex items-center gap-2">

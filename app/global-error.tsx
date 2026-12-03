@@ -57,33 +57,33 @@ export default function GlobalError({
       <body className="min-h-screen flex items-center justify-center p-6 bg-[#0a0a0b] text-white selection:bg-[#2563eb]/30">
         <div className="max-w-md w-full text-center space-y-10">
            <div className="relative inline-block">
-              <div className="w-24 h-24 rounded-3xl bg-[#2563eb]/10 flex items-center justify-center text-[#2563eb] border border-[#2563eb]/20 mx-auto relative z-10">
+              <div className="w-24 h-24 rounded-2xl bg-[#2563eb]/10 flex items-center justify-center text-[#2563eb] border border-[#2563eb]/20 mx-auto relative z-10">
                 <RefreshCw size={44} className="animate-spin-slow" />
               </div>
-              <div className="absolute inset-0 rounded-3xl bg-[#2563eb] opacity-20 blur-3xl animate-pulse" />
+              <div className="absolute inset-0 rounded-2xl bg-[#2563eb] opacity-20 blur-3xl" />
            </div>
            
            <div className="space-y-4">
-              <h1 className="text-4xl font-black tracking-tighter italic">Vault Update in Progress</h1>
+              <h1 className="text-2xl font-bold tracking-tighter">Vault Update in Progress</h1>
               <p className="text-sm opacity-50 leading-relaxed max-w-sm mx-auto font-medium text-balance">
                 We&apos;re optimizing your secure vault environment. This usually happens after an update.
               </p>
            </div>
 
-           <div className="p-5 rounded-2xl bg-white/5 border border-white/10 font-mono text-[10px] break-all opacity-30 shadow-inner">
+           <div className="p-5 rounded-2xl bg-white/5 border border-white/10 font-mono text-xs break-all opacity-30 shadow-inner">
              {error.message || 'Optimizing vault secure layers...'}
            </div>
 
            <div className="grid grid-cols-1 gap-6 px-4">
               {isUpdating ? (
                 <div className="space-y-4 animate-in fade-in duration-500">
-                  <div className="flex justify-between items-end text-[10px] font-black uppercase tracking-[0.2em] opacity-40">
+                  <div className="flex justify-between items-end text-xs font-bold tracking-normal opacity-40">
                     <span>{getStatusMessage(progress)}</span>
                     <span className="font-mono text-xs">{Math.round(progress)}%</span>
                   </div>
                   <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/10">
                     <div 
-                      className="h-full bg-[#2563eb] transition-all duration-300 ease-out shadow-[0_0_15px_rgba(37,99,235,0.4)]"
+                      className="h-full bg-[#2563eb] transition-colors duration-300 ease-out"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -91,14 +91,14 @@ export default function GlobalError({
               ) : (
                 <button
                   onClick={handleUpdate}
-                  className="flex items-center justify-center gap-3 w-full py-5 rounded-2xl bg-[#2563eb] text-white font-bold text-sm hover:bg-[#2563eb]/90 active:scale-[0.98] transition-all shadow-xl shadow-[#2563eb]/20"
+                  className="flex items-center justify-center gap-3 w-full py-5 rounded-2xl bg-[#2563eb] text-white font-bold text-sm hover:bg-[#2563eb]/90 transition-colors shadow-xl shadow-[#2563eb]/20"
                 >
                   <RefreshCw size={18} />
                   {isSyncNeeded ? 'Switch to Latest Version' : 'Ready to Resume'}
                 </button>
               )}
 
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 font-mono text-[10px] break-all opacity-30 shadow-inner">
+              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 font-mono text-xs break-all opacity-30 shadow-inner">
                 {error.message || 'Optimizing vault secure layers...'}
               </div>
            </div>

@@ -81,19 +81,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#0038b8" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Baloo+Thambi+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         {/* Blocking script to prevent theme flickering */}
         <script dangerouslySetInnerHTML={{
           __html: `
             (function() {
               try {
-                var theme = localStorage.getItem('theme') || 'light';
-                var supportDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var active = theme === 'system' ? (supportDark ? 'dark' : 'light') : (theme === 'mono' ? 'light' : theme);
-                
-                document.documentElement.classList.add(active);
+                var raw = localStorage.getItem('theme');
+                var theme = raw === 'mono' ? 'mono' : 'light';
+                localStorage.setItem('theme', theme);
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
                 document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.setAttribute('data-active-theme', active);
+                document.documentElement.setAttribute('data-active-theme', 'light');
               } catch (e) {}
             })();
           `

@@ -95,7 +95,7 @@ export function MemberLedger({ personId, firmId }: MemberLedgerProps) {
             key={m.id}
             onClick={() => setSelectedMid(m.id)}
             className={cn(
-              "p-3 rounded-xl border-2 transition-all cursor-pointer",
+              "p-3 rounded-xl border-2 transition-colors cursor-pointer",
               selectedMid === m.id ? "border-[var(--accent)] bg-[var(--accent-dim)]" : "border-transparent bg-[var(--surface2)] hover:border-[var(--border)]"
             )}
           >
@@ -114,12 +114,12 @@ export function MemberLedger({ personId, firmId }: MemberLedgerProps) {
           <div className="space-y-6">
             <div className="flex items-center justify-between bg-[var(--surface2)] p-4 rounded-2xl border" style={{ borderColor: 'var(--border)' }}>
               <div>
-                 <div className="text-xs font-bold opacity-40 uppercase tracking-widest">Selected Account</div>
-                 <div className="text-lg font-black">{group.name} (#{activeM.ticket_no})</div>
+                 <div className="text-xs font-bold opacity-40 tracking-normal">Selected Account</div>
+                 <div className="text-lg font-bold">{group.name} (#{activeM.ticket_no})</div>
               </div>
               <div className="text-right">
-                 <div className="text-xs font-bold opacity-40 uppercase tracking-widest">Total Value</div>
-                 <div className="text-lg font-black text-[var(--accent)]">{fmt(group.chit_value)}</div>
+                 <div className="text-xs font-bold opacity-40 tracking-normal">Total Value</div>
+                 <div className="text-lg font-bold text-[var(--accent)]">{fmt(group.chit_value)}</div>
               </div>
             </div>
 
@@ -143,16 +143,16 @@ export function MemberLedger({ personId, firmId }: MemberLedgerProps) {
                            {auc ? (
                              <div className="flex items-center gap-1">
                                <CheckCircle size={12} className="text-[var(--success)]" />
-                               <span className="text-xs font-medium">Winner: {personMemberIds.has(auc.winner_id) ? 'YOU 👑' : 'Other'}</span>
+                               <span className="text-xs font-medium">Winner: {personMemberIds.has(auc.winner_id) ? 'YOU ' : 'Other'}</span>
                              </div>
-                           ) : <span className="text-xs opacity-20 uppercase font-black">Upcoming</span>}
+                           ) : <span className="text-xs opacity-20 uppercase font-bold">Upcoming</span>}
                         </Td>
                         <Td right className="font-mono text-xs opacity-60 font-bold">{fmt(due)}</Td>
                         <Td right className={cn("font-bold font-mono", totalPaid >= (due - 0.01) ? "text-[var(--success)]" : "text-[var(--warning)]")}>
                           {fmt(totalPaid)}
                           {pays.length > 1 && <div className="text-xs font-medium opacity-40">({pays.length} parts)</div>}
                         </Td>
-                        <Td right className={cn("font-black font-mono", bal > 0.01 ? "text-[var(--danger)]" : "text-[var(--success)] opacity-20")}>
+                        <Td right className={cn("font-bold font-mono", bal > 0.01 ? "text-[var(--danger)]" : "text-[var(--success)] opacity-20")}>
                           {bal > 0.01 ? fmt(bal) : 'SETTLED ✓'}
                         </Td>
                       </Tr>

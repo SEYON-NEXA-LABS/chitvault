@@ -394,8 +394,8 @@ export default function GroupLedgerPage() {
           <AlertTriangle className="text-red-500 w-12 h-12" />
         </div>
         <div>
-          <h1 className="text-xl font-black">{t('error')}</h1>
-          <p className="text-sm opacity-60">{(error as any)?.message || 'Group not found or access denied'}</p>
+          <h1 className="text-xl font-bold">{t('error')}</h1>
+          <p className="text-sm text-[var(--text3)]">{(error as any)?.message || 'Group not found or access denied'}</p>
         </div>
         <Btn variant="secondary" onClick={() => refresh()} icon={RefreshCw}>
           {t('retry')}
@@ -408,30 +408,30 @@ export default function GroupLedgerPage() {
   const draftAucs = auditedAuctions.filter((a: any) => a.status === 'draft')
   
   return (
-    <div className="space-y-6">
+    <div className="space-y-3.5">
       {/* Header & Stats Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <button onClick={() => router.push('/groups')} className="p-2.5 rounded-xl bg-[var(--surface2)] border border-[var(--border)] hover:border-slate-900 transition-all shadow-sm">
-            <ArrowLeft size={18} />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <button onClick={() => router.push('/groups')} className="p-2 rounded-lg bg-[var(--surface2)] border border-[var(--border)] hover:border-[#107B88] transition-colors">
+            <ArrowLeft size={16} />
           </button>
-          <GroupAvatar groupId={group.id} groupName={group.name} size={42} iconSize={20} />
+          <GroupAvatar groupId={group.id} groupName={group.name} size={36} iconSize={18} />
           <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-black text-[var(--text)] tracking-tight leading-none">{getGroupDisplayName(group, t)}</h1>
-              <Badge variant={group.status === 'active' ? 'success' : 'gray'} className="py-0.5 px-2 font-bold text-[10px]">{group.status}</Badge>
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-[var(--text)] tracking-tight leading-none">{getGroupDisplayName(group, t)}</h1>
+              <Badge variant={group.status === 'active' ? 'success' : 'gray'} className="py-0.5 px-2 font-bold text-xs">{group.status}</Badge>
             </div>
-            <p className="text-xs font-medium mt-1 opacity-50">
+            <p className="text-xs font-medium mt-0.5 text-[var(--text3)]">
               {group.auction_scheme} • {group.num_members} Members
             </p>
           </div>
         </div>
-        <div className="flex gap-0.5 p-0.5 bg-[var(--surface2)] rounded-lg border border-[var(--border)]">
-          <button onClick={() => setView('members')} className={cn("px-4 py-1.5 text-[11px] font-bold rounded-md transition-all", view === 'members' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]")}>Members</button>
-          <button onClick={() => setView('auctions')} className={cn("px-4 py-1.5 text-[11px] font-bold rounded-md transition-all", view === 'auctions' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]")}>Auctions</button>
-          <button onClick={() => setView('payments')} className={cn("px-4 py-1.5 text-[11px] font-bold rounded-md transition-all", view === 'payments' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]")}>Payments</button>
+        <div className="flex flex-wrap gap-0.5 p-0.5 bg-[var(--surface2)] rounded-lg border border-[var(--border)] w-full sm:w-auto">
+          <button onClick={() => setView('members')} className={cn("px-4 py-1.5 text-xs font-bold rounded-md transition-colors", view === 'members' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]")}>Members</button>
+          <button onClick={() => setView('auctions')} className={cn("px-4 py-1.5 text-xs font-bold rounded-md transition-colors", view === 'auctions' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]")}>Auctions</button>
+          <button onClick={() => setView('payments')} className={cn("px-4 py-1.5 text-xs font-bold rounded-md transition-colors", view === 'payments' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm" : "text-[var(--text3)] hover:text-[var(--text)]")}>Payments</button>
         </div>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           {members.length < group.num_members && <Btn variant="primary" size="sm" className="text-xs font-bold px-3" onClick={() => setAddOpen(true)} icon={Plus}>{t('add_member')}</Btn>}
           <Btn variant="secondary" size="sm" className="text-xs font-bold px-3" onClick={() => { refresh(); showToast('Synced!') }} icon={RefreshCw}>Sync</Btn>
           <Btn variant="primary" size="sm" className="text-xs font-bold px-3" onClick={() => {
@@ -449,14 +449,14 @@ export default function GroupLedgerPage() {
             <AlertTriangle className="text-orange-500" size={16} />
             <p className="text-xs font-bold">You have {draftAucs.length} draft auctions pending confirmation.</p>
           </div>
-          <Btn size="sm" variant="secondary" className="text-[10px] h-7 px-3 font-bold" onClick={() => document.getElementById('ledger')?.scrollIntoView()}>Review</Btn>
+          <Btn size="sm" variant="secondary" className="text-xs h-7 px-3 font-bold" onClick={() => document.getElementById('ledger')?.scrollIntoView()}>Review</Btn>
         </Card>
       )}
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         {view === 'members' && (
           <>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <StatCard label={t('enrollment_label')} value={`${members.length}/${group.num_members}`} color="accent" compact />
               <StatCard label="Active Status" value={members.filter(m => m.status === 'active').length} color="success" compact />
               <StatCard label="Foreman Slot" value={members.some(m => m.status === 'foreman') ? 'Occupied' : 'Vacant'} color="info" compact />
@@ -538,41 +538,41 @@ export default function GroupLedgerPage() {
               <Table>
                 <thead>
                   <Tr className="bg-[var(--surface2)]/30">
-                    <Th className="text-[11px] font-bold py-2 px-3">Date</Th>
-                    <Th className="text-[11px] font-bold py-2">Member Identity</Th>
-                    <Th className="text-[11px] font-bold py-2">Installment</Th>
-                    <Th right className="text-[11px] font-bold py-2">Amount</Th>
-                    <Th className="text-[11px] font-bold py-2">Channel</Th>
-                    <Th className="text-[11px] font-bold py-2">Type</Th>
-                    <Th right className="text-[11px] font-bold py-2 px-3">Action</Th>
+                    <Th className="text-xs font-bold py-2 px-3">Date</Th>
+                    <Th className="text-xs font-bold py-2">Member Identity</Th>
+                    <Th className="text-xs font-bold py-2">Installment</Th>
+                    <Th right className="text-xs font-bold py-2">Amount</Th>
+                    <Th className="text-xs font-bold py-2">Channel</Th>
+                    <Th className="text-xs font-bold py-2">Type</Th>
+                    <Th right className="text-xs font-bold py-2 px-3">Action</Th>
                   </Tr>
                 </thead>
                 <tbody className="divide-y divide-slate-50">
                   {paginatedPayments.map((p: any) => (
                     <Tr key={p.id} className="group/row">
-                      <Td className="px-3 whitespace-nowrap font-medium text-[11px] leading-tight">
+                      <Td className="px-3 whitespace-nowrap font-medium text-xs leading-tight">
                         <div className="font-bold text-[var(--text)]">{fmtDate(p.payment_date)}</div>
-                        <div className="text-[var(--text3)] text-[9px] font-bold opacity-40">{new Date(p.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}</div>
+                        <div className="text-[var(--text3)] text-xs font-bold text-[var(--text3)]">{new Date(p.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}</div>
                       </Td>
                       <Td>
                         <div className="font-bold text-sm text-[var(--text)]">{p.members?.persons?.name || 'Unknown'}</div>
-                        <div className="text-[10px] font-medium text-[var(--text3)] opacity-60">Ticket #{p.members?.ticket_no}</div>
+                        <div className="text-xs font-medium text-[var(--text3)] text-[var(--text3)]">Ticket #{p.members?.ticket_no}</div>
                       </Td>
                       <Td>
-                        <span className="text-[10px] font-bold text-[var(--text2)] bg-[var(--surface2)] px-2 py-0.5 rounded border border-[var(--border)]">
+                        <span className="text-xs font-bold text-[var(--text2)] bg-[var(--surface2)] px-2 py-0.5 rounded border border-[var(--border)]">
                           Month {p.month}
                         </span>
                       </Td>
                       <Td right className="font-bold text-sm text-[var(--success)]">{fmt(p.amount)}</Td>
-                      <Td><Badge variant="gray" className="text-[10px] font-bold">{p.mode}</Badge></Td>
+                      <Td><Badge variant="gray" className="text-xs font-bold">{p.mode}</Badge></Td>
                       <Td>
-                        <Badge variant={p.payment_type === 'advance' ? 'info' : p.payment_type === 'full' ? 'success' : 'warning'} className="text-[10px] font-bold">
+                        <Badge variant={p.payment_type === 'advance' ? 'info' : p.payment_type === 'full' ? 'success' : 'warning'} className="text-xs font-bold">
                           {p.payment_type}
                         </Badge>
                       </Td>
                       <Td right className="px-3">
                         {isOwner && (
-                          <button onClick={() => revertPayment(p.id)} className="h-7 w-7 flex items-center justify-center rounded-lg border border-[var(--border)] text-[var(--danger)] opacity-0 group-hover/row:opacity-100 hover:bg-red-50 transition-all">
+                          <button onClick={() => revertPayment(p.id)} className="h-7 w-7 flex items-center justify-center rounded-lg border border-[var(--border)] text-[var(--danger)] opacity-0 group-hover/row:opacity-100 hover:bg-red-50 transition-colors">
                             <Trash2 size={14} />
                           </button>
                         )}
@@ -581,7 +581,7 @@ export default function GroupLedgerPage() {
                   ))}
                   {payments.length === 0 && (
                     <Tr>
-                      <Td colSpan={7} className="text-center py-24 opacity-30 italic text-sm">No recorded transactions for this vault.</Td>
+                      <Td colSpan={7} className="text-center py-24 text-[var(--text3)] text-sm">No recorded transactions for this vault.</Td>
                     </Tr>
                   )}
                 </tbody>
@@ -638,18 +638,18 @@ export default function GroupLedgerPage() {
                 <div className="w-16 h-16 bg-[var(--success-dim)] text-[var(--success)] rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 size={32} />
                 </div>
-                <h3 className="text-xl font-black tracking-tight">{t('confirm_payout_q') || 'Proceed with Payout?'}</h3>
+                <h3 className="text-xl font-bold tracking-tight">{t('confirm_payout_q') || 'Proceed with Payout?'}</h3>
                 <p className="text-sm text-slate-500">{t('confirm_payout_desc') || 'This will mark the auction as paid and record today as the payout date.'}</p>
               </div>
 
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-400">{t('winner')}</span>
-                  <span className="text-sm font-black">{w?.persons?.name || '—'}</span>
+                  <span className="text-xs font-bold text-slate-400">{t('winner')}</span>
+                  <span className="text-sm font-bold">{w?.persons?.name || '—'}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-400">{t('payout_amt')}</span>
-                  <span className="text-lg font-black text-[var(--success)]">{fmt(a.net_payout || a.auction_discount)}</span>
+                  <span className="text-xs font-bold text-slate-400">{t('payout_amt')}</span>
+                  <span className="text-lg font-bold text-[var(--success)]">{fmt(a.net_payout || a.auction_discount)}</span>
                 </div>
               </div>
 
@@ -708,7 +708,7 @@ export default function GroupLedgerPage() {
       >
         {(() => {
           if (!editingAuction) return null
-          const inputClass = "w-full bg-[var(--surface2)] border-2 border-transparent focus:border-[var(--accent)] rounded-xl px-4 py-2.5 text-sm font-bold transition-all outline-none"
+          const inputClass = "w-full bg-[var(--surface2)] border-2 border-transparent focus:border-[var(--accent)] rounded-xl px-4 py-2.5 text-sm font-bold transition-colors outline-none"
           const inputStyle = { borderColor: 'var(--border)' }
 
           return (
@@ -717,7 +717,7 @@ export default function GroupLedgerPage() {
                 <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Pencil size={32} />
                 </div>
-                <h3 className="text-xl font-black tracking-tight">{t('edit_auction') || 'Edit Auction'}</h3>
+                <h3 className="text-xl font-bold tracking-tight">{t('edit_auction') || 'Edit Auction'}</h3>
                 <p className="text-sm text-slate-500">
                   {getGroupDisplayName(group, t)} — Month {editingAuction.month}
                 </p>
@@ -814,7 +814,7 @@ export default function GroupLedgerPage() {
                 <div className="w-16 h-16 bg-[var(--danger-dim)] text-[var(--danger)] rounded-full flex items-center justify-center mx-auto mb-4">
                   <Trash2 size={32} />
                 </div>
-                <h3 className="text-xl font-black tracking-tight">{t('confirm_delete_q') || 'Delete this auction?'}</h3>
+                <h3 className="text-xl font-bold tracking-tight">{t('confirm_delete_q') || 'Delete this auction?'}</h3>
                 <p className="text-sm text-slate-500">{t('confirm_delete_desc') || 'This will soft‑delete the auction. It can be restored from the Trash page.'}</p>
               </div>
               <div className="grid grid-cols-2 gap-4">

@@ -26,9 +26,10 @@ module.exports = {
         text3:   'var(--text3)',
       },
       fontFamily: {
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
-        body:    ['var(--font-body)', 'Inter', 'sans-serif'],
-        mono:    ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
+        sans:    ['Outfit', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
+        body:    ['Outfit', 'sans-serif'],
+        mono:    ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
     },
   },

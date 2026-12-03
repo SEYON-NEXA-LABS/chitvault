@@ -114,102 +114,101 @@ export default function InvitePage() {
   }
 
   const sty = {
-    page: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: '#0d0f14' } as React.CSSProperties,
-    box:  { width: '100%', maxWidth: 420, background: '#161921', border: '1px solid #2a3045', borderRadius: 16, padding: 32 } as React.CSSProperties,
-    inp:  { width: '100%', padding: '10px 14px', background: '#1e2230', border: '1px solid #2a3045', borderRadius: 8, color: '#e8ecf5', fontSize: 14, outline: 'none', marginTop: 4 } as React.CSSProperties,
-    lbl:  { fontSize: 11, fontWeight: 600 as const, color: '#8892aa', textTransform: 'uppercase' as const, letterSpacing: 1 },
-    btn:  { width: '100%', padding: '12px 0', background: '#2563eb', color: '#0d0f14', border: 'none', borderRadius: 8, fontSize: 15, fontWeight: 700, cursor: 'pointer', marginTop: 20 } as React.CSSProperties,
+    page: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: '#F8FBFA' } as React.CSSProperties,
+    box:  { width: '100%', maxWidth: 400, background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 14, padding: 20, boxShadow: '0 4px 16px rgba(15,23,42,0.06)' } as React.CSSProperties,
+    inp:  { width: '100%', padding: '9px 12px', background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: 8, color: '#0F172A', fontSize: 14, outline: 'none', marginTop: 4 } as React.CSSProperties,
+    lbl:  { fontSize: 12, fontWeight: 600 as const, color: '#475569', textTransform: '' as const, letterSpacing: 0.5 },
+    btn:  { width: '100%', padding: '11px 0', background: '#107B88', color: '#FFFFFF', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: 'pointer', marginTop: 16 } as React.CSSProperties,
   }
 
   // ── State screens ─────────────────────────────────────────
-  if (state === 'loading') return <div style={sty.page}><div style={{ color: '#8892aa' }}>Loading invite...</div></div>
+  if (state === 'loading') return <div style={sty.page}><div style={{ color: '#64748B', fontSize: 13 }}>Loading invite...</div></div>
 
   if (state === 'invalid') return (
     <div style={sty.page}><div style={{ ...sty.box, textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 14 }}>❌</div>
-      <h2 style={{ color: '#f66d7a', marginBottom: 8 }}>Invalid Invite</h2>
-      <p style={{ color: '#8892aa', fontSize: 14 }}>This invite link is invalid or has already been used.</p>
+      <div style={{ fontSize: 28, marginBottom: 10 }}></div>
+      <h2 style={{ color: '#DC2626', marginBottom: 6, fontSize: 18, fontWeight: 700 }}>Invalid Invite</h2>
+      <p style={{ color: '#475569', fontSize: 13 }}>This invite link is invalid or has already been used.</p>
     </div></div>
   )
 
   if (state === 'expired') return (
     <div style={sty.page}><div style={{ ...sty.box, textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 14 }}>⏰</div>
-      <h2 style={{ color: '#f66d7a', marginBottom: 8 }}>Invite Expired</h2>
-      <p style={{ color: '#8892aa', fontSize: 14 }}>This invite expired. Ask the firm owner to send a new one.</p>
+      <div style={{ fontSize: 28, marginBottom: 10 }}></div>
+      <h2 style={{ color: '#DC2626', marginBottom: 6, fontSize: 18, fontWeight: 700 }}>Invite Expired</h2>
+      <p style={{ color: '#475569', fontSize: 13 }}>This invite expired. Ask the firm owner to send a new one.</p>
     </div></div>
   )
 
   if (state === 'already_member') return (
     <div style={sty.page}><div style={{ ...sty.box, textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 14 }}>✅</div>
-      <h2 style={{ color: '#2563eb', marginBottom: 8 }}>Already a Member</h2>
-      <p style={{ color: '#8892aa', fontSize: 14 }}>
+      <div style={{ fontSize: 28, marginBottom: 10 }}></div>
+      <h2 style={{ color: '#107B88', marginBottom: 6, fontSize: 18, fontWeight: 700 }}>Already a Member</h2>
+      <p style={{ color: '#475569', fontSize: 13 }}>
         You&apos;re already part of a firm.{' '}
-        <a href="/dashboard" style={{ color: '#2563eb' }}>Go to dashboard →</a>
+        <a href="/dashboard" style={{ color: '#107B88', fontWeight: 700 }}>Go to dashboard →</a>
       </p>
     </div></div>
   )
 
   if (state === 'success') return (
     <div style={sty.page}><div style={{ ...sty.box, textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 14 }}>🎉</div>
-      <h2 style={{ color: '#3ecf8e', marginBottom: 8 }}>You&apos;re in!</h2>
-      <p style={{ color: '#8892aa', fontSize: 14 }}>You&apos;ve joined {invite?.firm_name}. Redirecting...</p>
+      <div style={{ fontSize: 28, marginBottom: 10 }}></div>
+      <h2 style={{ color: '#059669', marginBottom: 6, fontSize: 18, fontWeight: 700 }}>You&apos;re in!</h2>
+      <p style={{ color: '#475569', fontSize: 13 }}>You&apos;ve joined {invite?.firm_name}. Redirecting...</p>
     </div></div>
   )
 
   if (state === 'check_email') return (
     <div style={sty.page}><div style={{ ...sty.box, textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 14 }}>✉️</div>
-      <h2 style={{ color: '#2563eb', marginBottom: 8 }}>Check your email</h2>
-      <p style={{ color: '#8892aa', fontSize: 14, lineHeight: 1.6 }}>
+      <div style={{ fontSize: 28, marginBottom: 10 }}></div>
+      <h2 style={{ color: '#107B88', marginBottom: 6, fontSize: 18, fontWeight: 700 }}>Check your email</h2>
+      <p style={{ color: '#475569', fontSize: 13, lineHeight: 1.5 }}>
         We&apos;ve sent a confirmation link to <strong>{invite?.email}</strong>. 
         <br /><br />
         Please click the link in the email to activate your account. Once confirmed, you will automatically join <strong>{invite?.firm_name}</strong>.
       </p>
-      <div style={{ marginTop: 24, borderTop: '1px solid #2a3045', paddingTop: 20 }}>
-         <a href="/login" style={{ color: '#2563eb', fontSize: 14, textDecoration: 'none' }}>Go to login →</a>
+      <div style={{ marginTop: 16, borderTop: '1px solid #E2E8F0', paddingTop: 14 }}>
+         <a href="/login" style={{ color: '#107B88', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>Go to login →</a>
       </div>
     </div></div>
   )
 
   if (state === 'error') return (
     <div style={sty.page}><div style={{ ...sty.box, textAlign: 'center' }}>
-      <div style={{ fontSize: 48, marginBottom: 14 }}>⚠️</div>
-      <h2 style={{ color: '#f66d7a', marginBottom: 8 }}>Something went wrong</h2>
-      <p style={{ color: '#8892aa', fontSize: 14 }}>{error}</p>
+      <div style={{ fontSize: 28, marginBottom: 10 }}></div>
+      <h2 style={{ color: '#DC2626', marginBottom: 6, fontSize: 18, fontWeight: 700 }}>Something went wrong</h2>
+      <p style={{ color: '#475569', fontSize: 13 }}>{error}</p>
     </div></div>
   )
 
   // ── Accept form ───────────────────────────────────────────
   return (
     <div style={sty.page}>
-      <div style={{ width: '100%', maxWidth: 420 }}>
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ fontSize: 44, marginBottom: 10 }}>📨</div>
-          <h1 style={{ fontSize: 20, fontWeight: 800, color: '#e8ecf5', marginBottom: 6 }}>
+      <div style={{ width: '100%', maxWidth: 400 }}>
+        <div style={{ textAlign: 'center', marginBottom: 16 }}>
+          <h1 style={{ fontSize: 20, fontWeight: 800, color: '#0F172A', marginBottom: 4 }}>
             You&apos;re invited to join
           </h1>
-          <div style={{ fontSize: 22, fontWeight: 800, color: '#2563eb' }}>{invite?.firm_name}</div>
-          <div style={{ marginTop: 10, display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', borderRadius: 20, padding: '4px 14px', fontSize: 13, color: '#2563eb' }}>
-            {invite?.role === 'owner' ? '👑 Owner' : '👤 Staff'} Access
+          <div style={{ fontSize: 20, fontWeight: 800, color: '#107B88' }}>{invite?.firm_name}</div>
+          <div style={{ marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 6, background: '#F0FDF4', border: '1px solid rgba(16,123,136,0.25)', borderRadius: 16, padding: '3px 12px', fontSize: 12, fontWeight: 700, color: '#0C626D' }}>
+            {invite?.role === 'owner' ? 'Owner' : 'Staff'} Access
           </div>
         </div>
 
         <div style={sty.box}>
           {/* Tabs */}
-          <div style={{ display: 'flex', gap: 4, padding: 4, background: '#1e2230', borderRadius: 10, marginBottom: 24 }}>
+          <div style={{ display: 'flex', gap: 4, padding: 4, background: '#F1F5F9', borderRadius: 10, marginBottom: 16 }}>
             {(['signup','signin'] as const).map(t => (
               <button key={t} onClick={() => { setTab(t); setError('') }}
-                style={{ flex: 1, padding: '8px 0', borderRadius: 7, border: 'none', fontSize: 13, cursor: 'pointer', fontWeight: tab === t ? 700 : 400, background: tab === t ? '#2563eb' : 'transparent', color: tab === t ? '#0d0f14' : '#8892aa' }}>
+                style={{ flex: 1, padding: '7px 0', borderRadius: 7, border: 'none', fontSize: 13, cursor: 'pointer', fontWeight: tab === t ? 700 : 500, background: tab === t ? '#107B88' : 'transparent', color: tab === t ? '#FFFFFF' : '#475569' }}>
                 {t === 'signup' ? 'New Account' : 'I have an account'}
               </button>
             ))}
           </div>
 
           {error && (
-            <div style={{ background: '#5c1e26', color: '#f66d7a', borderRadius: 8, padding: '10px 14px', fontSize: 13, marginBottom: 16 }}>
+            <div style={{ background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA', borderRadius: 8, padding: '8px 12px', fontSize: 13, marginBottom: 14 }}>
               ✗ {error}
             </div>
           )}

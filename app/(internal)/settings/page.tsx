@@ -180,26 +180,24 @@ export default function SettingsPage() {
           <p className="text-xs opacity-60 mb-4 font-medium leading-relaxed">
             Customize how ChitVault looks on this device. These settings are personal to you and don&apos;t affect other users.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {[
               { id: 'light', name: 'Light', icon: Sun },
-              { id: 'dark', name: 'Dark', icon: Moon },
-              { id: 'system', name: 'System', icon: Monitor },
               { id: 'mono', name: 'Monochrome', icon: Palette }
             ].map(mode => (
               <button
                 key={mode.id}
                 onClick={() => setTheme(mode.id as any)}
-                className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all gap-2 group ${theme === mode.id
-                    ? 'border-indigo-600 bg-indigo-50/50'
-                    : 'border-[var(--border)] bg-[var(--surface2)] hover:border-indigo-200'
+                className={`flex flex-col items-center justify-center p-3 rounded-xl border transition-colors gap-2 group ${theme === mode.id
+                    ? 'border-[#107B88] bg-[#107B88]/5'
+                    : 'border-[var(--border)] bg-[var(--surface2)] hover:border-[#107B88]/40'
                   }`}
               >
                 <div className={`p-2 rounded-xl transition-colors ${theme === mode.id ? 'bg-indigo-600 text-white' : 'bg-[var(--surface)] text-[var(--text2)] group-hover:text-indigo-600'
                   }`}>
                   <mode.icon size={18} />
                 </div>
-                <span className={`text-[10px] font-black uppercase tracking-wider ${theme === mode.id ? 'text-indigo-600' : 'opacity-40'
+                <span className={`text-xs font-bold tracking-normal ${theme === mode.id ? 'text-indigo-600' : 'opacity-40'
                   }`}>{mode.name}</span>
               </button>
             ))}
@@ -252,12 +250,12 @@ export default function SettingsPage() {
               <div className="flex items-center gap-1.5 mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text2)' }}>
                 <Palette size={13} /> Global Brand Theme
               </div>
-              <p className="text-[10px] opacity-40 mb-3 uppercase font-bold tracking-widest">Sets the default accent color for all users in this firm</p>
+              <p className="text-xs opacity-40 mb-3 uppercase font-bold tracking-widest">Sets the default accent color for all users in this firm</p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {COLOR_PROFILES.map(cp => (
                   <button key={cp.id}
                     onClick={() => { setColorProfile(cp.id); applyBranding(font, cp.id) }}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-lg border text-[11px] font-bold transition-all"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-lg border text-xs font-bold transition-colors"
                     style={{
                       borderColor: colorProfile === cp.id ? 'var(--accent)' : 'var(--border)',
                       background: colorProfile === cp.id ? 'var(--accent-dim)' : 'var(--surface2)',
@@ -275,11 +273,11 @@ export default function SettingsPage() {
               <div className="flex items-center gap-1.5 mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text2)' }}>
                 <Type size={13} /> Corporate Typography
               </div>
-              <p className="text-[10px] opacity-40 mb-3 uppercase font-bold tracking-widest">Default font stack for reports and dashboards</p>
+              <p className="text-xs opacity-40 mb-3 uppercase font-bold tracking-widest">Default font stack for reports and dashboards</p>
               <div className="grid grid-cols-2 gap-2">
                 {AVAILABLE_FONTS.map(f => (
                   <button key={f.value} onClick={() => handleFontChange(f.value)}
-                    className="text-left px-4 py-3 rounded-lg border text-sm transition-all"
+                    className="text-left px-4 py-3 rounded-lg border text-sm transition-colors"
                     style={{
                       fontFamily: `'${f.value}', sans-serif`,
                       borderColor: font === f.value ? 'var(--accent)' : 'var(--border)',
@@ -335,18 +333,18 @@ export default function SettingsPage() {
                         : [...enabledSchemes, scheme.id]
                       setEnabledSchemes(val)
                     }}
-                    className="p-4 rounded-2xl border text-left transition-all"
+                    className="p-4 rounded-2xl border text-left transition-colors"
                     style={{
                       borderColor: isActive ? `var(--${scheme.color})` : 'var(--border)',
                       background: isActive ? `var(--${scheme.color}-dim, rgba(100,100,100,0.1))` : 'transparent'
                     }}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <div className="w-8 h-8 rounded-lg text-white flex items-center justify-center font-black" style={{ background: `var(--${scheme.color})` }}>{scheme.initial}</div>
+                      <div className="w-8 h-8 rounded-lg text-white flex items-center justify-center font-bold" style={{ background: `var(--${scheme.color})` }}>{scheme.initial}</div>
                       {isActive && <Badge variant={scheme.color as any}>Active</Badge>}
                     </div>
                     <div className="font-bold text-sm" style={{ color: 'var(--text)' }}>{scheme.label}</div>
-                    <p className="text-[10px] mt-1 opacity-60">
+                    <p className="text-xs mt-1 opacity-60">
                       {scheme.desc}
                     </p>
                   </button>
@@ -392,7 +390,7 @@ export default function SettingsPage() {
                   <Btn variant="danger" size="sm" onClick={revokeRegToken}>Revoke Link</Btn>
                 </div>
                 <p className="text-xs" style={{ color: 'var(--text3)' }}>
-                  ⚠ Anyone with this link can register as staff in your firm. Revoke if shared accidentally.
+                  Anyone with this link can register as staff in your firm. Revoke if shared accidentally.
                 </p>
               </div>
             ) : (
@@ -403,7 +401,7 @@ export default function SettingsPage() {
       )}
 
       {/* ── Account Security ───────────────────────────────────── */}
-      <Card title="👤 Account Settings" subtitle="Update your password and manage your session">
+      <Card title="Account Settings" subtitle="Update your password and manage your session">
         <div className="p-5 space-y-6">
 
           {/* Profile info */}
@@ -434,7 +432,7 @@ export default function SettingsPage() {
 
           {/* Direct Password Update */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-50">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-normal opacity-50">
               <Key size={12} /> Change Password
             </div>
 
@@ -479,7 +477,7 @@ export default function SettingsPage() {
           {/* App PIN Lock (Web & Desktop) */}
           <hr style={{ borderColor: 'var(--border)' }} />
           <div className="space-y-4 pt-2 scroll-mt-20" id="lock-config">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-50">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-normal opacity-50">
               <Lock size={12} /> App PIN Lock
             </div>
 
@@ -501,7 +499,7 @@ export default function SettingsPage() {
               <div className="flex gap-2">
                 <Btn variant="secondary" size="sm" onClick={() => setPinChange(true)}>Change PIN</Btn>
                 <Btn variant="secondary" size="sm" onClick={() => { setPin(null); show('PIN Disabled') }}>Disable PIN</Btn>
-                <Btn variant="primary" size="sm" onClick={lock} className="!bg-[var(--accent)] !text-white !font-black !px-6 shadow-lg shadow-[var(--accent-dim)]">
+                <Btn variant="primary" size="sm" onClick={lock} className="!bg-[var(--accent)] !text-white !font-bold !px-6 shadow-lg shadow-[var(--accent-dim)]">
                   Lock Vault Now
                 </Btn>
               </div>
@@ -515,7 +513,7 @@ export default function SettingsPage() {
                 }}
                 className="space-y-3 p-4 bg-accent/5 rounded-xl border border-accent/20"
               >
-                <label className="text-xs font-bold text-accent uppercase tracking-wider block">Set New 4-Digit PIN</label>
+                <label className="text-xs font-bold text-accent tracking-normal block">Set New 4-Digit PIN</label>
                 {/* Hidden fields for Password Manager association */}
                 <input type="text" name="username" autoComplete="username" value="chitvault-pin" readOnly className="hidden" aria-hidden="true" />
 
@@ -540,7 +538,7 @@ export default function SettingsPage() {
             
             {/* Auto-Lock Timeout */}
             <div className="space-y-4 pt-4 border-t" style={{ borderColor: 'var(--border)' }}>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-50">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-normal opacity-50">
                 <Monitor size={12} /> Auto-Lock Timer
               </div>
               <div className="flex flex-col gap-3 p-4 bg-[var(--surface2)] rounded-xl border" style={{ borderColor: 'var(--border)' }}>
@@ -559,7 +557,7 @@ export default function SettingsPage() {
                   onChange={(e) => updateLockTimeout(parseInt(e.target.value))}
                   className="w-full accent-[var(--accent)] h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] uppercase font-bold opacity-40">
+                <div className="flex justify-between text-xs uppercase font-bold opacity-40">
                   <span>1 Min</span>
                   <span>30 Mins</span>
                   <span>1 Hour</span>
@@ -570,7 +568,7 @@ export default function SettingsPage() {
 
           {/* Session controls */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-50">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-normal opacity-50">
               <ShieldCheck size={12} /> Privacy & Session
             </div>
 
@@ -595,13 +593,13 @@ export default function SettingsPage() {
 
       {/* ── Resource Utilization (Moved from Dashboard) ────────────────── */}
       {isOwner && (
-        <Card title="📊 Plan & Resource Usage" subtitle="Monitor your egress bandwidth and plan limits.">
+        <Card title="Plan & Resource Usage" subtitle="Monitor your egress bandwidth and plan limits.">
           <div className="p-5">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-[10px] font-black uppercase opacity-40">Monthly Egress Attribution</p>
+                <p className="text-xs font-bold uppercase opacity-40">Monthly Egress Attribution</p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black">
+                  <span className="text-2xl font-bold">
                     {usageData ? (usageData.egress.total_estimate / (1024 * 1024)).toFixed(1) : '0'} MB
                   </span>
                   <span className="text-xs opacity-40">/ 5GB Limit</span>
@@ -614,12 +612,12 @@ export default function SettingsPage() {
 
             <div className="h-2 rounded-full bg-[var(--surface3)] overflow-hidden mb-3">
               <div
-                className="h-full bg-[var(--accent)] transition-all duration-1000"
+                className="h-full bg-[var(--accent)] transition-colors duration-1000"
                 style={{ width: `${Math.min(100, (usageData?.egress.total_estimate || 0) / (5 * 1024 * 1024 * 1024) * 100)}%` }}
               />
             </div>
 
-            <p className="text-[10px] opacity-60 font-medium">
+            <p className="text-xs opacity-60 font-medium">
               Egress is updated every 15 minutes. To reduce bandwidth, avoid frequent full-page reloads and redundant reports.
             </p>
           </div>
@@ -632,51 +630,51 @@ export default function SettingsPage() {
           style={{ borderColor: 'var(--accent-dim)', color: 'var(--accent)', background: 'var(--accent-dim)' }}>
           <div className="flex items-center gap-2">
             <ShieldCheck size={18} />
-            <span className="uppercase tracking-widest text-[10px]">Official Firm Passport</span>
+            <span className="tracking-normal text-xs">Official Firm Passport</span>
           </div>
-          <Badge variant="success" className="font-mono text-[9px] px-2">Live v{APP_VERSION} ({APP_COMMIT_ID})</Badge>
+          <Badge variant="success" className="font-mono text-xs px-2">Live v{APP_VERSION} ({APP_COMMIT_ID})</Badge>
         </div>
 
         <div className="p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-8 border-b border-dashed" style={{ borderColor: 'var(--border)' }}>
             <div>
-              <h3 className="text-3xl font-black tracking-tight" style={{ color: 'var(--text)' }}>{firm?.name}</h3>
+              <h3 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--text)' }}>{firm?.name}</h3>
               <p className="text-xs font-mono opacity-50 mt-1 uppercase">Reference ID: {firm?.id.substring(0, 8)}... <button onClick={() => { navigator.clipboard.writeText(firm?.id || ''); show('Reference ID Copied!') }} className="inline-flex ml-1 p-1 hover:bg-accent/10 rounded transition-colors text-accent"><Link size={10} /></button></p>
             </div>
             <div className="bg-[var(--surface2)] px-4 py-2 rounded-2xl border" style={{ borderColor: 'var(--border)' }}>
-              <div className="text-[10px] font-bold uppercase opacity-40">Account Tier</div>
-              <div className="text-sm font-black text-[var(--accent)] tracking-wide uppercase">{firm?.plan} Enterprise</div>
+              <div className="text-xs font-bold uppercase opacity-40">Account Tier</div>
+              <div className="text-sm font-bold text-[var(--accent)] tracking-wide uppercase">{firm?.plan} Enterprise</div>
             </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-1">Partner Since</div>
+              <div className="text-xs font-bold tracking-normal opacity-40 mb-1">Partner Since</div>
               <div className="text-sm font-bold">{fmtDate(firm?.created_at)}</div>
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-1">Security Status</div>
+              <div className="text-xs font-bold tracking-normal opacity-40 mb-1">Security Status</div>
               <div className="text-sm font-bold text-[var(--success)] flex items-center gap-1">Encrypted <ShieldCheck size={14} /></div>
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-1">Active Groups</div>
+              <div className="text-xs font-bold tracking-normal opacity-40 mb-1">Active Groups</div>
               <div className="text-sm font-bold">{stats.groupCount} Managed</div>
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-1">Total Members</div>
+              <div className="text-xs font-bold tracking-normal opacity-40 mb-1">Total Members</div>
               <div className="text-sm font-bold">{stats.memberCount} Enrolled</div>
             </div>
           </div>
 
           <div className="mt-8 pt-6 border-t flex flex-wrap gap-4" style={{ borderColor: 'var(--border)' }}>
-            <div className="text-[10px] font-medium opacity-50 flex items-center gap-1.5"><Monitor size={12} /> Platform: ChitVault v{APP_VERSION} ({APP_COMMIT_ID})</div>
-            <div className="text-[10px] font-medium opacity-50 flex items-center gap-1.5"><LockKeyhole size={12} /> Security: High-Fidelity Audit Trails Enabled</div>
+            <div className="text-xs font-medium opacity-50 flex items-center gap-1.5"><Monitor size={12} /> Platform: ChitVault v{APP_VERSION} ({APP_COMMIT_ID})</div>
+            <div className="text-xs font-medium opacity-50 flex items-center gap-1.5"><LockKeyhole size={12} /> Security: High-Fidelity Audit Trails Enabled</div>
           </div>
         </div>
       </Card>
 
       {/* ── Danger Zone ──────────────────────────────────── */}
-      <Card title="⚠️ Danger Zone" subtitle="System reset actions">
+      <Card title="Danger Zone" subtitle="System reset actions">
         <div className="p-5">
           <div className="p-4 rounded-xl border flex items-center justify-between"
             style={{ background: 'var(--danger-dim)', borderColor: 'var(--danger)' }}>

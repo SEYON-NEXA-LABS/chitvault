@@ -52,21 +52,21 @@ export function StreakBar({ streak, startDate, maxMonths = 12, compact = false }
             key={s.month}
             title={tooltip}
             className={cn(
-              "relative rounded-[3px] transition-all cursor-pointer group hover:scale-125",
+              "relative rounded-[3px] transition-colors cursor-pointer group",
               compact ? "w-2 h-3" : "w-2.5 h-5",
               // Auction recorded vs. pending borders
               isRecorded ? "ring-1 ring-black/20" : "border border-dashed border-slate-300",
               // Colors
               isPaid && isRecorded && "bg-emerald-500",
               isPaid && !isRecorded && "bg-emerald-400/60", // Advance payment for unrecorded auction
-              isDefaulter && isRecorded && "bg-red-500 animate-pulse",
+              isDefaulter && isRecorded && "bg-red-500",
               isCurrent && !isRecorded && "bg-amber-400 ring-1 ring-amber-500",
               s.status === 'gray' && "bg-slate-200/60"
             )}
           >
             {/* Small top indicator dot if auction was recorded */}
             {isRecorded && (
-              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-slate-900/60" />
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#107B88]/60" />
             )}
           </div>
         )

@@ -56,14 +56,14 @@ export default function Error({
 
         {/* Error Visual */}
         <div className="relative inline-block scale-110">
-          <div className="w-24 h-24 rounded-3xl bg-[var(--accent-dim)] flex items-center justify-center text-[var(--accent)] border border-[var(--accent-border)] mx-auto relative z-10 shadow-2xl">
+          <div className="w-24 h-24 rounded-2xl bg-[var(--accent-dim)] flex items-center justify-center text-[var(--accent)] border border-[var(--accent-border)] mx-auto relative z-10 shadow-2xl">
             <RefreshCcw size={48} strokeWidth={2.5} className="animate-spin-slow" />
           </div>
-          <div className="absolute inset-0 rounded-3xl bg-[var(--accent)] opacity-10 blur-2xl animate-pulse" />
+          <div className="absolute inset-0 rounded-2xl bg-[var(--accent)] opacity-10 blur-2xl" />
         </div>
 
         <div className="space-y-4 px-4">
-          <h1 className="text-4xl font-black tracking-tighter italic" style={{ color: 'var(--text)' }}>
+          <h1 className="text-2xl font-bold tracking-tighter" style={{ color: 'var(--text)' }}>
             Refresh Required
           </h1>
           <p className="text-sm opacity-50 leading-relaxed max-w-sm mx-auto font-medium">
@@ -72,20 +72,20 @@ export default function Error({
         </div>
 
         {/* Technical Hint */}
-        <div className="p-5 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] font-mono text-[10px] break-all opacity-30 shadow-inner">
+        <div className="p-5 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] font-mono text-xs break-all opacity-30 shadow-inner">
           {error.message || 'Syncing secure audit layers...'}
         </div>
 
         <div className="grid grid-cols-1 gap-6 px-6">
           {isUpdating ? (
             <div className="space-y-4 animate-in fade-in duration-500">
-              <div className="flex justify-between items-end text-[10px] font-black uppercase tracking-[0.2em] opacity-40">
+              <div className="flex justify-between items-end text-xs font-bold tracking-normal opacity-40">
                 <span>{getStatusMessage(progress)}</span>
                 <span className="font-mono text-xs">{Math.round(progress)}%</span>
               </div>
               <div className="h-1.5 w-full bg-[var(--surface2)] rounded-full overflow-hidden border border-[var(--border)]">
                 <div 
-                  className="h-full bg-[var(--accent)] transition-all duration-300 ease-out shadow-[0_0_15px_var(--accent-dim)]"
+                  className="h-full bg-[var(--accent)] transition-colors duration-300 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -93,7 +93,7 @@ export default function Error({
           ) : (
             <button
               onClick={handleUpdate}
-              className="flex items-center justify-center gap-3 w-full py-5 rounded-2xl bg-[var(--accent)] text-white font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_10px_20px_-5px_var(--accent-dim)]"
+              className="flex items-center justify-center gap-3 w-full py-5 rounded-2xl bg-[var(--accent)] text-white font-bold text-sm transition-colors shadow-[0_10px_20px_-5px_var(--accent-dim)]"
             >
               <RefreshCcw size={18} />
               {isSyncNeeded ? 'Switch to Latest Version' : 'Sync & Resume Now'}
@@ -102,14 +102,14 @@ export default function Error({
           
           <Link
             href="/dashboard"
-            className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] font-bold text-xs uppercase tracking-widest text-[var(--text2)] hover:bg-[var(--surface3)] transition-colors"
+            className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl bg-[var(--surface2)] border border-[var(--border)] font-bold text-xs tracking-normal text-[var(--text2)] hover:bg-[var(--surface3)] transition-colors"
           >
             <Home size={14} />
             Back to Vault
           </Link>
         </div>
 
-        <div className="pt-8 opacity-20 text-[9px] font-black uppercase tracking-[0.3em]">
+        <div className="pt-8 opacity-20 text-xs font-bold tracking-normal">
           ChitVault Error Layer • ID: {error.digest || 'ANONYMOUS'}
         </div>
       </div>

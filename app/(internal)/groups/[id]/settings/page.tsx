@@ -313,14 +313,14 @@ export default function GroupSettingsPage() {
     <>
       <div className="flex items-center justify-between border-b pb-2 mb-4" style={{ borderColor: 'var(--border)' }}>
         <div className="flex items-center gap-3">
-          <button onClick={() => router.push(`/groups/${groupId}`)} className="p-2 rounded-lg bg-[var(--surface2)] border border-[var(--border)] hover:border-slate-900 transition-all shadow-sm">
+          <button onClick={() => router.push(`/groups/${groupId}`)} className="p-2 rounded-lg bg-[var(--surface2)] border border-[var(--border)] hover:border-[#107B88] transition-colors shadow-sm">
             <ArrowLeft size={16} />
           </button>
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-[var(--text2)] mb-0.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text2)] mb-0.5">
               <Settings2 size={10} /> Execution Settings
             </div>
-            <h1 className="text-2xl font-extrabold text-[var(--text)] tracking-tight leading-none">{group?.name}</h1>
+            <h1 className="text-2xl font-semibold text-[var(--text)] tracking-tight leading-none">{group?.name}</h1>
           </div>
         </div>
         <div className="flex gap-1.5">
@@ -334,36 +334,36 @@ export default function GroupSettingsPage() {
         <div className="space-y-4">
           <Card title="General Details" padding={true}>
             {auctionsDone > 0 && (
-              <div className="p-3 rounded-lg text-[11px] flex gap-2 mb-4 bg-amber-50 border border-amber-200 text-amber-800">
+              <div className="p-3 rounded-lg text-xs flex gap-2 mb-4 bg-amber-50 border border-amber-200 text-amber-800">
                 <AlertTriangle size={14} className="mt-0.5 flex-shrink-0 text-amber-600" />
                 <div className="font-medium leading-tight">Chit value, monthly dues, and duration are locked due to existing auctions. Start date and group name can still be modified.</div>
               </div>
             )}
             <div className="space-y-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[var(--text2)]">Group Name</label>
+                <label className="text-xs font-bold text-[var(--text2)]">Group Name</label>
                 <input className={inputClass} style={inputStyle} value={core.name} onChange={e => setCore(c => ({ ...c, name: e.target.value }))} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Chit Value (₹)</label>
+                  <label className="text-xs font-bold text-[var(--text2)]">Chit Value (₹)</label>
                   <input className={inputClass} style={inputStyle} type="number" value={core.chit_value} disabled={auctionsDone > 0} onChange={e => setCore(c => ({ ...c, chit_value: +e.target.value }))} />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Monthly Due (₹)</label>
+                  <label className="text-xs font-bold text-[var(--text2)]">Monthly Due (₹)</label>
                   <input className={inputClass} style={inputStyle} type="number" value={core.monthly_contribution} disabled={auctionsDone > 0} onChange={e => setCore(c => ({ ...c, monthly_contribution: +e.target.value }))} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Duration (Months)</label>
+                  <label className="text-xs font-bold text-[var(--text2)]">Duration (Months)</label>
                   <input className={inputClass} style={inputStyle} type="number" value={core.duration} disabled={auctionsDone > 0} onChange={e => setCore(c => ({ ...c, duration: +e.target.value }))} />
                 </div>
                 <div className="space-y-1">
                   <div className="flex justify-between items-center">
-                    <label className="text-[11px] font-bold text-[var(--text2)]">Start Date</label>
+                    <label className="text-xs font-bold text-[var(--text2)]">Start Date</label>
                     {core.start_date && (
-                      <span className="text-[10px] font-bold text-[var(--accent)] font-mono">{fmtDate(core.start_date)}</span>
+                      <span className="text-xs font-bold text-[var(--accent)] font-mono">{fmtDate(core.start_date)}</span>
                     )}
                   </div>
                   <input className={inputClass} style={inputStyle} type="date" value={core.start_date} onChange={e => setCore(c => ({ ...c, start_date: e.target.value }))} />
@@ -375,12 +375,12 @@ export default function GroupSettingsPage() {
           <Card title="Foreman Commission" padding={true}>
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-[var(--text2)]">Calculation Mode</label>
+                <label className="text-xs font-bold text-[var(--text2)]">Calculation Mode</label>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(Object.entries(CTL) as [CommissionType, string][]).map(([type, label]) => (
                     <button key={type} onClick={() => setRules(r => ({...r, commission_type: type}))}
-                      className={cn("text-left px-2 py-1.5 rounded border transition-all text-[11px] font-medium leading-tight", 
-                        rules.commission_type === type ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--accent)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
+                      className={cn("text-left px-2 py-1.5 rounded border transition-colors text-xs font-medium leading-tight", 
+                        rules.commission_type === type ? 'border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--accent)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
                       {label}
                     </button>
                   ))}
@@ -388,19 +388,19 @@ export default function GroupSettingsPage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Rate/Value</label>
+                  <label className="text-xs font-bold text-[var(--text2)]">Rate/Value</label>
                   <input type="number" value={rules.commission_value} className={inputClass} style={inputStyle}
                     onChange={e => setRules(r => ({...r, commission_value: +e.target.value}))} />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Recipient</label>
+                  <label className="text-xs font-bold text-[var(--text2)]">Recipient</label>
                   <div className="flex bg-[var(--surface2)] p-0.5 rounded border border-[var(--border)]">
                     <button onClick={() => setRules(r => ({...r, commission_recipient: 'foreman'}))}
-                      className={cn("flex-1 py-1 rounded text-[10px] font-bold transition-all", rules.commission_recipient === 'foreman' ? 'bg-white shadow-sm' : 'opacity-40')}>
+                      className={cn("flex-1 py-1 rounded text-xs font-bold transition-colors", rules.commission_recipient === 'foreman' ? 'bg-white shadow-sm' : 'text-[var(--text3)]')}>
                       Foreman
                     </button>
                     <button onClick={() => setRules(r => ({...r, commission_recipient: 'firm'}))}
-                      className={cn("flex-1 py-1 rounded text-[10px] font-bold transition-all", rules.commission_recipient === 'firm' ? 'bg-white shadow-sm' : 'opacity-40')}>
+                      className={cn("flex-1 py-1 rounded text-xs font-bold transition-colors", rules.commission_recipient === 'firm' ? 'bg-white shadow-sm' : 'text-[var(--text3)]')}>
                       Firm
                     </button>
                   </div>
@@ -416,8 +416,8 @@ export default function GroupSettingsPage() {
             <div className="space-y-5">
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Min Bid Floor</label>
-                  <span className="text-[11px] font-bold text-[var(--accent)]">{Math.round(rules.min_bid_pct * 100)}%</span>
+                  <label className="text-xs font-bold text-[var(--text2)]">Min Bid Floor</label>
+                  <span className="text-xs font-bold text-[var(--accent)]">{Math.round(rules.min_bid_pct * 100)}%</span>
                 </div>
                 <input type="range" min="0" max="40" step="0.5" value={rules.min_bid_pct * 100} onChange={e => setRules(r => ({...r, min_bid_pct: +e.target.value / 100}))}
                   className="w-full h-1.5 bg-[var(--surface3)] rounded-lg appearance-none cursor-pointer accent-[var(--accent)]" />
@@ -425,33 +425,33 @@ export default function GroupSettingsPage() {
 
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <label className="text-[11px] font-bold text-[var(--text2)]">Max Bid Cap</label>
-                  <span className="text-[11px] font-bold text-red-500">{Math.round(rules.max_bid_pct * 100)}%</span>
+                  <label className="text-xs font-bold text-[var(--text2)]">Max Bid Cap</label>
+                  <span className="text-xs font-bold text-red-500">{Math.round(rules.max_bid_pct * 100)}%</span>
                 </div>
                 <input type="range" min="0" max="100" step="1" value={rules.max_bid_pct * 100} onChange={e => setRules(r => ({...r, max_bid_pct: +e.target.value / 100}))}
                   className="w-full h-1.5 bg-[var(--surface3)] rounded-lg appearance-none cursor-pointer accent-red-500" />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-[var(--text2)]">Dividend Strategy</label>
+                <label className="text-xs font-bold text-[var(--text2)]">Dividend Strategy</label>
                 <div className="grid grid-cols-3 gap-2">
                   <button onClick={() => setRules(r => ({...r, dividend_strategy: 'standard'}))}
-                    className={cn("text-left px-2 py-2 rounded-lg border transition-all", 
-                      rules.dividend_strategy === 'standard' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
-                    <div className="font-bold text-[10px]">Standard (N)</div>
-                    <div className="text-[8px] opacity-60 leading-tight">Comm from Pool<br/>Split by All</div>
+                    className={cn("text-left px-2 py-2 rounded-lg border transition-colors", 
+                      rules.dividend_strategy === 'standard' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
+                    <div className="font-bold text-xs">Standard (N)</div>
+                    <div className="text-xs text-[var(--text3)] leading-tight">Comm from Pool<br/>Split by All</div>
                   </button>
                   <button onClick={() => setRules(r => ({...r, dividend_strategy: 'pro_n1'}))}
-                    className={cn("text-left px-2 py-2 rounded-lg border transition-all", 
-                      rules.dividend_strategy === 'pro_n1' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
-                    <div className="font-bold text-[10px]">Professional (N-1)</div>
-                    <div className="text-[8px] opacity-60 leading-tight">Comm from Winner<br/>Split by Non-Winners</div>
+                    className={cn("text-left px-2 py-2 rounded-lg border transition-colors", 
+                      rules.dividend_strategy === 'pro_n1' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
+                    <div className="font-bold text-xs">Professional (N-1)</div>
+                    <div className="text-xs text-[var(--text3)] leading-tight">Comm from Winner<br/>Split by Non-Winners</div>
                   </button>
                   <button onClick={() => setRules(r => ({...r, dividend_strategy: 'pro_n'}))}
-                    className={cn("text-left px-2 py-2 rounded-lg border transition-all", 
-                      rules.dividend_strategy === 'pro_n' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] opacity-70')}>
-                    <div className="font-bold text-[10px]">Winner Pays (N)</div>
-                    <div className="text-[8px] opacity-60 leading-tight">Comm from Winner<br/>Split by All</div>
+                    className={cn("text-left px-2 py-2 rounded-lg border transition-colors", 
+                      rules.dividend_strategy === 'pro_n' ? 'border-[var(--accent)] bg-[var(--accent-dim)]' : 'border-[var(--border)] bg-[var(--surface2)] text-[var(--text3)]')}>
+                    <div className="font-bold text-xs">Winner Pays (N)</div>
+                    <div className="text-xs text-[var(--text3)] leading-tight">Comm from Winner<br/>Split by All</div>
                   </button>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export default function GroupSettingsPage() {
 
           <Card title="Data Sync" padding={true}>
             <div className="space-y-3">
-              <p className="text-[11px] text-[var(--text3)] leading-tight">Rules only affect future auctions. Sync past records retroactively if needed.</p>
+              <p className="text-xs text-[var(--text3)] leading-tight">Rules only affect future auctions. Sync past records retroactively if needed.</p>
               <Btn variant="secondary" size="sm" className="w-full text-xs font-bold" icon={RefreshCw} onClick={recalculateLedger} loading={syncing}>
                 Sync Historical Ledger
               </Btn>
@@ -474,62 +474,62 @@ export default function GroupSettingsPage() {
           <Card title="Rule Simulator" className="border-[var(--accent)]/30 bg-blue-50/10">
             <div className="p-4 space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-[var(--text2)]">Simulated Winning Bid (₹)</label>
-                <input type="number" className={cn(inputClass, "text-lg font-extrabold tracking-tight")} style={inputStyle} value={testBid} onChange={e => setTestBid(e.target.value)} />
+                <label className="text-xs font-bold text-[var(--text2)]">Simulated Winning Bid (₹)</label>
+                <input type="number" className={cn(inputClass, "text-lg font-semibold tracking-tight")} style={inputStyle} value={testBid} onChange={e => setTestBid(e.target.value)} />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg border bg-white space-y-1">
-                  <div className="text-[9px] font-bold text-[var(--text3)] leading-none">Total Discount</div>
-                  <div className="text-sm font-extrabold text-red-500">{fmt(preview?.discount || 0)}</div>
+                  <div className="text-xs font-bold text-[var(--text3)] leading-none">Total Discount</div>
+                  <div className="text-sm font-semibold text-red-500">{fmt(preview?.discount || 0)}</div>
                 </div>
                 <div className="p-3 rounded-lg border bg-white space-y-1">
-                  <div className="text-[9px] font-bold text-[var(--text3)] leading-none">Foreman Comm.</div>
-                  <div className="text-sm font-extrabold text-[var(--accent)]">{fmt(preview?.commission_amt || 0)}</div>
+                  <div className="text-xs font-bold text-[var(--text3)] leading-none">Foreman Comm.</div>
+                  <div className="text-sm font-semibold text-[var(--accent)]">{fmt(preview?.commission_amt || 0)}</div>
                 </div>
                 <div className="p-3 rounded-lg border bg-white space-y-1">
-                  <div className="text-[9px] font-bold text-[var(--text3)] leading-none">Net Dividend</div>
-                  <div className="text-sm font-extrabold text-green-600">{fmt(preview?.net_dividend || 0)}</div>
+                  <div className="text-xs font-bold text-[var(--text3)] leading-none">Net Dividend</div>
+                  <div className="text-sm font-semibold text-green-600">{fmt(preview?.net_dividend || 0)}</div>
                 </div>
                 <div className="p-3 rounded-lg border bg-white space-y-1">
-                  <div className="text-[9px] font-bold text-[var(--text3)] leading-none">Each Pays</div>
-                  <div className="text-sm font-extrabold text-blue-600">{fmt(preview?.each_pays || 0)}</div>
+                  <div className="text-xs font-bold text-[var(--text3)] leading-none">Each Pays</div>
+                  <div className="text-sm font-semibold text-blue-600">{fmt(preview?.each_pays || 0)}</div>
                 </div>
               </div>
 
               <div className="p-3 rounded-lg bg-[var(--accent-dim)] border border-[var(--accent)]/10">
-                <div className="flex items-center gap-1.5 text-[9px] font-bold text-[var(--accent)] mb-1">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] mb-1">
                   <Calculator size={10} /> Calculation Logic
                 </div>
-                <div className="text-[11px] font-bold text-[var(--text2)] leading-tight">
+                <div className="text-xs font-bold text-[var(--text2)] leading-tight">
                   Benefit = {rules.dividend_strategy === 'standard' ? '(Bid - Comm)' : 'Bid'} / ({group?.num_members}{rules.dividend_strategy === 'pro_n1' ? ' - 1' : ''})
                 </div>
               </div>
 
-              <Btn variant="primary" className="w-full h-10 text-xs font-bold shadow-lg shadow-blue-500/10" onClick={save} loading={saving}>
+              <Btn variant="primary" className="w-full h-10 text-xs font-bold shadow-sm" onClick={save} loading={saving}>
                 Confirm & Save Changes
               </Btn>
             </div>
           </Card>
 
           {isDirty && (
-            <div className="p-4 rounded-xl bg-orange-50 border border-orange-100 flex items-center gap-2 animate-pulse">
+            <div className="p-4 rounded-xl bg-orange-50 border border-orange-100 flex items-center gap-2">
               <AlertTriangle className="text-orange-500" size={16} />
-              <span className="text-[11px] font-bold text-orange-700">Unsaved configuration detected</span>
+              <span className="text-xs font-bold text-orange-700">Unsaved configuration detected</span>
             </div>
           )}
         </div>
       </div>
 
       {/* Sticky Bottom Action Bar */}
-      <div className={cn("fixed bottom-6 left-1/2 -translate-x-1/2 z-50 p-2 rounded-2xl border shadow-2xl transition-all flex items-center gap-4 bg-white/80 backdrop-blur-md", isDirty ? "border-[var(--accent)] scale-100" : "border-[var(--border)] scale-90 opacity-0 pointer-events-none")}>
+      <div className={cn("fixed bottom-6 left-1/2 -translate-x-1/2 z-50 p-2 rounded-2xl border shadow-sm transition-colors flex items-center gap-4 bg-white/80 backdrop-blur-md", isDirty ? "border-[var(--accent)] scale-100" : "border-[var(--border)] scale-90 opacity-0 pointer-events-none")}>
         <div className="px-4 border-r pr-6">
-           <div className="text-[11px] font-bold text-orange-600">Unsaved Changes</div>
-           <div className="text-[9px] opacity-40">Configuration logic has been modified</div>
+           <div className="text-xs font-bold text-orange-600">Unsaved Changes</div>
+           <div className="text-xs text-[var(--text3)]">Configuration logic has been modified</div>
         </div>
         <div className="flex gap-2">
-          <button className="px-3 py-1.5 rounded-lg border border-slate-200 text-[11px] font-bold hover:bg-slate-50 transition-colors" onClick={() => router.push(`/groups/${groupId}`)}>Discard</button>
-          <Btn variant="primary" size="sm" className="shadow-lg px-6" loading={saving} onClick={save}>
+          <button className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50 transition-colors" onClick={() => router.push(`/groups/${groupId}`)}>Discard</button>
+          <Btn variant="primary" size="sm" className="shadow-sm px-6" loading={saving} onClick={save}>
              Apply Settings ✓
           </Btn>
         </div>
@@ -538,9 +538,9 @@ export default function GroupSettingsPage() {
       {/* Sync Console Modal */}
       {showConsole && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] text-slate-100 rounded-2xl border border-slate-700 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-[#0f172a] text-slate-100 rounded-2xl border border-slate-700 shadow-sm w-full max-w-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in fade-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-[#107B88]/70">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                   <Terminal size={16} />
@@ -548,9 +548,9 @@ export default function GroupSettingsPage() {
                 <div>
                   <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
                     Ledger Sync Console
-                    {syncing && <span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping" />}
+                    {syncing && <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />}
                   </h3>
-                  <p className="text-[10px] text-slate-400">Historical recalculation stream for {group.name}</p>
+                  <p className="text-xs text-slate-400">Historical recalculation stream for {group.name}</p>
                 </div>
               </div>
               <button 
@@ -566,10 +566,10 @@ export default function GroupSettingsPage() {
             </div>
 
             {/* Terminal Output */}
-            <div className="p-4 overflow-y-auto font-mono text-[11px] space-y-2 flex-1 bg-[#0b1120] min-h-[260px]">
+            <div className="p-4 overflow-y-auto font-mono text-xs space-y-2 flex-1 bg-[#0b1120] min-h-[260px]">
               {syncLogs.map((log, idx) => (
                 <div key={idx} className="flex items-start gap-2 leading-relaxed">
-                  <span className="text-slate-500 text-[10px] select-none">{log.time}</span>
+                  <span className="text-slate-500 text-xs select-none">{log.time}</span>
                   <span className={cn(
                     "flex-1",
                     log.type === 'info' && "text-slate-300",
@@ -582,15 +582,15 @@ export default function GroupSettingsPage() {
                 </div>
               ))}
               {syncing && (
-                <div className="flex items-center gap-2 text-slate-500 text-xs italic py-1 animate-pulse">
+                <div className="flex items-center gap-2 text-slate-500 text-xs py-1">
                   <span>Processing database transactions...</span>
                 </div>
               )}
             </div>
 
             {/* Footer */}
-            <div className="px-5 py-3.5 border-t border-slate-800 bg-slate-900/70 flex items-center justify-between">
-              <div className="text-[11px] text-slate-400">
+            <div className="px-5 py-3.5 border-t border-slate-800 bg-[#107B88]/70 flex items-center justify-between">
+              <div className="text-xs text-slate-400">
                 {syncing ? (
                   <span className="text-amber-400 flex items-center gap-1.5">
                     <RefreshCw size={12} className="animate-spin" /> Synchronizing...
@@ -611,7 +611,7 @@ export default function GroupSettingsPage() {
                     show('Console logs copied to clipboard!', 'success')
                   }}
                   disabled={syncLogs.length === 0}
-                  className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-[11px] font-bold text-slate-200 hover:bg-slate-700 hover:text-white transition-colors disabled:opacity-40"
+                  className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700 hover:text-white transition-colors disabled:opacity-40"
                 >
                   Copy Log
                 </button>
@@ -621,7 +621,7 @@ export default function GroupSettingsPage() {
                     if (syncFinished) router.refresh()
                   }}
                   disabled={syncing}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors disabled:opacity-40"
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors disabled:opacity-40"
                 >
                   Close Console
                 </button>

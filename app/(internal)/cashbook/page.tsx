@@ -184,7 +184,7 @@ export default function CashbookPage() {
       {/* Header with Firm Filter */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
         <div>
-          <h1 className="text-3xl font-black text-[var(--text)]">{t('cashbook_title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--text)]">{t('cashbook_title')}</h1>
           <p className="text-xs opacity-60 mt-1 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
             {t('cashbook_desc')}
@@ -193,13 +193,13 @@ export default function CashbookPage() {
         <div className="flex bg-[var(--surface2)] p-1 rounded-xl no-print">
             <button 
                 onClick={() => setView('entries')}
-                className={cn("px-4 py-1.5 rounded-lg text-xs font-bold transition-all", view === 'entries' ? "bg-[var(--surface)] shadow-sm text-[var(--accent)]" : "text-[var(--text2)] opacity-60")}
+                className={cn("px-4 py-1.5 rounded-lg text-xs font-bold transition-colors", view === 'entries' ? "bg-[var(--surface)] shadow-sm text-[var(--accent)]" : "text-[var(--text2)] opacity-60")}
             >
                 {t('cash_entries')}
             </button>
             <button 
                 onClick={() => setView('reconciliation')}
-                className={cn("px-4 py-1.5 rounded-lg text-xs font-bold transition-all", view === 'reconciliation' ? "bg-[var(--surface)] shadow-sm text-[var(--accent)]" : "text-[var(--text2)] opacity-60")}
+                className={cn("px-4 py-1.5 rounded-lg text-xs font-bold transition-colors", view === 'reconciliation' ? "bg-[var(--surface)] shadow-sm text-[var(--accent)]" : "text-[var(--text2)] opacity-60")}
             >
                 {t('reconciliation')}
             </button>
@@ -234,13 +234,13 @@ export default function CashbookPage() {
       {/* Controls */}
       <div className="flex items-center gap-3 mb-5 flex-wrap">
         <div className="flex items-center gap-2 group">
-          <span className="text-[10px] font-black opacity-20 group-hover:opacity-100 transition-opacity tracking-wider">{t('from')}</span>
+          <span className="text-xs font-bold opacity-20 group-hover:opacity-100 transition-opacity tracking-wider">{t('from')}</span>
           <input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)}
             className="px-3 py-1.5 rounded-lg border text-sm outline-none"
             style={{ background: 'var(--surface2)', borderColor: 'var(--border)', color: 'var(--text)' }} />
         </div>
         <div className="flex items-center gap-2 group">
-          <span className="text-[10px] font-black opacity-20 group-hover:opacity-100 transition-opacity tracking-wider">{t('to')}</span>
+          <span className="text-xs font-bold opacity-20 group-hover:opacity-100 transition-opacity tracking-wider">{t('to')}</span>
           <input type="date" value={toDate} onChange={e => setToDate(e.target.value)}
             className="px-3 py-1.5 rounded-lg border text-sm outline-none"
             style={{ background: 'var(--surface2)', borderColor: 'var(--border)', color: 'var(--text)' }} />
@@ -262,7 +262,7 @@ export default function CashbookPage() {
       {view === 'entries' ? (
           <>
             {entries.length === 0
-              ? <Empty icon="💵" text={t('no_cash_entries')} />
+              ? <Empty text={t('no_cash_entries')} />
               : (
                 <div className="space-y-3">
                   {entries.map(e => {
@@ -294,7 +294,7 @@ export default function CashbookPage() {
                           <div className="flex items-center gap-3 no-print">
                               <button 
                                 onClick={() => toggleVerify(e.id, !!e.is_verified)}
-                                className={cn("p-2 rounded-xl transition-all", e.is_verified ? "bg-emerald-500/10 text-emerald-500" : "bg-slate-500/5 text-slate-400 hover:bg-slate-500/10")}
+                                className={cn("p-2 rounded-xl transition-colors", e.is_verified ? "bg-emerald-500/10 text-emerald-500" : "bg-slate-500/5 text-slate-400 hover:bg-slate-500/10")}
                               >
                                   <CheckCircle2 size={16} />
                               </button>
@@ -367,7 +367,7 @@ export default function CashbookPage() {
                             {/* Total + notes */}
                             <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: 'var(--border)' }}>
                               <div>
-                                {e.notes && <div className="text-sm" style={{ color: 'var(--text2)' }}>📝 {e.notes}</div>}
+                                {e.notes && <div className="text-sm" style={{ color: 'var(--text2)' }}>{e.notes}</div>}
                                 <div className="text-xs mt-1" style={{ color: 'var(--text3)' }}>
                                   {e.created_at ? `${t('recorded_on')} ${new Date(e.created_at).toLocaleString('en-IN')}` : ''}
                                   {e.collected_by && ` • ${t('collected_by')}: ${profiles.find(p => p.id === e.collected_by)?.full_name || 'Staff'}`}
@@ -404,7 +404,7 @@ export default function CashbookPage() {
                           <Th right>
                             <div className="flex flex-col items-end">
                               <span>{t('system_cash_receipts')}</span>
-                              <span className="text-[9px] font-normal text-slate-400 normal-case tracking-normal">
+                              <span className="text-xs font-normal text-slate-400 normal-case tracking-normal">
                                 (Incl. Cash Commissions)
                               </span>
                             </div>
@@ -425,17 +425,17 @@ export default function CashbookPage() {
                                   <Td className="font-bold">{fmtDate(r.entry_date)}</Td>
                                   <Td right className="font-mono">{fmt(r.expected_cash)}</Td>
                                   <Td right className="font-mono font-bold text-[var(--accent)]">{fmt(r.actual_cash)}</Td>
-                                  <Td right className={cn("font-mono font-black", hasIssue ? "text-red-500" : "text-emerald-500")}>
+                                  <Td right className={cn("font-mono font-bold", hasIssue ? "text-red-500" : "text-emerald-500")}>
                                       {hasIssue ? fmt(diff) : '✓ Tally'}
                                   </Td>
                                   <Td className="text-center">
                                       {r.is_verified ? (
-                                          <Badge variant="success" className="text-[10px] uppercase font-black tracking-widest px-3 py-1">
+                                          <Badge variant="success" className="text-xs uppercase font-bold tracking-widest px-3 py-1">
                                               Verified
                                           </Badge>
                                       ) : (
                                           <div className="flex justify-center">
-                                              <div className={cn("w-2 h-2 rounded-full", hasIssue ? "bg-red-500 animate-pulse" : "bg-slate-200")} />
+                                              <div className={cn("w-2 h-2 rounded-full", hasIssue ? "bg-red-500" : "bg-slate-200")} />
                                           </div>
                                       )}
                                   </Td>
@@ -474,7 +474,7 @@ export default function CashbookPage() {
         <div className="grid grid-cols-2 gap-5 mb-5">
           {/* Notes */}
           <div>
-            <div className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text2)' }}>📄 Notes (Currency)</div>
+            <div className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text2)' }}>Notes (Currency)</div>
             <div className="space-y-2">
               {notes_section.map(d => (
                 <div key={d.key} className="flex items-center gap-3">
@@ -497,7 +497,7 @@ export default function CashbookPage() {
  
           {/* Coins */}
           <div>
-            <div className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text2)' }}>🪙 Coins</div>
+            <div className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text2)' }}>Coins</div>
             <div className="space-y-2">
               {coins_section.map(d => (
                 <div key={d.key} className="flex items-center gap-3">

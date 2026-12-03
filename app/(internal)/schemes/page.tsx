@@ -269,19 +269,19 @@ export default function SchemesGuidePage() {
         <div className="flex items-center gap-4">
           <button 
             onClick={handleBack}
-            className="p-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-900 hover:text-white transition-all shadow-sm group"
+            className="p-3 rounded-2xl bg-white border border-slate-200 hover:bg-[#107B88] hover:text-white transition-colors shadow-sm group"
             title="Go Back"
           >
             <ArrowLeft size={20} className="group-active:-translate-x-1 transition-transform" />
           </button>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Badge variant="accent" className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5">
+              <Badge variant="accent" className="text-xs font-bold tracking-normal px-2 py-0.5">
                 Chit Fund OS Documentation
               </Badge>
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Act 1982 Reference</span>
+              <span className="text-xs text-slate-400 font-bold tracking-normal">Act 1982 Reference</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               Auction Schemes & Mathematical Models
             </h1>
           </div>
@@ -291,7 +291,7 @@ export default function SchemesGuidePage() {
           <Btn 
             variant="secondary" 
             onClick={() => window.print()} 
-            className="text-xs font-bold uppercase tracking-widest px-5 h-11 rounded-2xl shadow-sm border-slate-200 bg-white"
+            className="text-xs font-bold tracking-normal px-5 h-11 rounded-2xl shadow-sm border-slate-200 bg-white"
           >
             <Printer size={15} className="mr-2" />
             Print Guide
@@ -300,9 +300,9 @@ export default function SchemesGuidePage() {
       </div>
 
       {/* ── Introduction Card ── */}
-      <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
+      <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#004db8]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-normal text-[#004db8]">
             <BookOpen size={16} /> Operational Ground Truth
           </div>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
@@ -313,7 +313,7 @@ export default function SchemesGuidePage() {
 
       {/* ── Scheme Selection Tabs ── */}
       <div className="space-y-4">
-        <div className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">Select Scheme Methodology</div>
+        <div className="text-xs font-bold tracking-normal text-slate-400">Select Scheme Methodology</div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           {SCHEMES.map(scheme => {
             const isSelected = scheme.id === selectedScheme
@@ -321,14 +321,14 @@ export default function SchemesGuidePage() {
               <button
                 key={scheme.id}
                 onClick={() => setSelectedScheme(scheme.id)}
-                className={`p-3.5 rounded-2xl border text-left transition-all ${
+                className={`p-3.5 rounded-2xl border text-left transition-colors ${
                   isSelected 
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-lg scale-[1.02]' 
+                    ? 'bg-[#107B88] text-white border-slate-900 shadow-lg scale-[1.02]' 
                     : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 shadow-sm'
                 }`}
               >
-                <div className="text-[10px] font-bold uppercase tracking-widest opacity-60 mb-1">{scheme.tag}</div>
-                <div className="font-extrabold text-xs sm:text-sm tracking-tight leading-snug line-clamp-1">{scheme.name.split(' ')[0]}</div>
+                <div className="text-xs font-bold tracking-normal opacity-60 mb-1">{scheme.tag}</div>
+                <div className="font-semibold text-xs sm:text-sm tracking-tight leading-snug line-clamp-1">{scheme.name.split(' ')[0]}</div>
               </button>
             )
           })}
@@ -336,17 +336,17 @@ export default function SchemesGuidePage() {
       </div>
 
       {/* ── Selected Scheme Deep Dive ── */}
-      <div className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200 shadow-xl space-y-10">
+      <div className="p-5 p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-10">
         {/* Title Block */}
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-[#004db8]">
+              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-normal bg-blue-50 text-[#004db8]">
                 {activeScheme.tag}
               </span>
               <span className="text-xs font-bold text-slate-400">{activeScheme.tamilName}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {activeScheme.name}
             </h2>
             <p className="text-slate-600 text-sm mt-2 max-w-2xl leading-relaxed">
@@ -355,29 +355,29 @@ export default function SchemesGuidePage() {
           </div>
 
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 shrink-0 min-w-[240px]">
-            <div className="text-slate-400 font-bold uppercase tracking-widest text-[9px]">Subscriber Installment</div>
-            <div className="font-extrabold text-slate-900">{activeScheme.memberInstallmentType}</div>
-            <div className="text-slate-400 font-bold uppercase tracking-widest text-[9px] pt-1">Foreman Commission</div>
+            <div className="text-slate-400 font-bold tracking-normal text-xs">Subscriber Installment</div>
+            <div className="font-semibold text-slate-900">{activeScheme.memberInstallmentType}</div>
+            <div className="text-slate-400 font-bold tracking-normal text-xs pt-1">Foreman Commission</div>
             <div className="font-semibold text-slate-700">{activeScheme.commissionMode}</div>
           </div>
         </div>
 
         {/* Mathematical Formulas */}
         <div className="space-y-4">
-          <h3 className="text-xs font-black uppercase tracking-widest text-[#004db8] flex items-center gap-2">
+          <h3 className="text-xs font-bold tracking-normal text-[#004db8] flex items-center gap-2">
             <Calculator size={15} /> Calculation Formulas & Logic
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="text-[10px] text-slate-400 font-bold uppercase mb-1.5">Auction Winner Payout</div>
+              <div className="text-xs text-slate-400 font-bold uppercase mb-1.5">Auction Winner Payout</div>
               <div className="font-bold text-slate-900 leading-relaxed">{activeScheme.formula.winnerPayout}</div>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="text-[10px] text-slate-400 font-bold uppercase mb-1.5">Subscriber Net Due</div>
+              <div className="text-xs text-slate-400 font-bold uppercase mb-1.5">Subscriber Net Due</div>
               <div className="font-bold text-slate-900 leading-relaxed">{activeScheme.formula.memberNetDue}</div>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div className="text-[10px] text-slate-400 font-bold uppercase mb-1.5">Foreman Commission / Trigger</div>
+              <div className="text-xs text-slate-400 font-bold uppercase mb-1.5">Foreman Commission / Trigger</div>
               <div className="font-bold text-slate-900 leading-relaxed">{activeScheme.formula.commission}</div>
             </div>
           </div>
@@ -385,28 +385,28 @@ export default function SchemesGuidePage() {
 
         {/* Live Concrete Example Breakdown */}
         <div className="p-6 rounded-2xl bg-blue-50/50 border border-blue-200/60">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#004db8] mb-4">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-normal text-[#004db8] mb-4">
             <Sparkles size={15} /> Real-World Ledger Example
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs font-medium">
             <div>
-              <div className="text-slate-400 text-[10px] font-bold uppercase">Chit Pot</div>
+              <div className="text-slate-400 text-xs font-bold uppercase">Chit Pot</div>
               <div className="font-bold text-slate-900 mt-0.5">{activeScheme.example.pot}</div>
             </div>
             <div>
-              <div className="text-slate-400 text-[10px] font-bold uppercase">Auction Discount</div>
+              <div className="text-slate-400 text-xs font-bold uppercase">Auction Discount</div>
               <div className="font-bold text-rose-600 mt-0.5">{activeScheme.example.discount}</div>
             </div>
             <div>
-              <div className="text-slate-400 text-[10px] font-bold uppercase">Commission</div>
+              <div className="text-slate-400 text-xs font-bold uppercase">Commission</div>
               <div className="font-bold text-slate-700 mt-0.5">{activeScheme.example.commission}</div>
             </div>
             <div>
-              <div className="text-slate-400 text-[10px] font-bold uppercase">Prize Payout</div>
+              <div className="text-slate-400 text-xs font-bold uppercase">Prize Payout</div>
               <div className="font-bold text-[#004db8] mt-0.5">{activeScheme.example.netPayout}</div>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <div className="text-slate-400 text-[10px] font-bold uppercase">Subscriber Due</div>
+              <div className="text-slate-400 text-xs font-bold uppercase">Subscriber Due</div>
               <div className="font-bold text-emerald-700 mt-0.5">{activeScheme.example.memberDue}</div>
             </div>
           </div>
@@ -415,7 +415,7 @@ export default function SchemesGuidePage() {
         {/* Pros & Cons / Operator Considerations */}
         <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
           <div>
-            <h4 className="text-xs font-black uppercase tracking-widest text-emerald-700 flex items-center gap-1.5 mb-3">
+            <h4 className="text-xs font-bold tracking-normal text-emerald-700 flex items-center gap-1.5 mb-3">
               <CheckCircle2 size={15} /> Key Operational Advantages
             </h4>
             <ul className="space-y-2">
@@ -429,7 +429,7 @@ export default function SchemesGuidePage() {
           </div>
 
           <div>
-            <h4 className="text-xs font-black uppercase tracking-widest text-slate-500 flex items-center gap-1.5 mb-3">
+            <h4 className="text-xs font-bold tracking-normal text-slate-500 flex items-center gap-1.5 mb-3">
               <AlertCircle size={15} /> Operational Considerations
             </h4>
             <ul className="space-y-2">
@@ -445,7 +445,7 @@ export default function SchemesGuidePage() {
       </div>
 
       {/* ── Statutory & Audit Compliance (Clean Seyon Light Card) ── */}
-      <section className="p-8 sm:p-10 rounded-3xl bg-white border-2 border-[#107B88]/20 shadow-md space-y-6">
+      <section className="p-5 p-6 rounded-2xl bg-white border-2 border-[#107B88]/20 shadow-md space-y-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#107B88]/10 text-[#0C626D] flex items-center justify-center">
             <ShieldCheck size={22} />
@@ -464,7 +464,7 @@ export default function SchemesGuidePage() {
       <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold">
         <button 
           onClick={handleBack}
-          className="px-6 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-all active:scale-95 shadow-sm"
+          className="px-6 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-colors shadow-sm"
         >
           {loading || profile ? "← Back to Firm Dashboard" : "← Back to Login"}
         </button>

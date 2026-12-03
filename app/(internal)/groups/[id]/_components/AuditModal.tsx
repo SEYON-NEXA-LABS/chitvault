@@ -45,12 +45,12 @@ export const AuditModal: React.FC<AuditModalProps> = ({
       <div className="space-y-6">
         <div className="p-6 rounded-[32px] bg-[var(--surface2)] border border-[var(--border)] shadow-inner">
           <div className="flex items-center gap-4 mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--accent)] text-white flex items-center justify-center font-black text-2xl shadow-lg ring-4 ring-[var(--accent-dim)]">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--accent)] text-white flex items-center justify-center font-bold text-2xl shadow-sm ring-4 ring-[var(--accent-dim)]">
               <Calculator size={28} />
             </div>
             <div>
-              <div className="text-[10px] font-black uppercase tracking-widest opacity-40 mb-1">Audit Ledger Report</div>
-              <div className="text-xl font-black text-[var(--text)] tracking-tight">Month {auction?.month} Dividend</div>
+              <div className="text-xs font-bold tracking-normal text-[var(--text3)] mb-1">Audit Ledger Report</div>
+              <div className="text-xl font-bold text-[var(--text)] tracking-tight">Month {auction?.month} Dividend</div>
             </div>
           </div>
 
@@ -58,24 +58,24 @@ export const AuditModal: React.FC<AuditModalProps> = ({
             {/* Step 1: Benefit Pool */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[var(--danger)]">Step 1: Benefit Pool</span>
-                <span className="text-[9px] font-bold opacity-40 uppercase">{poolLabel}</span>
+                <span className="text-xs font-bold tracking-normal text-[var(--danger)]">Step 1: Benefit Pool</span>
+                <span className="text-xs font-bold text-[var(--text3)] ">{poolLabel}</span>
               </div>
               <div className="flex items-center justify-between p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] font-mono shadow-sm">
                 {isPro ? (
                   <>
                     <span className="text-xs">{fmt(discount)} (Full Discount)</span>
-                    <span className="font-extrabold text-sm text-[var(--danger)]">= {fmt(pool)}</span>
+                    <span className="font-semibold text-sm text-[var(--danger)]">= {fmt(pool)}</span>
                   </>
                 ) : (
                   <>
                     <span className="text-xs">{fmt(discount)} — {fmt(commAmt)}</span>
-                    <span className="font-extrabold text-sm text-[var(--danger)]">= {fmt(pool)}</span>
+                    <span className="font-semibold text-sm text-[var(--danger)]">= {fmt(pool)}</span>
                   </>
                 )}
               </div>
               {isPro && (
-                <div className="text-[9px] px-2 opacity-50 italic">
+                <div className="text-xs px-2 text-[var(--text3)]">
                   * Commission of {fmt(commAmt)} is deducted from the winner&apos;s payout, not from the dividend pool.
                 </div>
               )}
@@ -84,35 +84,35 @@ export const AuditModal: React.FC<AuditModalProps> = ({
             {/* Step 2: Per Member Share */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[var(--accent)]">Step 2: Individual Share</span>
-                <span className="text-[9px] font-bold opacity-40 uppercase">{divisorLabel}</span>
+                <span className="text-xs font-bold tracking-normal text-[var(--accent)]">Step 2: Individual Share</span>
+                <span className="text-xs font-bold text-[var(--text3)] ">{divisorLabel}</span>
               </div>
               <div className="flex items-center justify-between p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] font-mono shadow-sm">
                 <span className="text-xs">{fmt(pool)} ÷ {divisor}</span>
-                <span className="font-extrabold text-sm text-[var(--accent)]">= {fmt(share)}</span>
+                <span className="font-semibold text-sm text-[var(--accent)]">= {fmt(share)}</span>
               </div>
             </div>
 
             {/* Step 3: Payment Impact */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[var(--success)]">Step 3: {isAcc ? 'Fixed Payment' : 'Member Due'}</span>
-                <span className="text-[9px] font-bold opacity-40 uppercase">{isAcc ? '(Accumulation Plan)' : '(Direct Deduction)'}</span>
+                <span className="text-xs font-bold tracking-normal text-[var(--success)]">Step 3: {isAcc ? 'Fixed Payment' : 'Member Due'}</span>
+                <span className="text-xs font-bold text-[var(--text3)] ">{isAcc ? '(Accumulation Plan)' : '(Direct Deduction)'}</span>
               </div>
               <div className={cn("flex items-center justify-between p-4 rounded-2xl border border-[var(--success)] font-mono shadow-md", isAcc ? "bg-[var(--surface)]" : "bg-[var(--success-dim)]")}>
                 {isAcc ? (
                   <>
                     <span className="text-xs">Full Contribution</span>
-                    <span className="font-extrabold text-sm text-[var(--success)]">{fmt(monthlyDue)}</span>
+                    <span className="font-semibold text-sm text-[var(--success)]">{fmt(monthlyDue)}</span>
                   </>
                 ) : (
                   <>
                     <span className="text-xs">{fmt(monthlyDue)} — {fmt(share)}</span>
-                    <span className="font-extrabold text-sm text-[var(--success)]">= {fmt(youPay)}</span>
+                    <span className="font-semibold text-sm text-[var(--success)]">= {fmt(youPay)}</span>
                   </>
                 )}
               </div>
-              <div className="text-[9px] px-2 opacity-50 italic">
+              <div className="text-xs px-2 text-[var(--text3)]">
                 {isAcc
                   ? `* In Accumulation scheme, your ${fmt(share)} benefit is added to the Group Surplus instead of being deducted.`
                   : `* Your ${fmt(share)} benefit is deducted from your ${fmt(monthlyDue)} monthly contribution.`
@@ -125,8 +125,8 @@ export const AuditModal: React.FC<AuditModalProps> = ({
                 <CheckCircle2 size={48} />
               </div>
               <div className="relative z-10">
-                <div className="text-[10px] font-black uppercase tracking-widest mb-2 opacity-60">Mathematical Reconciliation</div>
-                <p className="text-[11px] font-bold leading-relaxed italic opacity-80">
+                <div className="text-xs font-bold tracking-normal mb-2 text-[var(--text3)]">Mathematical Reconciliation</div>
+                <p className="text-xs font-bold leading-relaxed opacity-80">
                   &quot;The total auction discount of {fmt(discount)} is perfectly accounted for:
                   {fmt(commAmt)} as foreman fee{isPro ? ' (deducted from winner payout)' : ''} and
                   {fmt(share * divisor)} as {isAcc ? 'surplus accumulation' : 'member dividends'}{strategy === 'pro_n1' ? ` (split among ${divisor} members)` : ''}.&quot;
@@ -137,7 +137,7 @@ export const AuditModal: React.FC<AuditModalProps> = ({
         </div>
 
         <div className="flex justify-end gap-3 pt-2">
-          <Btn variant="primary" className="w-full h-12 rounded-2xl font-black uppercase tracking-widest" onClick={onClose}>Close Audit Log</Btn>
+          <Btn variant="primary" className="w-full h-12 rounded-2xl font-bold tracking-normal" onClick={onClose}>Close Audit Log</Btn>
         </div>
       </div>
     </Modal>

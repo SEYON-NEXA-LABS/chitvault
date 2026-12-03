@@ -98,7 +98,7 @@ export function GoogleTranslateEmbed() {
       {/* Styled Modern Dropdown Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[var(--surface)] hover:bg-[var(--surface2)] border border-[var(--border)] shadow-sm text-xs font-semibold text-[var(--text)] transition-all hover:scale-[1.02] active:scale-95"
+        className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[var(--surface)] hover:bg-[var(--surface2)] border border-[var(--border)] shadow-sm text-xs font-semibold text-[var(--text)] transition-colors"
         title="Translate Help Guide"
       >
         <div className="w-5 h-5 rounded-lg bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center">
@@ -116,7 +116,7 @@ export function GoogleTranslateEmbed() {
             onClick={() => setIsOpen(false)} 
           />
           <div className="absolute right-0 sm:left-0 sm:right-auto mt-2 w-48 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 backdrop-blur-xl">
-            <div className="px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.2em] text-[var(--text3)] border-b border-[var(--border)] mb-1">
+            <div className="px-2.5 py-1.5 text-xs font-bold tracking-normal text-[var(--text3)] border-b border-[var(--border)] mb-1">
               Select Language
             </div>
             <div className="space-y-0.5 max-h-56 overflow-y-auto">
@@ -134,7 +134,7 @@ export function GoogleTranslateEmbed() {
                   >
                     <div className="flex items-center gap-2">
                       <span>{lang.native}</span>
-                      <span className="text-[10px] opacity-40 font-mono">({lang.label})</span>
+                      <span className="text-xs opacity-40 font-mono">({lang.label})</span>
                     </div>
                     {isSelected && <Check size={14} className="text-[var(--accent)] shrink-0" />}
                   </button>

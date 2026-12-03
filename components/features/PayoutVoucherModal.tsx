@@ -33,32 +33,32 @@ export function PayoutVoucherModal({ open, onClose, auction, group, member, comm
         <div className="space-y-6">
           <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
             <div>
-              <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">{t('winner')}</div>
-              <div className="text-lg font-black">{member?.persons?.name || '—'}</div>
+              <div className="text-xs font-bold uppercase text-slate-400 tracking-widest mb-1">{t('winner')}</div>
+              <div className="text-lg font-bold">{member?.persons?.name || '—'}</div>
             </div>
             <div className="text-right">
-              <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">{t('group')} ({t('month_no')} {auction.month})</div>
-              <div className="text-lg font-black">{group.name}</div>
-              <div className="text-[10px] font-bold text-slate-400">{fmtDate(auction.auction_date || '')}</div>
+              <div className="text-xs font-bold uppercase text-slate-400 tracking-widest mb-1">{t('group')} ({t('month_no')} {auction.month})</div>
+              <div className="text-lg font-bold">{group.name}</div>
+              <div className="text-xs font-bold text-slate-400">{fmtDate(auction.auction_date || '')}</div>
             </div>
           </div>
  
           <div className="space-y-3">
             <div className="flex justify-between items-center py-3 border-b border-dashed">
-              <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{t('gross_chit_value')}</span>
-              <span className="text-lg font-black">{fmt(chitValue)}</span>
+              <span className="text-sm font-bold text-slate-400 tracking-normal">{t('gross_chit_value')}</span>
+              <span className="text-lg font-bold">{fmt(chitValue)}</span>
             </div>
             <div className="flex justify-between items-center py-3 border-b border-dashed">
-              <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{t('winning_bid_label')}</span>
-              <span className="text-lg font-black text-rose-600">- {fmt(auction.auction_discount)}</span>
+              <span className="text-sm font-bold text-slate-400 tracking-normal">{t('winning_bid_label')}</span>
+              <span className="text-lg font-bold text-rose-600">- {fmt(auction.auction_discount)}</span>
             </div>
             <div className="flex justify-between items-center py-3 border-b border-dashed">
-              <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">{t('foreman_commission')}</span>
-              <span className="text-lg font-black text-rose-600">- {fmt(commission?.commission_amt || 0)}</span>
+              <span className="text-sm font-bold text-slate-400 tracking-normal">{t('foreman_commission')}</span>
+              <span className="text-lg font-bold text-rose-600">- {fmt(commission?.commission_amt || 0)}</span>
             </div>
             <div className="flex justify-between items-center pt-4">
-              <span className="text-lg font-black uppercase tracking-tight">{t('net_payout')}</span>
-              <span className="text-3xl font-black text-emerald-600">{fmt(netPayout)}</span>
+              <span className="text-lg font-bold uppercase tracking-tight">{t('net_payout')}</span>
+              <span className="text-3xl font-bold text-emerald-600">{fmt(netPayout)}</span>
             </div>
           </div>
  

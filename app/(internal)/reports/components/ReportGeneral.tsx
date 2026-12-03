@@ -102,7 +102,7 @@ export function ReportCashFlow({ payments = [], auctions = [], groups = [] }: { 
                     <div className="font-bold text-sm text-emerald-700 font-mono">
                       +{fmt(row.inflow)}
                     </div>
-                    <div className="text-[10px] text-[var(--text3)] font-medium">
+                    <div className="text-xs text-[var(--text3)] font-medium">
                       {row.inflowCount} {row.inflowCount === 1 ? 'collection' : 'collections'}
                     </div>
                   </Td>
@@ -110,17 +110,17 @@ export function ReportCashFlow({ payments = [], auctions = [], groups = [] }: { 
                     <div className="font-bold text-sm text-rose-700 font-mono">
                       -{fmt(row.outflow)}
                     </div>
-                    <div className="text-[10px] text-[var(--text3)] font-medium">
+                    <div className="text-xs text-[var(--text3)] font-medium">
                       {row.outflowCount} {row.outflowCount === 1 ? 'payout' : 'payouts'}
                     </div>
                   </Td>
-                  <Td right className="font-black text-sm font-mono">
+                  <Td right className="font-bold text-sm font-mono">
                     <span className={diff >= 0 ? 'text-emerald-700' : 'text-rose-700'}>
                       {diff >= 0 ? `+${fmt(diff)}` : `-${fmt(Math.abs(diff))}`}
                     </span>
                   </Td>
                   <Td right>
-                    <Badge variant={diff >= 0 ? 'success' : 'danger'} className="text-[10px] font-bold">
+                    <Badge variant={diff >= 0 ? 'success' : 'danger'} className="text-xs font-bold">
                       {diff >= 0 ? `Surplus (${ratio}%)` : `Deficit (${ratio}%)`}
                     </Badge>
                   </Td>
@@ -216,7 +216,7 @@ export function ReportMemberBenefits({ groups = [], auctions = [], term }: { gro
                     <Td right>
                       <Badge variant="gray">{aucs.length} / {g.duration}</Badge>
                     </Td>
-                    <Td right className="font-black text-[var(--text-sm)] num-pos">
+                    <Td right className="font-bold text-[var(--text-sm)] num-pos">
                       {fmt(groupDivs)}
                     </Td>
                     <Td right className="font-mono text-xs">
@@ -271,7 +271,7 @@ export function ReportMemberBenefits({ groups = [], auctions = [], term }: { gro
                     <Td right>
                       <Badge variant="gray">{aucs.length} / {g.duration}</Badge>
                     </Td>
-                    <Td right className="font-black text-[var(--text-sm)] num-pos">
+                    <Td right className="font-bold text-[var(--text-sm)] num-pos">
                       {fmt(surplus)}
                     </Td>
                     <Td right className="font-mono text-xs">

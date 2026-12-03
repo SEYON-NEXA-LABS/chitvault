@@ -51,7 +51,7 @@ const ChartTooltip = ({ active, x, y, data, colors }: any) => {
   
   return (
     <div 
-      className="absolute z-50 pointer-events-none bg-white border border-[#E4E4E7] p-3 rounded-lg shadow-xl text-[11px] min-w-[150px] transition-all duration-75"
+      className="absolute z-50 pointer-events-none bg-white border border-[#E4E4E7] p-3 rounded-lg shadow-xl text-xs min-w-[150px] transition-colors duration-75"
       style={{ 
         left: x, 
         top: y, 
@@ -59,7 +59,7 @@ const ChartTooltip = ({ active, x, y, data, colors }: any) => {
         opacity: active ? 1 : 0
       }}
     >
-      <p className="font-black mb-1 uppercase tracking-widest text-[var(--text3)]">{data.label}</p>
+      <p className="font-bold mb-1 tracking-normal text-[var(--text3)]">{data.label}</p>
       <div className="space-y-1.5">
         {data.values.map((v: any, i: number) => (
           <div key={i} className="flex items-center justify-between gap-4">
@@ -67,7 +67,7 @@ const ChartTooltip = ({ active, x, y, data, colors }: any) => {
               <div className="w-1.5 h-1.5 rounded-full" style={{ background: colors[v.key] || COLORS[i % COLORS.length] }} />
               <span className="font-bold text-[var(--text2)] whitespace-nowrap">{v.name}</span>
             </div>
-            <span className="font-black font-mono">{fmt(v.value)}</span>
+            <span className="font-bold font-mono">{fmt(v.value)}</span>
           </div>
         ))}
       </div>
@@ -84,7 +84,7 @@ const ChartLegend = ({ series, hidden, onToggle, colors }: any) => {
           key={s}
           onClick={() => onToggle(s)}
           className={cn(
-            "flex items-center gap-1.5 transition-all text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-lg border",
+            "flex items-center gap-1.5 transition-colors text-xs font-bold tracking-normal px-2 py-1 rounded-lg border",
             hidden.has(s) ? "opacity-30 border-transparent" : "opacity-100 border-[var(--border)] bg-[var(--surface2)]"
           )}
         >
@@ -202,7 +202,7 @@ export function LineAnalytics({
   return (
     <Card className="p-4 relative overflow-hidden group/chart hidden lg:block" style={{ minWidth: 0 }}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--text3)]">{title}</h3>
+        <h3 className="text-xs font-bold tracking-normal text-[var(--text3)]">{title}</h3>
       </div>
       
       <div 
@@ -234,7 +234,7 @@ export function LineAnalytics({
                 <path d={p.area} fill={p.color} fillOpacity="0.08" />
                 <path d={p.line} fill="none" stroke={p.color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 {isSingle && point && (
-                  <circle cx={point.x} cy={point.y} r="6" fill={p.color} className="animate-pulse" />
+                  <circle cx={point.x} cy={point.y} r="6" fill={p.color} className="" />
                 )}
               </g>
             )
@@ -242,7 +242,7 @@ export function LineAnalytics({
 
           {/* X Labels */}
           {labels.map((l, i) => (
-            <text key={i} x={l.x} y="395" textAnchor="middle" fill="var(--text3)" fontSize="10" className="font-bold uppercase tracking-widest">
+            <text key={i} x={l.x} y="395" textAnchor="middle" fill="var(--text3)" fontSize="10" className="font-bold tracking-normal">
               {l.label}
             </text>
           ))}
@@ -298,8 +298,8 @@ export function PieDistribution({ title, description, data, dataKey, nameKey, he
   return (
     <Card className="p-4 hidden lg:block">
       <div className="mb-4">
-        <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--text3)]">{title}</h3>
-        {description && <p className="text-[10px] font-medium text-[var(--text3)] mt-1">{description}</p>}
+        <h3 className="text-xs font-bold tracking-normal text-[var(--text3)]">{title}</h3>
+        {description && <p className="text-xs font-medium text-[var(--text3)] mt-1">{description}</p>}
       </div>
       <div className="flex flex-col md:flex-row items-center justify-around gap-8" style={{ minHeight: height - 80 }}>
         <div className="relative w-[180px] h-[180px]">
@@ -322,14 +322,14 @@ export function PieDistribution({ title, description, data, dataKey, nameKey, he
                   strokeWidth="24"
                   strokeDasharray={`${strokeVal} ${circumference}`}
                   strokeDashoffset={-offset}
-                  className="transition-all hover:opacity-80 cursor-pointer"
+                  className="transition-colors hover:opacity-80 cursor-pointer"
                 />
               )
             })}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-2xl font-black">{total}</span>
-            <span className="text-[10px] font-bold text-[var(--text3)] uppercase tracking-widest">Records</span>
+            <span className="text-2xl font-bold">{total}</span>
+            <span className="text-xs font-bold text-[var(--text3)] tracking-normal">Records</span>
           </div>
         </div>
 
@@ -338,9 +338,9 @@ export function PieDistribution({ title, description, data, dataKey, nameKey, he
             <div key={i} className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />
-                <span className="text-[10px] font-black uppercase tracking-tight text-[var(--text2)]">{entry[nameKey]}</span>
+                <span className="text-xs font-bold uppercase tracking-tight text-[var(--text2)]">{entry[nameKey]}</span>
               </div>
-              <span className="text-sm font-black italic">{entry[dataKey]}</span>
+              <span className="text-sm font-bold">{entry[dataKey]}</span>
             </div>
           ))}
         </div>
@@ -355,7 +355,7 @@ export function BarAnalytics({ title, data, dataKey, xKey, height = 300 }: {
 }) {
   return (
     <Card className="p-4 hidden lg:block">
-       <h3 className="text-xs font-black uppercase tracking-[0.2em] mb-3 text-[var(--text3)]">{title}</h3>
+       <h3 className="text-xs font-bold tracking-normal mb-3 text-[var(--text3)]">{title}</h3>
        <div className="flex items-end justify-between gap-2 px-2" style={{ height: height - 60 }}>
           {data.map((d, i) => {
              const max = Math.max(...data.map(x => Number(x[dataKey])), 1)
@@ -363,13 +363,13 @@ export function BarAnalytics({ title, data, dataKey, xKey, height = 300 }: {
              return (
                 <div key={i} className="flex-1 group relative">
                    <div 
-                      className="w-full bg-[var(--accent)] rounded-t-lg transition-all group-hover:opacity-80"
+                      className="w-full bg-[var(--accent)] rounded-t-lg transition-colors group-hover:opacity-80"
                       style={{ height: `${h}%` }}
                    />
-                   <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[var(--surface)] border border-[var(--border)] px-2 py-1 rounded-md text-[9px] font-black opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                   <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[var(--surface)] border border-[var(--border)] px-2 py-1 rounded-md text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
                       {fmt(Number(d[dataKey]))}
                    </div>
-                   <div className="mt-2 text-[9px] font-black uppercase tracking-widest text-[var(--text3)] origin-left text-center overflow-hidden text-ellipsis whitespace-nowrap">
+                   <div className="mt-2 text-xs font-bold tracking-normal text-[var(--text3)] origin-left text-center overflow-hidden text-ellipsis whitespace-nowrap">
                       {d[xKey]}
                    </div>
                 </div>

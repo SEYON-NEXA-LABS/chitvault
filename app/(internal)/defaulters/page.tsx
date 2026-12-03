@@ -113,8 +113,8 @@ export default function DefaultersPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-[var(--text)] tracking-tight italic">
-            Defaulters <span className="text-[var(--accent)] font-display not-italic">Command Center</span>
+          <h1 className="text-3xl font-bold text-[var(--text)] tracking-tight">
+            Defaulters <span className="text-[var(--accent)] font-display not-">Command Center</span>
           </h1>
           <p className="text-xs opacity-50 mt-1 font-medium tracking-wider">Real-time risk audit & recovery</p>
         </div>
@@ -132,7 +132,7 @@ export default function DefaultersPage() {
         <button
           onClick={() => setActiveTab('ACCUMULATION')}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold tracking-wider transition-all",
+            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold tracking-wider transition-colors",
             activeTab === 'ACCUMULATION' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm border border-[var(--border)]" : "opacity-40 hover:opacity-100"
           )}
         >
@@ -141,7 +141,7 @@ export default function DefaultersPage() {
         <button
           onClick={() => setActiveTab('DIVIDEND_SHARE')}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold tracking-wider transition-all",
+            "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold tracking-wider transition-colors",
             activeTab === 'DIVIDEND_SHARE' ? "bg-[var(--surface)] text-[var(--accent)] shadow-sm border border-[var(--border)]" : "opacity-40 hover:opacity-100"
           )}
         >
@@ -160,7 +160,7 @@ export default function DefaultersPage() {
               placeholder="Filter by name or phone..."
               value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
           </div>
-          <select className={inputClass} style={{ ...inputStyle, width: '220px' }}
+          <select className={cn(inputClass, 'w-full md:w-[220px]')} style={inputStyle}
             value={filterGroup} onChange={e => setFilterGroup(e.target.value)}>
             <option value="">Filter by Group</option>
             {groups.filter(g => (g.auction_scheme?.toUpperCase() || 'DIVIDEND_SHARE') === activeTab).map(g => (
@@ -170,7 +170,7 @@ export default function DefaultersPage() {
         </div>
 
         {filtered.length === 0 ? (
-          <Empty icon={activeTab === 'DIVIDEND_SHARE' ? '📉' : '🏦'} title="Clean Registry" subtitle={`No ${activeTab.toLowerCase()} defaults detected for current filters.`} />
+          <Empty icon={activeTab === 'DIVIDEND_SHARE' ? '' : ''} title="Clean Registry" subtitle={`No ${activeTab.toLowerCase()} defaults detected for current filters.`} />
         ) : (
           <Table>
             <thead>
@@ -186,17 +186,17 @@ export default function DefaultersPage() {
               {filtered.map(x => (
                 <Tr key={`${x.member.id}-${x.group.id}`}>
                   <Td>
-                    <div className="font-black text-base flex items-center gap-2 text-[var(--text)]">
+                    <div className="font-bold text-base flex items-center gap-2 text-[var(--text)]">
                       {x.person.name}
-                      {x.member.status === 'defaulter' && <Badge variant="danger" className="text-[9px] font-black">Official Defaulter</Badge>}
+                      {x.member.status === 'defaulter' && <Badge variant="danger" className="text-xs font-bold">Official Defaulter</Badge>}
                     </div>
-                    <div className="text-[11px] opacity-40 font-medium flex items-center gap-1.5 mt-0.5 tracking-tight">
+                    <div className="text-xs opacity-40 font-medium flex items-center gap-1.5 mt-0.5 tracking-tight">
                       <Phone size={10} strokeWidth={3} /> {x.person.phone || 'No Contact'}
                     </div>
                   </Td>
                   <Td>
                     <div className="font-bold text-[var(--text)]">{x.group.name}</div>
-                    <div className="text-[10px] opacity-40 font-black tracking-wider mt-0.5">Ticket #{x.member.ticket_no}</div>
+                    <div className="text-xs opacity-40 font-bold tracking-wider mt-0.5">Ticket #{x.member.ticket_no}</div>
                   </Td>
                   <Td>
                     <div className="flex flex-col gap-1.5">
@@ -219,10 +219,10 @@ export default function DefaultersPage() {
                     </div>
                   </Td>
                   <Td right>
-                    <div className="font-mono font-black text-xl text-[var(--danger)] leading-none italic">
+                    <div className="font-mono font-bold text-xl text-[var(--danger)] leading-none">
                       {fmt(x.status.balance)}
                     </div>
-                    <div className="text-[9px] opacity-30 font-bold tracking-tight mt-1">Total Due: {fmt(x.status.totalDue)}</div>
+                    <div className="text-xs text-[var(--text3)] font-semibold tracking-tight mt-1">Total Due: <span className="font-mono tabular-nums">{fmt(x.status.totalDue)}</span></div>
                   </Td>
                   <Td className="text-center">
                     <div className="flex items-center justify-center gap-1.5">
@@ -248,7 +248,7 @@ export default function DefaultersPage() {
           <Info size={24} />
         </div>
         <div>
-          <h4 className="text-sm font-black tracking-wider text-[var(--text)] italic">Understanding Arrears by Scheme</h4>
+          <h4 className="text-sm font-bold tracking-wider text-[var(--text)]">Understanding Arrears by Scheme</h4>
           <p className="text-xs opacity-50 mt-1 leading-relaxed max-w-2xl font-medium tracking-tight">
             **Dividend Scheme**: Members are considered in arrears for the current month if their auction hasn&apos;t occurred yet, as the dividend is not yet applied.
             **Accumulation Scheme**: Future months are never considered arrears. Only completed auction months contribute to the outstanding balance.

@@ -261,22 +261,22 @@ export function ReportMemberHistory({
       <div className="only-print border-b-2 border-slate-900 pb-4 mb-4">
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-xl font-black uppercase tracking-tight text-slate-900">{firmName || 'CHITVAULT'}</h1>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 mt-0.5">Member Statement of Accounts</h2>
+            <h1 className="text-xl font-bold uppercase tracking-tight text-slate-900">{firmName || 'CHITVAULT'}</h1>
+            <h2 className="text-sm font-bold tracking-normal text-slate-700 mt-0.5">Member Statement of Accounts</h2>
           </div>
           <div className="text-right text-xs text-slate-600 font-medium">
             <p>Generated: <span className="font-semibold text-slate-900">{fmtDate(getToday())}</span></p>
-            <p className="text-[11px] text-slate-500">Clubbed Group Summary</p>
+            <p className="text-xs text-slate-500">Clubbed Group Summary</p>
           </div>
         </div>
         <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-2 gap-4 text-xs">
           <div>
-            <span className="text-slate-500 font-semibold block text-[10px] uppercase tracking-wider">Member Name</span>
+            <span className="text-slate-500 font-semibold block text-xs tracking-normal">Member Name</span>
             <span className="text-slate-900 font-bold text-sm">{primaryPerson?.name || 'Valued Member'}</span>
             {primaryPerson?.phone && <span className="text-slate-600 ml-2 font-medium">({primaryPerson.phone})</span>}
           </div>
           <div className="text-right">
-            <span className="text-slate-500 font-semibold block text-[10px] uppercase tracking-wider">Enrolled Groups</span>
+            <span className="text-slate-500 font-semibold block text-xs tracking-normal">Enrolled Groups</span>
             <span className="text-slate-900 font-bold">{groupBreakdowns.length} Chit Group{groupBreakdowns.length !== 1 ? 's' : ''}</span>
           </div>
         </div>
@@ -284,16 +284,16 @@ export function ReportMemberHistory({
         {/* Print-Only Compact Summary Row */}
         <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
           <div className="p-2 border border-slate-300 rounded bg-slate-50">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block">Total Due</span>
-            <span className="text-sm font-black text-slate-900">{fmt(overallDue)}</span>
+            <span className="text-xs tracking-normal text-slate-500 font-semibold block">Total Due</span>
+            <span className="text-sm font-bold text-slate-900">{fmt(overallDue)}</span>
           </div>
           <div className="p-2 border border-slate-300 rounded bg-slate-50">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block">Total Collected</span>
-            <span className="text-sm font-black text-emerald-700">{fmt(overallPaid)}</span>
+            <span className="text-xs tracking-normal text-slate-500 font-semibold block">Total Collected</span>
+            <span className="text-sm font-bold text-emerald-700">{fmt(overallPaid)}</span>
           </div>
           <div className="p-2 border border-slate-300 rounded bg-slate-50">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block">Net Outstanding</span>
-            <span className={`text-sm font-black ${overallBalance > 0.01 ? 'text-rose-700' : 'text-emerald-700'}`}>{fmt(overallBalance)}</span>
+            <span className="text-xs tracking-normal text-slate-500 font-semibold block">Net Outstanding</span>
+            <span className={`text-sm font-bold ${overallBalance > 0.01 ? 'text-rose-700' : 'text-emerald-700'}`}>{fmt(overallBalance)}</span>
           </div>
         </div>
       </div>
@@ -327,11 +327,11 @@ export function ReportMemberHistory({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text2)] flex items-center gap-1.5">
+            <h3 className="text-xs font-bold tracking-normal text-[var(--text2)] flex items-center gap-1.5">
               <Layers size={14} className="text-[var(--accent)]" />
               Enrolled Chit Groups ({groupBreakdowns.length})
             </h3>
-            <p className="text-[11px] text-[var(--text3)]">
+            <p className="text-xs text-[var(--text3)]">
               Financial breakdown and payment status per subscribed ticket
             </p>
           </div>
@@ -341,7 +341,7 @@ export function ReportMemberHistory({
               <button
                 type="button"
                 onClick={() => setSelectedGroupFilter('all')}
-                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-all ${
+                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                   selectedGroupFilter === 'all'
                     ? 'bg-[var(--accent)] text-white shadow-sm'
                     : 'bg-[var(--surface2)] text-[var(--text2)] hover:bg-[var(--surface3)]'
@@ -357,7 +357,7 @@ export function ReportMemberHistory({
                     key={gb.group?.id}
                     type="button"
                     onClick={() => setSelectedGroupFilter(String(gb.group?.id))}
-                    className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1.5 ${
+                    className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
                       isActive
                         ? 'text-white shadow-sm'
                         : 'bg-[var(--surface2)] text-[var(--text2)] hover:bg-[var(--surface3)]'
@@ -366,7 +366,7 @@ export function ReportMemberHistory({
                   >
                     <Icon size={12} style={{ color: isActive ? '#ffffff' : gb.theme.color }} />
                     <span>{gb.group?.name}</span>
-                    <span className="text-[10px] opacity-75 font-mono">#{gb.ticketNo}</span>
+                    <span className="text-xs opacity-75 font-mono">#{gb.ticketNo}</span>
                   </button>
                 )
               })}
@@ -376,7 +376,7 @@ export function ReportMemberHistory({
 
         {/* Print-Only Clean Group Financial Breakdown Table */}
         <div className="only-print mt-4 border border-slate-300 rounded-lg overflow-hidden">
-          <div className="bg-slate-100 px-3 py-1.5 border-b border-slate-300 font-bold text-xs uppercase tracking-wider text-slate-800">
+          <div className="bg-slate-100 px-3 py-1.5 border-b border-slate-300 font-bold text-xs tracking-normal text-slate-800">
             Enrolled Groups Summary ({groupBreakdowns.length})
           </div>
           <table className="w-full text-xs border-collapse">
@@ -409,7 +409,7 @@ export function ReportMemberHistory({
                       </div>
                     </td>
                     <td className="px-3 py-1.5 font-mono text-slate-700">#{gb.ticketNo}</td>
-                    <td className="px-3 py-1.5 text-slate-700 font-mono text-[11px]">
+                    <td className="px-3 py-1.5 text-slate-700 font-mono text-xs">
                       {gb.paidMonths.length > 0 
                         ? (gb.paidMonths.length > 4 ? `M${gb.paidMonths[0]}–M${gb.paidMonths[gb.paidMonths.length - 1]}` : gb.paidMonths.map(m => `M${m}`).join(','))
                         : '—'}
@@ -422,11 +422,11 @@ export function ReportMemberHistory({
                     <td className="px-3 py-1.5 text-right text-slate-700">{fmt(gb.group?.monthly_contribution || 0)}</td>
                     <td className="px-3 py-1.5 text-right font-medium text-slate-800">{fmt(gb.due)}</td>
                     <td className="px-3 py-1.5 text-right font-semibold text-emerald-700">{fmt(gb.paid)}</td>
-                    <td className={`px-3 py-1.5 text-right font-black ${gb.balance > 0.01 ? 'text-red-700' : 'text-emerald-700'}`}>
+                    <td className={`px-3 py-1.5 text-right font-bold ${gb.balance > 0.01 ? 'text-red-700' : 'text-emerald-700'}`}>
                       {fmt(gb.balance)}
                     </td>
                     <td className="px-3 py-1.5 text-center">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${gb.balance > 0.01 ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${gb.balance > 0.01 ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
                         {gb.balance > 0.01 ? 'Pending' : 'Cleared'}
                       </span>
                     </td>
@@ -448,7 +448,7 @@ export function ReportMemberHistory({
               <div 
                 key={gb.membership.id || i} 
                 onClick={() => setSelectedGroupFilter(isSelected ? 'all' : String(gb.group?.id))}
-                className={`p-3.5 rounded-xl border transition-all cursor-pointer relative group ${
+                className={`p-3.5 rounded-xl border transition-colors cursor-pointer relative group ${
                   isSelected 
                     ? 'border-[var(--accent)] bg-[var(--surface)] ring-2 ring-[var(--accent)]/20 shadow-md' 
                     : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/50 hover:shadow-sm'
@@ -474,14 +474,14 @@ export function ReportMemberHistory({
                         <span className="font-bold text-sm text-[var(--text)] truncate">
                           {gb.group?.name || 'Group'}
                         </span>
-                        <span className="text-[11px] px-1.5 py-0.2 rounded font-mono font-semibold bg-[var(--surface2)] border border-[var(--border)] text-[var(--text2)]">
+                        <span className="text-xs px-1.5 py-0.2 rounded font-mono font-semibold bg-[var(--surface2)] border border-[var(--border)] text-[var(--text2)]">
                           #{gb.ticketNo}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[var(--text3)] mt-0.5">
+                      <div className="text-xs text-[var(--text3)] mt-0.5">
                         Monthly: <span className="font-medium text-[var(--text2)]">{fmt(gb.group?.monthly_contribution || 0)}</span> • {gb.paymentsCount} payments
                       </div>
-                      <div className="flex items-center gap-1.5 mt-1 flex-wrap text-[10px]">
+                      <div className="flex items-center gap-1.5 mt-1 flex-wrap text-xs">
                         {gb.paidMonths.length > 0 && (
                           <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
                             Paid: {gb.paidMonths.length > 3 ? `M${gb.paidMonths[0]}–M${gb.paidMonths[gb.paidMonths.length - 1]} (${gb.paidMonths.length}m)` : gb.paidMonths.map(m => `M${m}`).join(', ')}
@@ -495,7 +495,7 @@ export function ReportMemberHistory({
                       </div>
                     </div>
                   </div>
-                  <Badge variant={gb.balance > 0.01 ? 'danger' : 'success'} className="shrink-0 text-[10px]">
+                  <Badge variant={gb.balance > 0.01 ? 'danger' : 'success'} className="shrink-0 text-xs">
                     {gb.balance > 0.01 ? 'Due' : 'Cleared'}
                   </Badge>
                 </div>
@@ -503,7 +503,7 @@ export function ReportMemberHistory({
                 {/* Progress Mini Bar */}
                 <div className="w-full bg-[var(--surface2)] rounded-full h-1.5 mb-2.5 overflow-hidden">
                   <div 
-                    className="h-full rounded-full transition-all duration-500"
+                    className="h-full rounded-full transition-colors duration-500"
                     style={{ 
                       width: `${progress}%`,
                       background: gb.balance > 0.01 ? gb.theme.color : '#10b981'
@@ -514,15 +514,15 @@ export function ReportMemberHistory({
                 {/* Due / Paid / Balance Grid */}
                 <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-xs">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[var(--text3)] block font-medium">Billed Due</span>
+                    <span className="text-xs tracking-normal text-[var(--text3)] block font-medium">Billed Due</span>
                     <span className="font-bold text-[var(--text)]">{fmt(gb.due)}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[var(--text3)] block font-medium">Collected</span>
+                    <span className="text-xs tracking-normal text-[var(--text3)] block font-medium">Collected</span>
                     <span className="font-bold text-emerald-600">{fmt(gb.paid)}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] uppercase tracking-wider text-[var(--text3)] block font-medium">Balance</span>
+                    <span className="text-xs tracking-normal text-[var(--text3)] block font-medium">Balance</span>
                     <span className={`font-bold ${gb.balance > 0.01 ? 'text-[var(--danger)]' : 'text-emerald-600'}`}>
                       {fmt(gb.balance)}
                     </span>
@@ -552,7 +552,7 @@ export function ReportMemberHistory({
             <button
               type="button"
               onClick={() => setLedgerViewMode('monthly')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all flex items-center gap-1 ${
+              className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors flex items-center gap-1 ${
                 ledgerViewMode === 'monthly'
                   ? 'bg-[var(--surface)] text-[var(--accent)] shadow-sm'
                   : 'text-[var(--text3)] hover:text-[var(--text)]'
@@ -564,7 +564,7 @@ export function ReportMemberHistory({
             <button
               type="button"
               onClick={() => setLedgerViewMode('group')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all flex items-center gap-1 ${
+              className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors flex items-center gap-1 ${
                 ledgerViewMode === 'group'
                   ? 'bg-[var(--surface)] text-[var(--accent)] shadow-sm'
                   : 'text-[var(--text3)] hover:text-[var(--text)]'
@@ -576,7 +576,7 @@ export function ReportMemberHistory({
             <button
               type="button"
               onClick={() => setLedgerViewMode('detailed')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all flex items-center gap-1 ${
+              className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors flex items-center gap-1 ${
                 ledgerViewMode === 'detailed'
                   ? 'bg-[var(--surface)] text-[var(--accent)] shadow-sm'
                   : 'text-[var(--text3)] hover:text-[var(--text)]'
@@ -605,7 +605,7 @@ export function ReportMemberHistory({
                 <Tr key={item.key} className="break-inside-avoid">
                   <Td className="whitespace-nowrap font-bold text-[var(--text)]">
                     <span className="text-sm">{item.displayMonth}</span>
-                    <span className="block text-[10px] text-[var(--text3)] font-normal">
+                    <span className="block text-xs text-[var(--text3)] font-normal">
                       Latest: {fmtDate(item.latestDate)}
                     </span>
                   </Td>
@@ -633,13 +633,13 @@ export function ReportMemberHistory({
                   <Td>
                     <div className="flex flex-wrap gap-1">
                       {Array.from(item.modes).map(m => (
-                        <Badge key={m} variant="info" className="text-[10px] uppercase">
+                        <Badge key={m} variant="info" className="text-xs uppercase">
                           {m}
                         </Badge>
                       ))}
                     </div>
                   </Td>
-                  <Td right className="font-black text-sm text-emerald-600">
+                  <Td right className="font-bold text-sm text-emerald-600">
                     {fmt(item.totalAmount)}
                   </Td>
                 </Tr>
@@ -685,7 +685,7 @@ export function ReportMemberHistory({
                         </span>
                         <div>
                           <span className="font-bold text-sm block">{gb.group?.name || 'Group'}</span>
-                          <span className="text-[11px] text-[var(--text3)] font-normal">
+                          <span className="text-xs text-[var(--text3)] font-normal">
                             Monthly: {fmt(gb.group?.monthly_contribution || 0)}
                           </span>
                         </div>
@@ -700,7 +700,7 @@ export function ReportMemberHistory({
                       <div className="flex flex-col gap-1 max-w-[240px]">
                         {gb.paidMonths.length > 0 && (
                           <div className="flex items-center gap-1 flex-wrap">
-                            <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Paid:</span>
+                            <span className="text-xs font-bold text-emerald-700 tracking-normal">Paid:</span>
                             <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
                               {gb.paidMonths.length > 5 
                                 ? `M${gb.paidMonths[0]}–M${gb.paidMonths[gb.paidMonths.length - 1]} (${gb.paidMonths.length} mos)` 
@@ -710,7 +710,7 @@ export function ReportMemberHistory({
                         )}
                         {gb.pendingMonths.length > 0 ? (
                           <div className="flex items-center gap-1 flex-wrap">
-                            <span className="text-[10px] font-bold text-rose-700 uppercase tracking-wider">Due:</span>
+                            <span className="text-xs font-bold text-rose-700 tracking-normal">Due:</span>
                             <span className="text-xs font-mono font-bold text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">
                               {gb.pendingMonths.length > 4 
                                 ? `M${gb.pendingMonths[0]}–M${gb.pendingMonths[gb.pendingMonths.length - 1]} (${gb.pendingMonths.length} mos)` 
@@ -718,13 +718,13 @@ export function ReportMemberHistory({
                             </span>
                           </div>
                         ) : (
-                          <span className="text-[10px] font-bold text-emerald-700">✓ Up to date (M{gb.currentMonth})</span>
+                          <span className="text-xs font-bold text-emerald-700">✓ Up to date (M{gb.currentMonth})</span>
                         )}
                       </div>
                     </Td>
                     <Td className="font-bold">{fmt(gb.due)}</Td>
                     <Td className="font-bold text-emerald-600">{fmt(gb.paid)}</Td>
-                    <Td className={`font-black ${gb.balance > 0.01 ? 'text-[var(--danger)]' : 'text-emerald-600'}`}>
+                    <Td className={`font-bold ${gb.balance > 0.01 ? 'text-[var(--danger)]' : 'text-emerald-600'}`}>
                       {fmt(gb.balance)}
                     </Td>
                     <Td className="text-xs text-[var(--text2)]">
@@ -732,7 +732,7 @@ export function ReportMemberHistory({
                     </Td>
                     <Td right>
                       <div className="flex flex-col items-end gap-1">
-                        <Badge variant={gb.balance > 0.01 ? 'danger' : 'success'} className="text-[10px]">
+                        <Badge variant={gb.balance > 0.01 ? 'danger' : 'success'} className="text-xs">
                           {gb.balance > 0.01 ? `${progress}% Paid` : 'Cleared'}
                         </Badge>
                         <div className="w-20 bg-[var(--surface2)] rounded-full h-1 overflow-hidden">

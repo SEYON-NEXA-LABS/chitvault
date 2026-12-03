@@ -127,16 +127,16 @@ function CollectionContent() {
   return (
     <div className="space-y-8 pb-24 printable">
       {/* Stats Row */}
-      <div className="grid grid-cols-3 gap-4 no-print">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 no-print">
         {[
           { label: 'Total Outstanding', value: fmt(stats.totalOut), icon: TrendingUp, color: 'accent' as const },
           { label: 'Registry Size', value: totalCount, icon: UsersRound, color: 'info' as const },
           { label: 'Critical Dues', value: stats.critical, icon: AlertCircle, color: 'danger' as const },
         ].map(s => (
-          <div key={s.label} className="bg-white rounded-lg border border-[var(--border)] shadow-sm p-6 flex items-center justify-between">
+          <div key={s.label} className="bg-white rounded-xl border border-[var(--border)] shadow-sm p-4 sm:p-5 flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold tracking-tight text-[var(--text3)]">{s.label}</p>
-              <p className="text-3xl font-black text-[var(--text)] tracking-tighter mt-2">{s.value}</p>
+              <p className="text-xs font-bold tracking-tight text-[var(--text3)]">{s.label}</p>
+              <p className="text-2xl font-bold font-mono tabular-nums text-[var(--text)] tracking-tight mt-1">{s.value}</p>
             </div>
             <div className={cn('w-10 h-10 rounded-md flex items-center justify-center border shadow-sm', 
               s.color === 'accent' ? 'bg-[var(--accent-dim)] text-[var(--accent)] border-[var(--accent)]/10' :
@@ -161,7 +161,7 @@ function CollectionContent() {
         />
 
         <div className="flex-1 relative min-w-[200px]">
-          <input className="w-full pl-10 pr-4 py-2 bg-[var(--surface)] border border-[var(--border)] rounded-md text-sm outline-none focus:border-[var(--accent)] transition-all font-medium"
+          <input className="w-full pl-10 pr-4 py-2 bg-[var(--surface)] border border-[var(--border)] rounded-md text-sm outline-none focus:border-[var(--accent)] transition-colors font-medium"
             placeholder="Search by name, phone..." value={search}
             onChange={e => { setSearch(e.target.value); setPage(1) }} />
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text3)]" />
@@ -175,17 +175,17 @@ function CollectionContent() {
 
         {viewMode === 'workspace' && (
           <button onClick={() => setShowAll(!showAll)}
-            className={cn('px-4 py-2 rounded-md text-[10px] font-black tracking-wider border transition-all',
+            className={cn('px-4 py-2 rounded-md text-xs font-bold tracking-wider border transition-colors',
               showAll ? 'bg-[var(--accent-dim)] border-[var(--accent)] text-[var(--accent)]' : 'bg-[var(--surface2)] border-[var(--border)] text-[var(--text3)]')}>
             {showAll ? 'All Members' : 'Dues Only'}
           </button>
         )}
 
         {viewMode === 'audit' && (
-          <div className="flex gap-2">
-            <input type="date" className="bg-[var(--surface2)] border border-[var(--border)] rounded-md px-3 py-2 text-xs outline-none"
+          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+            <input type="date" className="flex-1 sm:flex-initial bg-[var(--surface2)] border border-[var(--border)] rounded-md px-3 py-2 text-xs outline-none"
               value={dateRange.start} onChange={e => setDateRange(p => ({ ...p, start: e.target.value }))} />
-            <input type="date" className="bg-[var(--surface2)] border border-[var(--border)] rounded-md px-3 py-2 text-xs outline-none"
+            <input type="date" className="flex-1 sm:flex-initial bg-[var(--surface2)] border border-[var(--border)] rounded-md px-3 py-2 text-xs outline-none"
               value={dateRange.end} onChange={e => setDateRange(p => ({ ...p, end: e.target.value }))} />
           </div>
         )}
@@ -215,7 +215,7 @@ function CollectionContent() {
               ) : data.map(person => (
                 <Tr key={person.person_id}>
                   <Td className="align-top">
-                    <div className="font-black text-[var(--text)] tracking-tight">{person.person_name}</div>
+                    <div className="font-bold text-[var(--text)] tracking-tight">{person.person_name}</div>
                     <div className="text-[var(--text3)] font-bold mt-0.5">{person.person_phone}</div>
                   </Td>
                   <Td className="align-top">
@@ -234,16 +234,16 @@ function CollectionContent() {
                                 ticketNo={m.member?.ticket_no}
                                 size="xs"
                               />
-                              <span className="text-[var(--text3)] font-mono text-[11px] font-bold">[{months}]</span>
+                              <span className="text-[var(--text3)] font-mono text-xs font-bold">[{months}]</span>
                             </div>
-                            <span className="text-[var(--text3)] font-black text-xs">{fmt(groupBal)}</span>
+                            <span className="text-[var(--text3)] font-bold font-mono tabular-nums text-xs">{fmt(groupBal)}</span>
                           </div>
                         );
                       })}
                     </div>
                   </Td>
                   <Td right className="align-top">
-                    <div className="font-black text-[var(--danger)]">{fmt(person.total_balance)}</div>
+                    <div className="font-bold font-mono tabular-nums text-[var(--danger)]">{fmt(person.total_balance)}</div>
                   </Td>
                   <Td right className="align-top">
                     <div className="flex justify-end gap-2">
@@ -252,9 +252,9 @@ function CollectionContent() {
                         const link = getWhatsAppLink(person.person_phone, msg)
                         if (link === '#') return show('No valid phone number.', 'error')
                         window.open(link, '_blank')
-                      }} className="h-8 w-8 p-0" icon={MessageCircle} />
-                      <Btn variant="secondary" size="sm" onClick={() => setHistoryModal(person)} className="h-8 w-8 p-0" icon={History} />
-                      <Btn variant="primary" size="sm" onClick={() => setPayModal(person)} className="h-8 px-4" icon={Wallet}>Collect</Btn>
+                      }} className="h-10 w-10 sm:h-8 sm:w-8 p-0" icon={MessageCircle} />
+                      <Btn variant="secondary" size="sm" onClick={() => setHistoryModal(person)} className="h-10 w-10 sm:h-8 sm:w-8 p-0" icon={History} />
+                      <Btn variant="primary" size="sm" onClick={() => setPayModal(person)} className="h-10 sm:h-8 px-4" icon={Wallet}>Collect</Btn>
                     </div>
                   </Td>
                 </Tr>
@@ -301,13 +301,13 @@ function AuditTable({ data, isOwner, onRevert, firm, t }: { data: any[], isOwner
             <Tr key={p.id}>
               <Td>
                 <div className="font-bold text-[var(--text)]">{fmtDate(p.payment_date)}</div>
-                <div className="text-[10px] text-[var(--text3)] mt-0.5">{new Date(p.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}</div>
+                <div className="text-xs text-[var(--text3)] mt-0.5">{new Date(p.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}</div>
               </Td>
-              <Td className="font-black text-[var(--text)] tracking-tight">
+              <Td className="font-bold text-[var(--text)] tracking-tight">
                 {p.members?.persons?.name || 'Unknown'}
               </Td>
               <Td className="font-bold text-[var(--accent)]">{p.groups?.name} · M{p.month}</Td>
-              <Td right className="font-black text-emerald-600 text-base">+{fmt(p.amount)}</Td>
+              <Td right className="font-bold text-emerald-600 text-base">+{fmt(p.amount)}</Td>
               <Td>
                 <Badge variant="gray">{p.mode}</Badge>
               </Td>
@@ -369,8 +369,8 @@ function DuesSnapshotModal({ person, onClose, t }: { person: CollectionItem; onC
             { label: 'Groups', value: person.memberships.length, color: 'accent' as const },
           ].map(s => (
             <div key={s.label} className="bg-[var(--surface2)] rounded-lg p-4 text-center border border-[var(--border)]">
-              <p className="text-[10px] font-bold tracking-wider text-[var(--text3)]">{s.label}</p>
-              <p className="text-xl font-black tracking-tighter mt-1">{s.value}</p>
+              <p className="text-xs font-bold tracking-wider text-[var(--text3)]">{s.label}</p>
+              <p className="text-xl font-bold tracking-tighter mt-1">{s.value}</p>
             </div>
           ))}
         </div>
@@ -386,9 +386,9 @@ function DuesSnapshotModal({ person, onClose, t }: { person: CollectionItem; onC
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-bold text-[var(--text)] tracking-tight">{m.group?.name}</p>
-                    <p className="text-[10px] font-bold text-[var(--text3)] tracking-wider mt-0.5">{m.group?.slug}</p>
+                    <p className="text-xs font-bold text-[var(--text3)] tracking-wider mt-0.5">{m.group?.slug}</p>
                   </div>
-                  <p className={cn('text-lg font-black tracking-tighter', groupBal > 0 ? 'text-rose-600' : 'text-emerald-600')}>
+                  <p className={cn('text-lg font-bold tracking-tighter', groupBal > 0 ? 'text-rose-600' : 'text-emerald-600')}>
                     {groupBal > 0 ? fmt(groupBal) : '✓ Clear'}
                   </p>
                 </div>
@@ -404,15 +404,15 @@ function DuesSnapshotModal({ person, onClose, t }: { person: CollectionItem; onC
                             'flex flex-col items-center px-3 py-2 rounded-md border text-center min-w-[60px]',
                             isPartial ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-rose-50 border-rose-200 text-rose-700'
                           )}>
-                          <span className="text-[9px] font-black tracking-wider">M{d.month}</span>
-                          <span className="text-sm font-black mt-0.5">{fmt(bal)}</span>
-                          {isPartial && <span className="text-[8px] font-black tracking-wider opacity-60">Partial</span>}
+                          <span className="text-xs font-bold tracking-wider">M{d.month}</span>
+                          <span className="text-sm font-bold mt-0.5">{fmt(bal)}</span>
+                          {isPartial && <span className="text-xs font-bold tracking-wider opacity-60">Partial</span>}
                         </div>
                       )
                     })}
                   </div>
                 ) : (
-                  <p className="text-[10px] font-bold text-emerald-600 tracking-wider">All months settled ✓</p>
+                  <p className="text-xs font-bold text-emerald-600 tracking-wider">All months settled ✓</p>
                 )}
               </div>
             )

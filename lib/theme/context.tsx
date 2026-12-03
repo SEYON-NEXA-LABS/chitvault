@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react'
 
-type ThemeMode = 'light' | 'dark' | 'system' | 'mono'
+type ThemeMode = 'light' | 'mono'
 
 interface ThemeContextType {
   theme: ThemeMode
@@ -19,25 +19,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>('light')
   const [fontSize, setFontSizeState] = useState(16)
 
-  // Initialize from localStorage
+  // Initialize from localStorage (light-only policy)
   useEffect(() => {
-    const savedTheme = (localStorage.getItem('theme') || 'light') as ThemeMode
+    const raw = localStorage.getItem('theme')
+    const savedTheme: ThemeMode = raw === 'mono' ? 'mono' : 'light'
     const savedSize = parseInt(localStorage.getItem('fontSize') || '16')
 
     setThemeState(savedTheme)
     setFontSizeState(savedSize)
 
+    localStorage.setItem('theme', savedTheme)
     applyTheme(savedTheme)
     applyFontSize(savedSize)
   }, [])
 
   const applyTheme = (t: ThemeMode) => {
-    document.documentElement.setAttribute('data-theme', t)
-    
-    // Sync "active" theme for flickering prevention script
-    const supportDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const active = t === 'system' ? (supportDark ? 'dark' : 'light') : (t === 'mono' ? 'light' : t)
-    document.documentElement.setAttribute('data-active-theme', active)
+    const safeTheme: ThemeMode = t === 'mono' ? 'mono' : 'light'
+    document.documentElement.setAttribute('data-theme', safeTheme)
+    document.documentElement.setAttribute('data-active-theme', 'light')
+    document.documentElement.classList.remove('dark')
+    document.documentElement.classList.add('light')
   }
 
   const applyFontSize = (size: number) => {
@@ -45,9 +46,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }
 
   const setTheme = (t: ThemeMode) => {
-    setThemeState(t)
-    localStorage.setItem('theme', t)
-    applyTheme(t)
+    const safeTheme: ThemeMode = t === 'mono' ? 'mono' : 'light'
+    setThemeState(safeTheme)
+    localStorage.setItem('theme', safeTheme)
+    applyTheme(safeTheme)
   }
 
   const setFontSize = (size: number) => {
@@ -58,9 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }
 
   const toggleTheme = () => {
-    const modes: ThemeMode[] = ['light', 'dark', 'system', 'mono']
-    const next = modes[(modes.indexOf(theme) + 1) % modes.length]
-    setTheme(next)
+    setTheme(theme === 'light' ? 'mono' : 'light')
   }
 
   const adjustFont = (delta: number) => {

@@ -88,7 +88,7 @@ export function CascadeDeleteModal({
             <AlertTriangle size={20} />
           </div>
           <div>
-            <div className="text-sm font-black uppercase tracking-tight text-rose-600">Cascade Warning</div>
+            <div className="text-sm font-bold uppercase tracking-tight text-rose-600">Cascade Warning</div>
             <p className="text-xs opacity-60 mt-1 leading-relaxed">
               Moving this item to trash will also archive all related records listed below. 
               Items can be recovered from the Trash for 90 days.
@@ -123,7 +123,7 @@ export function CascadeDeleteModal({
         )}
 
         {!loading && !hasImpact && (
-          <div className="text-center py-4 text-xs font-bold opacity-30 italic">
+          <div className="text-center py-4 text-xs font-bold opacity-30">
             No related records will be affected.
           </div>
         )}
@@ -155,8 +155,8 @@ function ImpactCard({ icon: Icon, label, count }: { icon: any, label: string, co
         <Icon size={16} />
       </div>
       <div>
-        <div className="text-[10px] font-black uppercase opacity-40 tracking-wider">{label}</div>
-        <div className="text-sm font-black">{count}</div>
+        <div className="text-xs font-bold uppercase opacity-40 tracking-wider">{label}</div>
+        <div className="text-sm font-bold">{count}</div>
       </div>
     </div>
   )

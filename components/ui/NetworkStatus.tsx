@@ -41,8 +41,8 @@ export function NetworkStatus() {
       {!isOnline && (
         <div className="fixed top-0 left-0 right-0 z-[10000] animate-in slide-in-from-top duration-500">
           <div className="bg-amber-600/90 backdrop-blur-md text-white py-2 px-4 shadow-lg border-b border-amber-400/20 flex items-center justify-center gap-3">
-             <WifiOff size={16} className="animate-pulse" />
-             <span className="text-xs font-black uppercase tracking-widest">
+             <WifiOff size={16} className="" />
+             <span className="text-xs font-bold tracking-normal">
                 Offline Mode <span className="opacity-60 font-normal normal-case ml-1">— Viewing cached version</span>
              </span>
           </div>
@@ -54,7 +54,7 @@ export function NetworkStatus() {
         <div className="fixed top-0 left-0 right-0 z-[10000] animate-in slide-in-from-top fade-out-to-top fill-mode-forwards duration-500 delay-[2500ms]">
           <div className="bg-emerald-600/90 backdrop-blur-md text-white py-2 px-4 shadow-lg border-b border-emerald-400/20 flex items-center justify-center gap-3">
              <Wifi size={16} />
-             <span className="text-xs font-black uppercase tracking-widest">
+             <span className="text-xs font-bold tracking-normal">
                 Back Online <span className="opacity-60 font-normal normal-case ml-1">— Updating Latest Data...</span>
              </span>
           </div>

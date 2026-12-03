@@ -125,49 +125,49 @@ export default function MemberProfilePage() {
   }, [memberships])
 
   if (loading) return <Loading />
-  if (!person) return <div className="p-20 text-center opacity-40">Member not found</div>
+  if (!person) return <div className="p-20 text-center text-[var(--text3)]">Member not found</div>
 
-  const inputClass = "w-full bg-[var(--surface2)] border-2 rounded-xl p-3 font-bold text-sm focus:border-[var(--accent)] outline-none transition-all"
+  const inputClass = "w-full bg-[var(--surface2)] border-2 rounded-xl p-3 font-bold text-sm focus:border-[var(--accent)] outline-none transition-colors"
   const inputStyle = { borderColor: 'var(--border)' }
 
   return (
-    <div className="space-y-6 pb-24 max-w-7xl mx-auto">
-      <div className="flex items-center gap-3 mb-2">
-        <Btn variant="secondary" size="sm" onClick={() => router.back()} className="h-8 w-8 p-0 rounded-lg">
+    <div className="space-y-4 pb-6 max-w-7xl mx-auto">
+      <div className="flex items-center gap-2.5">
+        <Btn variant="secondary" size="sm" onClick={() => router.back()} className="h-10 w-10 sm:h-8 sm:w-8 p-0 rounded-lg">
           <ArrowLeft size={16} />
         </Btn>
-        <h1 className="text-2xl font-black text-[var(--text)] tracking-tight">Member Profile</h1>
+        <h1 className="text-2xl font-bold text-[var(--text)] tracking-tight">Member Profile</h1>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 space-y-6">
-          <Card className="p-4 relative overflow-hidden group">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="lg:col-span-1 space-y-4">
+          <Card className="p-3.5 relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-2">
-              <button onClick={() => setEditOpen(true)} className="h-7 w-7 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-all">
+              <button onClick={() => setEditOpen(true)} className="h-10 w-10 sm:h-8 sm:w-8 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--text3)] hover:text-[var(--accent)] opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-colors">
                 <Edit3 size={14} />
               </button>
             </div>
             
-            <div className="flex flex-col items-center text-center mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center mb-3 border border-[var(--accent)]/20">
-                <User size={32} strokeWidth={2.5} />
+            <div className="flex flex-col items-center text-center mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center mb-2 border border-[var(--accent)]/20">
+                <User size={24} strokeWidth={2.2} />
               </div>
-              <h2 className="text-xl font-black">{person.name}</h2>
-              <p className="text-xs font-medium opacity-50 mt-0.5">{person.nickname || 'Individual Member'}</p>
+              <h2 className="text-lg font-bold">{person.name}</h2>
+              <p className="text-xs font-medium text-[var(--text3)] mt-0.5">{person.nickname || 'Individual Member'}</p>
             </div>
 
-            <div className="space-y-3 pt-4 border-t" style={{ borderColor: 'var(--border)' }}>
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--text3)]"><Phone size={14} /></div>
+            <div className="space-y-2.5 pt-3 border-t" style={{ borderColor: 'var(--border)' }}>
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded-lg bg-[var(--surface2)] text-[var(--text3)]"><Phone size={14} /></div>
                 <div>
-                  <div className="text-[10px] font-bold opacity-40">Phone Number</div>
-                  <div className="text-xs font-bold">{person.phone || '—'}</div>
+                  <div className="text-xs font-semibold text-[var(--text3)]">Phone Number</div>
+                  <div className="text-xs font-bold font-mono tabular-nums">{person.phone || '—'}</div>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--text3)]"><MapPin size={14} /></div>
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded-lg bg-[var(--surface2)] text-[var(--text3)]"><MapPin size={14} /></div>
                 <div>
-                  <div className="text-[10px] font-bold opacity-40">Address</div>
+                  <div className="text-xs font-semibold text-[var(--text3)]">Address</div>
                   <div className="text-xs font-bold line-clamp-1">{person.address || 'No address provided'}</div>
                 </div>
               </div>
@@ -182,10 +182,10 @@ export default function MemberProfilePage() {
             <Table>
               <thead>
                 <Tr className="bg-[var(--surface2)]/30">
-                  <Th className="text-[11px] font-bold py-2 px-3">Group</Th>
-                  <Th className="text-[11px] font-bold py-2">Ticket</Th>
-                  <Th className="text-[11px] font-bold py-2">Status</Th>
-                  <Th right className="text-[11px] font-bold py-2 px-3">Actions</Th>
+                  <Th className="text-xs font-bold py-2 px-3">Group</Th>
+                  <Th className="text-xs font-bold py-2">Ticket</Th>
+                  <Th className="text-xs font-bold py-2">Status</Th>
+                  <Th right className="text-xs font-bold py-2 px-3">Actions</Th>
                 </Tr>
               </thead>
               <tbody>
@@ -198,7 +198,7 @@ export default function MemberProfilePage() {
                           <div className="font-bold text-sm text-[var(--accent)] hover:underline cursor-pointer truncate" onClick={() => router.push(`/groups/${m.group.id}`)}>
                             {getGroupDisplayName(m.group, t)}
                           </div>
-                          <div className="text-[10px] font-medium opacity-50">Value: {fmt(Number(m.group?.duration || 0) * Number(m.group?.monthly_contribution || 0))}</div>
+                          <div className="text-xs font-medium text-[var(--text3)]">Value: <span className="font-mono tabular-nums">{fmt(Number(m.group?.duration || 0) * Number(m.group?.monthly_contribution || 0))}</span></div>
                         </div>
                       </div>
                     </Td>
@@ -206,10 +206,10 @@ export default function MemberProfilePage() {
                       <div className="font-bold text-sm">#{m.ticket_no}</div>
                     </Td>
                     <Td>
-                      <Badge variant={m.group.status === 'active' ? 'success' : 'gray'} className="text-[10px] font-bold">{m.group.status}</Badge>
+                      <Badge variant={m.group.status === 'active' ? 'success' : 'gray'} className="text-xs font-bold">{m.group.status}</Badge>
                     </Td>
                     <Td right className="px-3">
-                      <button onClick={() => handleDeleteMember(String(m.id))} className="h-7 w-7 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--danger)] opacity-0 group-hover/row:opacity-100 hover:bg-red-50 transition-all">
+                      <button onClick={() => handleDeleteMember(String(m.id))} className="h-10 w-10 sm:h-8 sm:w-8 flex items-center justify-center rounded-lg bg-[var(--surface2)] text-[var(--danger)] opacity-100 lg:opacity-0 lg:group-hover/row:opacity-100 hover:bg-red-50 transition-colors ml-auto">
                         <Trash2 size={14} />
                       </button>
                     </Td>
@@ -217,7 +217,7 @@ export default function MemberProfilePage() {
                 ))}
                 {memberships.length === 0 && (
                   <Tr>
-                    <Td colSpan={4} className="text-center py-12 opacity-40 italic">Not enrolled in any groups.</Td>
+                    <Td colSpan={4} className="text-center py-8 text-[var(--text3)]">Not enrolled in any groups.</Td>
                   </Tr>
                 )}
               </tbody>
@@ -226,13 +226,13 @@ export default function MemberProfilePage() {
         </div>
       </div>
 
-      <div className="pt-6">
-        <div className="flex items-center justify-between mb-3 px-1">
+      <div className="pt-2">
+        <div className="flex items-center justify-between mb-2.5 px-1">
            <div>
-              <h2 className="text-xl font-black">Financial Ledger</h2>
-              <p className="text-xs font-medium opacity-50">Unified transaction history across all enrolled group tickets.</p>
+              <h2 className="text-lg font-bold">Financial Ledger</h2>
+              <p className="text-xs font-medium text-[var(--text3)]">Unified transaction history across all enrolled group tickets.</p>
            </div>
-           <Btn size="sm" variant="secondary" className="text-xs font-bold" icon={Receipt} onClick={() => router.push('/payments')}>New Receipt</Btn>
+           <Btn size="sm" variant="secondary" className="text-xs font-bold" icon={Receipt} onClick={() => router.push('/collection')}>New Receipt</Btn>
         </div>
         
         <div className="bg-[var(--surface)] p-4 rounded-2xl border-2 shadow-sm" style={{ borderColor: 'var(--border)' }}>
